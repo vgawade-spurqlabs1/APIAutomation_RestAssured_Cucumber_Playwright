@@ -1,0 +1,13 @@
+{
+  "BaseUrl": "https://sit.loan-book.com",
+  "DealCreatorEmail": "arranger1.spq@getnada.com",
+  "DealCreatorPassword": "Loanbook@123",
+  "ExecutionBrowser": "chromium",
+  "Resources": "/src/test/resources/",
+  "Query_Parameters": "src/test/resources/Query_Parameters/",
+  "Request_Bodies": "src/test/resources/Request_Bodies/",
+  "Schema": "src/test/resources/Schema/",
+  "TestResultsDir": "test-output/"
+}
+
+
