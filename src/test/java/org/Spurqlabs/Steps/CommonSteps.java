@@ -1,6 +1,5 @@
 package org.Spurqlabs.Steps;
 
-import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.restassured.response.Response;
@@ -18,24 +17,19 @@ public class CommonSteps {
 
     @When("User sends {string} request to {string} with headers {string} and query file {string} and body file {string}")
     public void user_sends_request_to_with_query_file_and_body_file(String method, String url, String headers, String queryFile, String bodyFile) throws IOException {
-        // Combine baseUrl and endpoint
+
         String fullUrl = FrameworkConfigReader.getFrameworkConfig("BaseUrl") + url;
 
         Map<String, String> header = new HashMap<>();
-
         if (!"NA".equalsIgnoreCase(headers)) {
-            // custom header file use
-            String headerFilePath = FrameworkConfigReader.getFrameworkConfig("headers") + headers + ".json";
-            header = JsonFileReader.getHeadersFromJson(headerFilePath);
+            header = JsonFileReader.getHeadersFromJson(FrameworkConfigReader.getFrameworkConfig("headers") + headers + ".json");
         } else {
-            // default header with valid token
             header.put("cookie", TokenManager.getToken());
         }
 
-
-        Map<String, Object> queryParams = null;
+        Map<String, String> queryParams = new HashMap<>();
         if (!"NA".equalsIgnoreCase(queryFile)) {
-            queryParams = (Map) JsonFileReader.getQueryParamsFromJson(FrameworkConfigReader.getFrameworkConfig("Query_Parameters") + queryFile + ".json");
+            queryParams = JsonFileReader.getQueryParamsFromJson(FrameworkConfigReader.getFrameworkConfig("Query_Parameters") + queryFile + ".json");
         }
 
         Object requestBody = null;
@@ -55,29 +49,66 @@ public class CommonSteps {
         TestContextLogger.scenarioLog("API", "Response status code: " + statusCode);
     }
 
-    @And("User verifies the response body matches JSON schema {string}")
+    @Then("User verifies the response body matches JSON schema {string}")
     public void userVerifiesTheResponseBodyMatchesJSONSchema(String schemaFile) {
-        String schemaPath = "Schema/" + schemaFile + ".json";
-        response.then().assertThat().body(matchesJsonSchemaInClasspath(schemaPath));
-        TestContextLogger.scenarioLog("API", "Response body matches schema");
+        if (!"NA".equalsIgnoreCase(schemaFile)) {
+            String schemaPath = "Schema/" + schemaFile + ".json";
+            response.then().assertThat().body(matchesJsonSchemaInClasspath(schemaPath));
+            TestContextLogger.scenarioLog("API", "Response body matches schema");
+        } else {
+            TestContextLogger.scenarioLog("API", "Response body does not have schema to validate");
+        }
     }
 
-    @And("User verifies field {string} has value {string}")
+    @Then("User verifies field {string} has value {string}")
     public void userVerifiesFieldHasValue(String jsonPath, String expectedValue) {
         response.then().body(jsonPath, equalTo(expectedValue));
         TestContextLogger.scenarioLog("API", "Field " + jsonPath + " has value: " + expectedValue);
     }
 
-    @Then("User verifies fields in response: {string}")
-    public void userVerifiesFieldsInResponse(String fields) {
-        if (fields == null || fields.trim().isEmpty()) return; // No assertions needed
-        String[] pairs = fields.split(";");
-        for (String pair : pairs) {
-            String[] kv = pair.split(",", 2);
-            String jsonPath = kv[0].trim();
-            String expectedValue = kv[1].trim();
-            response.then().body(jsonPath, equalTo(expectedValue));
-            TestContextLogger.scenarioLog("API", "Field " + jsonPath + " has value: " + expectedValue);
+    @Then("User verifies fields in response: {string} with content type {string}")
+    public void userVerifiesFieldsInResponseWithContentType(String contentType, String fields) {
+        if (fields.equalsIgnoreCase("NA")) {
+            TestContextLogger.scenarioLog("API", "No fields to validate in response");
+            return;
+        }
+
+        try {
+            if ("json".equalsIgnoreCase(contentType)) {
+                String[] pairs = fields.split(";");
+                for (String pair : pairs) {
+                    if (pair.trim().isEmpty()) continue;
+                    String[] kv = pair.split(",", 2);
+                    if (kv.length < 2) {
+                        TestContextLogger.scenarioLog("API", "Invalid field-value pair: " + pair);
+                        continue;
+                    }
+                    String jsonPath = kv[0].trim();
+                    String expectedValue = kv[1].trim();
+                    if (jsonPath.isEmpty()) {
+                        TestContextLogger.scenarioLog("API", "Empty JSON path in pair: " + pair);
+                        continue;
+                    }
+                    response.then().body(jsonPath, equalTo(expectedValue));
+                    TestContextLogger.scenarioLog("API", "JSON field " + jsonPath + " has value: " + expectedValue);
+                }
+            } else if ("text".equalsIgnoreCase(contentType)) {
+                String[] values = fields.split(";");
+                String responseBody = response.getBody().asString();
+                for (String value : values) {
+                    String expected = value.trim();
+                    if (expected.isEmpty()) continue;
+                    if (!responseBody.contains(expected)) {
+                        throw new AssertionError("Expected text not found: " + expected);
+                    }
+                    TestContextLogger.scenarioLog("API", "Response body contains text: " + expected);
+                }
+            } else {
+                TestContextLogger.scenarioLog("API", "Unsupported content type: " + contentType);
+            }
+        } catch (AssertionError | Exception e) {
+            TestContextLogger.scenarioLog("API", "Validation failed: " + e.getMessage());
+            throw e;
         }
     }
 }
