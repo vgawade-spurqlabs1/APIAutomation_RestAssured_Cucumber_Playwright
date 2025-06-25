@@ -1,0 +1,323 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "originLoanId": {
+      "type": "null"
+    },
+    "userId": {
+      "type": "string"
+    },
+    "userName": {
+      "type": "string"
+    },
+    "userDesignation": {
+      "type": "string"
+    },
+    "mpId": {
+      "type": "string"
+    },
+    "mpName": {
+      "type": "string"
+    },
+    "arrangerLegalName": {
+      "type": "null"
+    },
+    "borrowerName": {
+      "type": "string"
+    },
+    "borrowerCountry": {
+      "type": "string"
+    },
+    "borrowerType": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string"
+    },
+    "industry": {
+      "type": "string"
+    },
+    "sic": {
+      "type": "string"
+    },
+    "parent": {
+      "type": "string"
+    },
+    "guarantor": {
+      "type": "string"
+    },
+    "documentationType": {
+      "type": "string"
+    },
+    "commitmentDate": {
+      "type": "integer"
+    },
+    "launchDate": {
+      "type": "integer"
+    },
+    "publishedDate": {
+      "type": "integer"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "inviteOnly": {
+      "type": "boolean"
+    },
+    "state": {
+      "type": "string"
+    },
+    "dataRoomId": {
+      "type": "string"
+    },
+    "ndaDocId": {
+      "type": "null"
+    },
+    "mine": {
+      "type": "boolean"
+    },
+    "creatorMp": {
+      "type": "boolean"
+    },
+    "arranger": {
+      "type": "boolean"
+    },
+    "invitationStatus": {
+      "type": "string"
+    },
+    "ndaType": {
+      "type": "string"
+    },
+    "ndaResponseMethod": {
+      "type": "null"
+    },
+    "ndaResponseType": {
+      "type": "null"
+    },
+    "inviteLenderPermission": {
+      "type": "string"
+    },
+    "tranches": {
+      "type": "array",
+      "items": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "trancheName": {
+              "type": "string"
+            },
+            "dealSize": {
+              "type": "integer"
+            },
+            "dealSizeOption": {
+              "type": "string"
+            },
+            "dealCurrency": {
+              "type": "string"
+            },
+            "tenorMaturity": {
+              "type": "integer"
+            },
+            "loanPurpose": {
+              "type": "string"
+            },
+            "trancheType": {
+              "type": "string"
+            },
+            "marketSegment": {
+              "type": "string"
+            },
+            "rating": {
+              "type": "string"
+            },
+            "ranking": {
+              "type": "string"
+            },
+            "securityValues": {
+              "type": "array",
+              "items": {}
+            },
+            "interestRateType": {
+              "type": "string"
+            },
+            "interestRate": {
+              "type": "null"
+            },
+            "benchmark": {
+              "type": "string"
+            },
+            "margin": {
+              "type": "null"
+            },
+            "minTicketSize": {
+              "type": "null"
+            },
+            "maxTicketSize": {
+              "type": "null"
+            },
+            "acceptedAmount": {
+              "type": "integer"
+            },
+            "createdAt": {
+              "type": "string"
+            },
+            "trancheResponses": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "investorId": {
+                      "type": "string"
+                    },
+                    "lenderUserId": {
+                      "type": "null"
+                    },
+                    "lenderUserEmail": {
+                      "type": "string"
+                    },
+                    "lenderUserName": {
+                      "type": "null"
+                    },
+                    "lenderUserDesignation": {
+                      "type": "null"
+                    },
+                    "lenderMpId": {
+                      "type": "null"
+                    },
+                    "lenderUserOrganization": {
+                      "type": "null"
+                    },
+                    "lenderUserCountry": {
+                      "type": "null"
+                    },
+                    "dealCurrency": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "null"
+                    },
+                    "allocationAmount": {
+                      "type": "null"
+                    },
+                    "allocationStatus": {
+                      "type": "boolean"
+                    },
+                    "allocatedBy": {
+                      "type": "null"
+                    },
+                    "allocationApprovedBy": {
+                      "type": "null"
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    },
+                    "commitmentLetterId": {
+                      "type": "null"
+                    },
+                    "commitmentLetterDate": {
+                      "type": "integer"
+                    },
+                    "state": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "investorId",
+                    "lenderUserId",
+                    "lenderUserEmail",
+                    "lenderUserName",
+                    "lenderUserDesignation",
+                    "lenderMpId",
+                    "lenderUserOrganization",
+                    "lenderUserCountry",
+                    "dealCurrency",
+                    "amount",
+                    "allocationAmount",
+                    "allocationStatus",
+                    "allocatedBy",
+                    "allocationApprovedBy",
+                    "createdAt",
+                    "commitmentLetterId",
+                    "commitmentLetterDate",
+                    "state"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "trancheName",
+            "dealSize",
+            "dealSizeOption",
+            "dealCurrency",
+            "tenorMaturity",
+            "loanPurpose",
+            "trancheType",
+            "marketSegment",
+            "rating",
+            "ranking",
+            "securityValues",
+            "interestRateType",
+            "interestRate",
+            "benchmark",
+            "margin",
+            "minTicketSize",
+            "maxTicketSize",
+            "acceptedAmount",
+            "createdAt",
+            "trancheResponses"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "originLoanId",
+    "userId",
+    "userName",
+    "userDesignation",
+    "mpId",
+    "mpName",
+    "arrangerLegalName",
+    "borrowerName",
+    "borrowerCountry",
+    "borrowerType",
+    "region",
+    "industry",
+    "sic",
+    "parent",
+    "guarantor",
+    "documentationType",
+    "commitmentDate",
+    "launchDate",
+    "publishedDate",
+    "notes",
+    "inviteOnly",
+    "state",
+    "dataRoomId",
+    "ndaDocId",
+    "mine",
+    "creatorMp",
+    "arranger",
+    "invitationStatus",
+    "ndaType",
+    "ndaResponseMethod",
+    "ndaResponseType",
+    "inviteLenderPermission",
+    "tranches"
+  ]
+}

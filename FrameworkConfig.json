@@ -7,7 +7,8 @@
   "Query_Parameters": "src/test/resources/Query_Parameters/",
   "Request_Bodies": "src/test/resources/Request_Bodies/",
   "Schema": "src/test/resources/Schema/",
-  "TestResultsDir": "test-output/"
+  "TestResultsDir": "test-output/",
+  "headers": "src/test/resources/headers/"
 }
 
 

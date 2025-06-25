@@ -7,6 +7,7 @@ import io.restassured.response.Response;
 import org.Spurqlabs.Utils.*;
 
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.Map;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
@@ -20,11 +21,17 @@ public class CommonSteps {
         // Combine baseUrl and endpoint
         String fullUrl = FrameworkConfigReader.getFrameworkConfig("BaseUrl") + url;
 
-        // By default, use a valid token from TokenManager
-        String token = TokenManager.getToken();
+        Map<String, String> header = new HashMap<>();
 
-        Map<String, String> header = new java.util.HashMap<>();
-        header.put("cookie", token); // Change to 'Authorization' if your API expects Bearer
+        if (!"NA".equalsIgnoreCase(headers)) {
+            // custom header file use
+            String headerFilePath = FrameworkConfigReader.getFrameworkConfig("headers") + headers + ".json";
+            header = JsonFileReader.getHeadersFromJson(headerFilePath);
+        } else {
+            // default header with valid token
+            header.put("cookie", TokenManager.getToken());
+        }
+
 
         Map<String, Object> queryParams = null;
         if (!"NA".equalsIgnoreCase(queryFile)) {

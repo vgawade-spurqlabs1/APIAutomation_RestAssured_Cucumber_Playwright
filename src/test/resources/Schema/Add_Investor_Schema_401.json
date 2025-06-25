@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "const": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "$schema",
+    "title",
+    "type",
+    "const"
+  ]
+}
