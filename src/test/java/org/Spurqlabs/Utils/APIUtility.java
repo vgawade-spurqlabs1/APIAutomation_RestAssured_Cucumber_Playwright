@@ -6,7 +6,7 @@ import io.restassured.RestAssured;
 import java.util.Map;
 
 public class APIUtility {
-    public static Response sendRequest(String method, String url, Map<String, String> headers, Map<String, Object> queryParams, Object body) {
+    public static Response sendRequest(String method, String url, Map<String, String> headers, Map<String, String> queryParams, Object body) {
         RequestSpecification request = RestAssured.given();
         if (headers != null && !headers.isEmpty()) {
             request.headers(headers);

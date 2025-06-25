@@ -8,5 +8,5 @@ Feature: Add Investor API Validation
     Then User verifies fields in response: "<fields>"
     Examples:
       | scenarioName | method | url                                                                           | headers        | queryFile | bodyFile             | statusCode | schemaFile | fields         |
-#      | Valid        | POST   | /api/v1/loan-syndications/923a3331-0b28-433e-8638-b8a5c29e7ea2/link-investors | NA             | NA        | Add_Investor_Request | 200        | NA         |                |
-#      | Forbidden    | POST   | /api/v1/loan-syndications/923a3331-0b28-433e-8638-b8a5c29e7ea2/link-investors | InvalidHeaders | NA        | Add_Investor_Request | 401        | NA         | Jwt is expired |
+      | Valid        | POST   | /api/v1/loan-syndications/923a3331-0b28-433e-8638-b8a5c29e7ea2/link-investors | NA             | NA        | Add_Investor_Request | 200        | NA         |                |
+      | Forbidden    | POST   | /api/v1/loan-syndications/923a3331-0b28-433e-8638-b8a5c29e7ea2/link-investors | InvalidHeaders | NA        | Add_Investor_Request | 401        | NA         | Jwt is expired |
