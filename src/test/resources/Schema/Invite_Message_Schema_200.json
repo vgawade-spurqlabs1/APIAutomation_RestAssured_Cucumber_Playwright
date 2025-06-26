@@ -2,23 +2,20 @@
   "$schema": "http://json-schema.org/draft-04/schema#",
   "type": "object",
   "properties": {
-    "$schema": {
+    "emailIds": {
+      "type": "array",
+      "items": {}
+    },
+    "subject": {
       "type": "string"
     },
-    "title": {
-      "type": "string"
-    },
-    "type": {
-      "type": "string"
-    },
-    "const": {
+    "body": {
       "type": "string"
     }
   },
   "required": [
-    "$schema",
-    "title",
-    "type",
-    "const"
+    "emailIds",
+    "subject",
+    "body"
   ]
 }

@@ -7,8 +7,8 @@ Feature: Participants List API Validation
     And User verifies the response body matches JSON schema "<schemaFile>"
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
-      | scenarioName | method | url                  | headers        | queryFile                   | bodyFile | statusCode | schemaFile                   | contentType | fields         |
-#      | Valid        | GET    | /api/v1/participants | NA             | Participants_List_Query_200 | NA       | 200        | Participants_List_Schema_200 | json        | type,success   |
-#      | Forbidden    | POST   | /api/v1/participants | NA             | Participants_List_Query_200 | NA       | 403        | Participants_List_Schema_403 | NA          | NA             |
-#      | Invalid ID format | GET    | /api/v1/participants |         | Participants_List_Query_200 | NA       | 400        | Participants_List_Schema_400 | status,400   |
-      | Unauthorized | GET    | /api/v1/participants | InvalidHeaders | Participants_List_Query_200 | NA       | 401        | NA                           | text        | Jwt is expired |
+      | scenarioName      | method | url                  | headers        | queryFile                   | bodyFile | statusCode | schemaFile                   | contentType | fields         |
+      | Valid             | GET    | /api/v1/participants | NA             | Participants_List_Query_200 | NA       | 200        | Participants_List_Schema_200 | json        | type,success   |
+      | Forbidden         | POST   | /api/v1/participants | NA             | Participants_List_Query_200 | NA       | 403        | Participants_List_Schema_403 | json        | NA             |
+#      | Invalid ID format | GET    | /api/v1/participants | NA             | Participants_List_Query_200 | NA       | 400        | Participants_List_Schema_400 | json        | status,400     |
+      | Unauthorized      | GET    | /api/v1/participants | InvalidHeaders | Participants_List_Query_200 | NA       | 401        | NA                           | text        | Jwt is expired |
