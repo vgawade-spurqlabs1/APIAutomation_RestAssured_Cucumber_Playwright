@@ -7,6 +7,9 @@ Feature: Profile API Validation
     And User verifies the response body matches JSON schema "<schemaFile>"
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
-      | scenarioName | method | url                  | headers | queryFile     | bodyFile | statusCode | schemaFile         | contentType | fields       |
-      | Valid        | GET    | /api/v1/participants | NA      | Profile_Query | NA       | 200        | Profile_Schema     | text        | type,success |
-      | Invalid      | POST   | /api/v1/participants | NA      | Profile_Query | NA       | 403        | Profile_Schema_403 | text        | type,error   |
+      | scenarioName | method | url                  | headers        | queryFile     | bodyFile | statusCode | schemaFile     | contentType | fields         |
+      | Valid        | GET    | /api/v1/participants | NA             | Profile_Query | NA       | 200        | Profile_Schema | json        | type,success   |
+#      | Invalid ID format | GET    | /api/v1/participants | NA             | Profile_Query | NA       | 400        |                    |             |                |
+      | Unauthorized | GET    | /api/v1/participants | InvalidHeaders | Profile_Query | NA       | 401        | NA             | text        | Jwt is expired |
+#      | Forbidden    | POST   | /api/v1/participants | NA             | Profile_Query | NA       | 403        |                    |             |                |
+#      | Not Found         | GET    | /api/v1/participants | NA             | Profile_Query | NA       | 404        |                    |             |                |

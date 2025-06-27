@@ -15,6 +15,9 @@ public class APIUtility {
             request.queryParams(queryParams);
         }
         if (body != null && !method.equalsIgnoreCase("GET") && !method.equalsIgnoreCase("DELETE")) {
+            if (headers == null || !headers.containsKey("Content-Type")) {
+                request.header("Content-Type", "application/json");
+            }
             request.body(body);
         }
         switch (method.trim().toUpperCase()) {

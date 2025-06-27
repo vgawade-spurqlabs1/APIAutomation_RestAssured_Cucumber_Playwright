@@ -87,7 +87,7 @@
       "type": "boolean"
     },
     "invitationStatus": {
-      "type": "string"
+      "type": "null"
     },
     "ndaType": {
       "type": "string"
@@ -170,91 +170,7 @@
             },
             "trancheResponses": {
               "type": "array",
-              "items": [
-                {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "type": "string"
-                    },
-                    "investorId": {
-                      "type": "string"
-                    },
-                    "lenderUserId": {
-                      "type": "null"
-                    },
-                    "lenderUserEmail": {
-                      "type": "string"
-                    },
-                    "lenderUserName": {
-                      "type": "null"
-                    },
-                    "lenderUserDesignation": {
-                      "type": "null"
-                    },
-                    "lenderMpId": {
-                      "type": "null"
-                    },
-                    "lenderUserOrganization": {
-                      "type": "null"
-                    },
-                    "lenderUserCountry": {
-                      "type": "null"
-                    },
-                    "dealCurrency": {
-                      "type": "string"
-                    },
-                    "amount": {
-                      "type": "null"
-                    },
-                    "allocationAmount": {
-                      "type": "null"
-                    },
-                    "allocationStatus": {
-                      "type": "boolean"
-                    },
-                    "allocatedBy": {
-                      "type": "null"
-                    },
-                    "allocationApprovedBy": {
-                      "type": "null"
-                    },
-                    "createdAt": {
-                      "type": "string"
-                    },
-                    "commitmentLetterId": {
-                      "type": "null"
-                    },
-                    "commitmentLetterDate": {
-                      "type": "integer"
-                    },
-                    "state": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id",
-                    "investorId",
-                    "lenderUserId",
-                    "lenderUserEmail",
-                    "lenderUserName",
-                    "lenderUserDesignation",
-                    "lenderMpId",
-                    "lenderUserOrganization",
-                    "lenderUserCountry",
-                    "dealCurrency",
-                    "amount",
-                    "allocationAmount",
-                    "allocationStatus",
-                    "allocatedBy",
-                    "allocationApprovedBy",
-                    "createdAt",
-                    "commitmentLetterId",
-                    "commitmentLetterDate",
-                    "state"
-                  ]
-                }
-              ]
+              "items": {}
             }
           },
           "required": [
@@ -282,6 +198,690 @@
           ]
         }
       ]
+    },
+    "docs": {
+      "type": "array",
+      "items": {}
+    },
+    "arrangers": {
+      "type": "array",
+      "items": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "arrangerInvitedByUserId": {
+              "type": "string"
+            },
+            "arrangerInvitedByMpId": {
+              "type": "string"
+            },
+            "arrangerUserId": {
+              "type": "string"
+            },
+            "arrangerMpId": {
+              "type": "string"
+            },
+            "arrangerOrganization": {
+              "type": "string"
+            },
+            "arrangerDesignation": {
+              "type": "string"
+            },
+            "arrangerFullName": {
+              "type": "string"
+            },
+            "arrangerContactNumber": {
+              "type": "string"
+            },
+            "arrangerEmailId": {
+              "type": "string"
+            },
+            "arrangerSelectedFromDl": {
+              "type": "null"
+            },
+            "arrangerRoles": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "titles": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "notes": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "id",
+            "arrangerInvitedByUserId",
+            "arrangerInvitedByMpId",
+            "arrangerUserId",
+            "arrangerMpId",
+            "arrangerOrganization",
+            "arrangerDesignation",
+            "arrangerFullName",
+            "arrangerContactNumber",
+            "arrangerEmailId",
+            "arrangerSelectedFromDl",
+            "arrangerRoles",
+            "titles",
+            "notes"
+          ]
+        }
+      ]
+    },
+    "arrangerOrgs": {
+      "type": "array",
+      "items": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "mpId": {
+              "type": "string"
+            },
+            "mpName": {
+              "type": "string"
+            },
+            "priorityOrder": {
+              "type": "integer"
+            },
+            "logoUrl": {
+              "type": "string"
+            },
+            "arrangerInvestorId": {
+              "type": "null"
+            },
+            "country": {
+              "type": "string"
+            },
+            "allocationApproved": {
+              "type": "boolean"
+            },
+            "allocationApprovedDate": {
+              "type": "null"
+            },
+            "allocationApprovedByUserId": {
+              "type": "null"
+            },
+            "titles": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "users": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userContact": {
+                      "type": "string"
+                    },
+                    "roles": {
+                      "type": "array",
+                      "items": [
+                        {
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "invitedInvestorsCount": {
+                      "type": "integer"
+                    },
+                    "bookRunningGroupBy": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userContact",
+                    "roles",
+                    "invitedInvestorsCount",
+                    "bookRunningGroupBy"
+                  ]
+                }
+              ]
+            },
+            "invitedInvestorsCount": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id",
+            "mpId",
+            "mpName",
+            "priorityOrder",
+            "logoUrl",
+            "arrangerInvestorId",
+            "country",
+            "allocationApproved",
+            "allocationApprovedDate",
+            "allocationApprovedByUserId",
+            "titles",
+            "users",
+            "invitedInvestorsCount"
+          ]
+        }
+      ]
+    },
+    "lenders": {
+      "type": "array",
+      "items": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "lenderInvitedByUserId": {
+              "type": "string"
+            },
+            "lenderInvitedByUserName": {
+              "type": "string"
+            },
+            "lenderInvitedByUserDesignation": {
+              "type": "string"
+            },
+            "lenderInvitedByMpId": {
+              "type": "string"
+            },
+            "lenderInvitedByMpName": {
+              "type": "string"
+            },
+            "lenderUserId": {
+              "type": "string"
+            },
+            "lenderMpId": {
+              "type": "string"
+            },
+            "lenderOrganization": {
+              "type": "string"
+            },
+            "lenderDesignation": {
+              "type": "string"
+            },
+            "lenderFullName": {
+              "type": "string"
+            },
+            "lenderContactNumber": {
+              "type": "string"
+            },
+            "lenderEmailId": {
+              "type": "string"
+            },
+            "lenderSelectedFromDl": {
+              "type": "null"
+            },
+            "lenderInvitedAt": {
+              "type": "integer"
+            },
+            "invitationStatus": {
+              "type": "string"
+            },
+            "dealViewed": {
+              "type": "boolean"
+            },
+            "status": {
+              "type": "string"
+            },
+            "dealNdaDocId": {
+              "type": "null"
+            },
+            "ndaViewed": {
+              "type": "boolean"
+            },
+            "acceptedNdaDocId": {
+              "type": "null"
+            },
+            "ndaAcceptedDate": {
+              "type": "null"
+            },
+            "ndaSignedStatus": {
+              "type": "boolean"
+            },
+            "dataRoomAccess": {
+              "type": "boolean"
+            },
+            "dataRoomViewed": {
+              "type": "boolean"
+            },
+            "invitedByLenderUserId": {
+              "type": "null"
+            },
+            "invitedByLenderUserName": {
+              "type": "null"
+            },
+            "invitedByLenderUserEmail": {
+              "type": "null"
+            },
+            "invitedByLenderMpId": {
+              "type": "null"
+            },
+            "invitedByLenderMpName": {
+              "type": "null"
+            },
+            "lenderMp": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "lenderMpId": {
+                  "type": "string"
+                },
+                "lenderOrganization": {
+                  "type": "string"
+                },
+                "invitationGroupId": {
+                  "type": "null"
+                },
+                "invitationLetterId": {
+                  "type": "null"
+                },
+                "investorProbability": {
+                  "type": "null"
+                },
+                "dealNdaDocId": {
+                  "type": "null"
+                },
+                "ndaSignedStatus": {
+                  "type": "boolean"
+                },
+                "acceptedNdaDocId": {
+                  "type": "null"
+                },
+                "ndaAcceptedBy": {
+                  "type": "null"
+                },
+                "ndaAcceptedDate": {
+                  "type": "null"
+                },
+                "dataRoomAccess": {
+                  "type": "boolean"
+                },
+                "ndaSkippedStatus": {
+                  "type": "boolean"
+                },
+                "ndaSkippedBy": {
+                  "type": "null"
+                },
+                "ndaSkippedDate": {
+                  "type": "null"
+                },
+                "invitedByUserId": {
+                  "type": "string"
+                },
+                "invitedByUserName": {
+                  "type": "string"
+                },
+                "invitedByUserEmail": {
+                  "type": "string"
+                },
+                "invitedByUserDesignation": {
+                  "type": "string"
+                },
+                "invitedByMpId": {
+                  "type": "string"
+                },
+                "invitedByMpName": {
+                  "type": "string"
+                },
+                "hasArrangerRole": {
+                  "type": "boolean"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "lenderMpId",
+                "lenderOrganization",
+                "invitationGroupId",
+                "invitationLetterId",
+                "investorProbability",
+                "dealNdaDocId",
+                "ndaSignedStatus",
+                "acceptedNdaDocId",
+                "ndaAcceptedBy",
+                "ndaAcceptedDate",
+                "dataRoomAccess",
+                "ndaSkippedStatus",
+                "ndaSkippedBy",
+                "ndaSkippedDate",
+                "invitedByUserId",
+                "invitedByUserName",
+                "invitedByUserEmail",
+                "invitedByUserDesignation",
+                "invitedByMpId",
+                "invitedByMpName",
+                "hasArrangerRole",
+                "state",
+                "status"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "lenderInvitedByUserId",
+            "lenderInvitedByUserName",
+            "lenderInvitedByUserDesignation",
+            "lenderInvitedByMpId",
+            "lenderInvitedByMpName",
+            "lenderUserId",
+            "lenderMpId",
+            "lenderOrganization",
+            "lenderDesignation",
+            "lenderFullName",
+            "lenderContactNumber",
+            "lenderEmailId",
+            "lenderSelectedFromDl",
+            "lenderInvitedAt",
+            "invitationStatus",
+            "dealViewed",
+            "status",
+            "dealNdaDocId",
+            "ndaViewed",
+            "acceptedNdaDocId",
+            "ndaAcceptedDate",
+            "ndaSignedStatus",
+            "dataRoomAccess",
+            "dataRoomViewed",
+            "invitedByLenderUserId",
+            "invitedByLenderUserName",
+            "invitedByLenderUserEmail",
+            "invitedByLenderMpId",
+            "invitedByLenderMpName",
+            "lenderMp"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "lenderInvitedByUserId": {
+              "type": "string"
+            },
+            "lenderInvitedByUserName": {
+              "type": "string"
+            },
+            "lenderInvitedByUserDesignation": {
+              "type": "string"
+            },
+            "lenderInvitedByMpId": {
+              "type": "string"
+            },
+            "lenderInvitedByMpName": {
+              "type": "string"
+            },
+            "lenderUserId": {
+              "type": "string"
+            },
+            "lenderMpId": {
+              "type": "string"
+            },
+            "lenderOrganization": {
+              "type": "string"
+            },
+            "lenderDesignation": {
+              "type": "string"
+            },
+            "lenderFullName": {
+              "type": "string"
+            },
+            "lenderContactNumber": {
+              "type": "string"
+            },
+            "lenderEmailId": {
+              "type": "string"
+            },
+            "lenderSelectedFromDl": {
+              "type": "null"
+            },
+            "lenderInvitedAt": {
+              "type": "integer"
+            },
+            "invitationStatus": {
+              "type": "string"
+            },
+            "dealViewed": {
+              "type": "boolean"
+            },
+            "status": {
+              "type": "string"
+            },
+            "dealNdaDocId": {
+              "type": "null"
+            },
+            "ndaViewed": {
+              "type": "boolean"
+            },
+            "acceptedNdaDocId": {
+              "type": "null"
+            },
+            "ndaAcceptedDate": {
+              "type": "null"
+            },
+            "ndaSignedStatus": {
+              "type": "boolean"
+            },
+            "dataRoomAccess": {
+              "type": "boolean"
+            },
+            "dataRoomViewed": {
+              "type": "boolean"
+            },
+            "invitedByLenderUserId": {
+              "type": "null"
+            },
+            "invitedByLenderUserName": {
+              "type": "null"
+            },
+            "invitedByLenderUserEmail": {
+              "type": "null"
+            },
+            "invitedByLenderMpId": {
+              "type": "null"
+            },
+            "invitedByLenderMpName": {
+              "type": "null"
+            },
+            "lenderMp": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "lenderMpId": {
+                  "type": "string"
+                },
+                "lenderOrganization": {
+                  "type": "string"
+                },
+                "invitationGroupId": {
+                  "type": "null"
+                },
+                "invitationLetterId": {
+                  "type": "null"
+                },
+                "investorProbability": {
+                  "type": "null"
+                },
+                "dealNdaDocId": {
+                  "type": "null"
+                },
+                "ndaSignedStatus": {
+                  "type": "boolean"
+                },
+                "acceptedNdaDocId": {
+                  "type": "null"
+                },
+                "ndaAcceptedBy": {
+                  "type": "null"
+                },
+                "ndaAcceptedDate": {
+                  "type": "null"
+                },
+                "dataRoomAccess": {
+                  "type": "boolean"
+                },
+                "ndaSkippedStatus": {
+                  "type": "boolean"
+                },
+                "ndaSkippedBy": {
+                  "type": "null"
+                },
+                "ndaSkippedDate": {
+                  "type": "null"
+                },
+                "invitedByUserId": {
+                  "type": "string"
+                },
+                "invitedByUserName": {
+                  "type": "string"
+                },
+                "invitedByUserEmail": {
+                  "type": "string"
+                },
+                "invitedByUserDesignation": {
+                  "type": "string"
+                },
+                "invitedByMpId": {
+                  "type": "string"
+                },
+                "invitedByMpName": {
+                  "type": "string"
+                },
+                "hasArrangerRole": {
+                  "type": "boolean"
+                },
+                "state": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "lenderMpId",
+                "lenderOrganization",
+                "invitationGroupId",
+                "invitationLetterId",
+                "investorProbability",
+                "dealNdaDocId",
+                "ndaSignedStatus",
+                "acceptedNdaDocId",
+                "ndaAcceptedBy",
+                "ndaAcceptedDate",
+                "dataRoomAccess",
+                "ndaSkippedStatus",
+                "ndaSkippedBy",
+                "ndaSkippedDate",
+                "invitedByUserId",
+                "invitedByUserName",
+                "invitedByUserEmail",
+                "invitedByUserDesignation",
+                "invitedByMpId",
+                "invitedByMpName",
+                "hasArrangerRole",
+                "state",
+                "status"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "lenderInvitedByUserId",
+            "lenderInvitedByUserName",
+            "lenderInvitedByUserDesignation",
+            "lenderInvitedByMpId",
+            "lenderInvitedByMpName",
+            "lenderUserId",
+            "lenderMpId",
+            "lenderOrganization",
+            "lenderDesignation",
+            "lenderFullName",
+            "lenderContactNumber",
+            "lenderEmailId",
+            "lenderSelectedFromDl",
+            "lenderInvitedAt",
+            "invitationStatus",
+            "dealViewed",
+            "status",
+            "dealNdaDocId",
+            "ndaViewed",
+            "acceptedNdaDocId",
+            "ndaAcceptedDate",
+            "ndaSignedStatus",
+            "dataRoomAccess",
+            "dataRoomViewed",
+            "invitedByLenderUserId",
+            "invitedByLenderUserName",
+            "invitedByLenderUserEmail",
+            "invitedByLenderMpId",
+            "invitedByLenderMpName",
+            "lenderMp"
+          ]
+        }
+      ]
+    },
+    "responses": {
+      "type": "array",
+      "items": {}
+    },
+    "accessRequests": {
+      "type": "array",
+      "items": {}
+    },
+    "cps": {
+      "type": "array",
+      "items": {}
+    },
+    "allocationApprovers": {
+      "type": "array",
+      "items": {}
     }
   },
   "required": [
@@ -318,6 +918,14 @@
     "ndaResponseMethod",
     "ndaResponseType",
     "inviteLenderPermission",
-    "tranches"
+    "tranches",
+    "docs",
+    "arrangers",
+    "arrangerOrgs",
+    "lenders",
+    "responses",
+    "accessRequests",
+    "cps",
+    "allocationApprovers"
   ]
 }

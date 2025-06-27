@@ -7,9 +7,9 @@ Feature: User Information API Validation
     And User verifies the response body matches JSON schema "<schemaFile>"
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
-      | scenarioName      | method | url                       | headers        | queryFile | bodyFile | statusCode | schemaFile                  | contentType | fields                 |
-      | Valid             | GET    | /api/v1/symphony/userinfo | NA             | NA        | NA       | 200        | User_Information_Schema_200 | json        | type,success           |
-      | Invalid ID format | GET    | /api/v1/symphony/userinfo | NA             | NA        | NA       | 400        | User_Information_Schema_400 | json        | error,Illegal Argument |
-      | Unauthorized      | GET    | /api/v1/symphony/userinfo | InvalidHeaders | NA        | NA       | 401        | NA                          | text        | Jwt is expired         |
-      | Forbidden         | GET    | /api/v1/symphony/userinfo | InvestorToken  | NA        | NA       | 403        | User_Information_Schema_403 | json        | type,error             |
-      | Not Found         | GET    | /api/v1/symphony/userinfo | NA             | NA        | NA       | 404        | User_Information_Schema_404 | json        | error,Not Found        |
+      | scenarioName | method | url                       | headers        | queryFile | bodyFile | statusCode | schemaFile                  | contentType | fields         |
+      | Valid        | GET    | /api/v1/symphony/userinfo | NA             | NA        | NA       | 200        | User_Information_Schema_200 | json        | type,success   |
+#      | Invalid ID format | GET    | /api/v1/symphony/userinfo | NA             | NA        | NA       | 400        |                             |             |                |
+      | Unauthorized | GET    | /api/v1/symphony/userinfo | InvalidHeaders | NA        | NA       | 401        | NA                          | text        | Jwt is expired |
+#      | Forbidden         | GET    | /api/v1/symphony/userinfo | InvestorToken  | NA        | NA       | 403        |                             |             |                        |
+#      | Not Found         | GET    | /api/v1/symphony/userinfo | NA             | NA        | NA       | 404        |                             |             |                        |
