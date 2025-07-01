@@ -17,4 +17,7 @@ public class Hooks extends TestContext {
     public void beforeScenario(Scenario scenario1) {
         scenario = scenario1;
     }
+    @Before("@setupPDeal") public void beforeRegressionScenario() {
+        System.out.println("Setup only for @regression scenarios");
+    }
 }

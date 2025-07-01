@@ -8,7 +8,8 @@
   "Request_Bodies": "src/test/resources/Request_Bodies/",
   "Schema": "src/test/resources/Schema/",
   "TestResultsDir": "test-output/",
-  "headers": "src/test/resources/headers/"
+  "headers": "src/test/resources/headers/",
+  "Files_Path": "C:/Users/Public/loanbook-api-automation/src/test/resources/Upload_Files/"
 }
 
 

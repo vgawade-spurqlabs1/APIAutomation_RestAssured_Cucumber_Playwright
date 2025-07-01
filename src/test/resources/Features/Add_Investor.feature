@@ -1,6 +1,6 @@
 Feature: Add Investor API Validation
 
-  @api
+  @api @setupPDeal
   Scenario Outline: Validate POST Add Investor API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
