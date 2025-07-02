@@ -8,8 +8,8 @@ Feature: Arranger API Validation
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
       | scenarioName      | method | url                                                                       | headers        | queryFile | bodyFile | statusCode | schemaFile          | contentType | fields                                        |
-      | Valid             | GET    | /api/v1/loan-syndications/b83b5cb2-a43b-47d8-8f81-318c57529386/arrangers  | NA             | NA        | NA       | 200        | Arranger_Schema_200 | json        | [0].mpId,a94a3a08-ba9a-4f0a-8860-e5ee4496c5e1 |
-      | Invalid ID format | GET    | /api/v1/loan-syndications/b83b5cb2-a43b-47d8-8f81-318c57529386=/arrangers | NA             | NA        | NA       | 400        | Arranger_Schema_400 | json        | error,Illegal Argument                        |
-      | Unauthorized      | GET    | /api/v1/loan-syndications/b83b5cb2-a43b-47d8-8f81-318c57529386/arrangers  | InvalidHeaders | NA        | NA       | 401        | NA                  | text        | Jwt is expired                                |
-      | Forbidden         | GET    | /api/v1/loan-syndications/b83b5cb2-a43b-47d8-8f81-318c57529386/arrangers  | InvestorToken  | NA        | NA       | 403        | Arranger_Schema_403 | json        | error,Unauthorized action                     |
-      | Not Found         | GET    | /api/v1/loan-syndications/b83b5cb2-a43b-47d8-8f81-318c57529386/arrangers  | NA             | NA        | NA       | 404        | Arranger_Schema_404 | json        | error,Not Found                               |
+      | Valid             | GET    | /api/v1/loan-syndications/{dealId}/arrangers  | NA             | NA        | NA       | 200        | Arranger_Schema_200 | json        | [0].mpId,a94a3a08-ba9a-4f0a-8860-e5ee4496c5e1 |
+      | Invalid ID format | GET    | /api/v1/loan-syndications/{dealId}=/arrangers | NA             | NA        | NA       | 400        | Arranger_Schema_400 | json        | error,Illegal Argument                        |
+      | Unauthorized      | GET    | /api/v1/loan-syndications/{dealId}/arrangers  | InvalidHeaders | NA        | NA       | 401        | NA                  | text        | Jwt is expired                                |
+      | Forbidden         | GET    | /api/v1/loan-syndications/{dealId}/arrangers  | InvestorToken  | NA        | NA       | 403        | Arranger_Schema_403 | json        | error,Unauthorized action                     |
+      | Not Found         | GET    | /api/v1/loan-syndications/{dealId}2/arrangers  | NA             | NA        | NA       | 404        | Arranger_Schema_404 | json        | error,Not Found                               |

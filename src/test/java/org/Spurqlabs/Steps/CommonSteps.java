@@ -3,12 +3,19 @@ package org.Spurqlabs.Steps;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.restassured.response.Response;
+import org.Spurqlabs.Core.TestContext;
 import org.Spurqlabs.Utils.*;
+import org.json.JSONObject;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.Matchers.equalTo;
@@ -18,6 +25,19 @@ public class CommonSteps {
 
     @When("User sends {string} request to {string} with headers {string} and query file {string} and body file {string}")
     public void user_sends_request_to_with_query_file_and_body_file(String method, String url, String headers, String queryFile, String bodyFile) throws IOException {
+
+        String jsonString = Files.readString(Paths.get(FrameworkConfigReader.getFrameworkConfig("DealDetails")), StandardCharsets.UTF_8);
+        JSONObject storedValues = new JSONObject(jsonString);
+
+
+        Pattern pattern = Pattern.compile("\\{(\\w+)}");
+        Matcher matcher = pattern.matcher(url);
+        while (matcher.find()) {
+            String key = matcher.group(1);
+            if (storedValues.has(key)) {
+                url = url.replace("{" + key + "}", storedValues.getString(key));
+            }
+        }
 
         String fullUrl = FrameworkConfigReader.getFrameworkConfig("BaseUrl") + url;
 

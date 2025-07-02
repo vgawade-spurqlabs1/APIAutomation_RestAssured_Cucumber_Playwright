@@ -8,7 +8,7 @@ Feature: Invitation Group API Validation
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
       | scenarioName      | method | url                                                                               | headers        | queryFile | bodyFile | statusCode | schemaFile                  | contentType | fields                    |
-      | Valid             | GET    | /api/v1/loan-syndications/975dcd58-0af4-4f84-8e66-425d7bb6ae2b/invitation-groups  | NA             | NA        | NA       | 200        | Invitation_Group_Schema_200 | json        |                           |
+      | Valid             | GET    | /api/v1/loan-syndications/{dealId}/invitation-groups                              | NA             | NA        | NA       | 200        | Invitation_Group_Schema_200 | json        |                           |
       | Forbidden         | GET    | /api/v1/loan-syndications/975dcd58-0af4-4f84-8e66-425d7bb6ae2b/invitation-groups  | InvestorToken  | NA        | NA       | 403        | Invitation_Group_Schema_403 | json        | error,Unauthorized action |
       | Invalid ID format | GET    | /api/v1/loan-syndications/975dcd58-0af4-4f84-8e66-425d7bb6ae2b_/invitation-groups | NA             | NA        | NA       | 400        | Invitation_Group_Schema_400 | json        | error,Illegal Argument    |
       | Unauthorized      | GET    | /api/v1/loan-syndications/975dcd58-0af4-4f84-8e66-425d7bb6ae2b/invitation-groups  | InvalidHeaders | NA        | NA       | 401        | NA                          | text        | Jwt is expired            |

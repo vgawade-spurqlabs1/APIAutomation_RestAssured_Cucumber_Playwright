@@ -9,7 +9,16 @@
   "Schema": "src/test/resources/Schema/",
   "TestResultsDir": "test-output/",
   "headers": "src/test/resources/headers/",
-  "Files_Path": "C:/Users/Public/loanbook-api-automation/src/test/resources/Upload_Files/"
+  "Files_Path": "/src/test/resources/Upload_Files/",
+  "PrimarySetupMethod": "POST",
+  "PrimarySetupUrl": "/api/v1/loan-syndications/draft/{locationId}/setup",
+  "PrimarySetupRequestBody": "Primary_Setup_Request.json",
+  "DraftMethod": "POST",
+  "DraftUrl": "/api/v1/loan-syndications/draft/",
+  "DraftRequestBody": "Draft_Request.json",
+  "GetDealsMethod": "GET",
+  "GetDealsUrl": "/api/v1/loan-syndications?page=0&size=10&state=OPEN&type=MY&borrowerName=",
+  "DealDetails": "DealDetails.json"
 }
 
 

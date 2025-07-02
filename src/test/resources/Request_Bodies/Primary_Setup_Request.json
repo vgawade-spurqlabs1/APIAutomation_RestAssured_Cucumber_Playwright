@@ -1,0 +1,204 @@
+{
+  "id": "8bcec917-be10-4dd3-858f-1c5dbfcd29f5",
+  "originLoanId": null,
+  "userId": "86804eb8-1258-48ee-9058-50dfeca4932c",
+  "userName": "Arranger1 DemoSpurqlabs",
+  "userDesignation": "Head Loan Syndications",
+  "mpId": "a94a3a08-ba9a-4f0a-8860-e5ee4496c5e1",
+  "mpName": "Spurqlabs",
+  "arrangerLegalName": null,
+  "borrowerName": "New_Borrower_1751306048171",
+  "borrowerCountry": "",
+  "borrowerType": "",
+  "region": "",
+  "industry": "",
+  "sic": "",
+  "parent": "",
+  "guarantor": "",
+  "documentationType": "LMA",
+  "commitmentDate": 1751481000000,
+  "launchDate": 1749061800000,
+  "publishedDate": 0,
+  "notes": "",
+  "inviteOnly": true,
+  "state": "DRAFT",
+  "dataRoomId": null,
+  "ndaDocId": null,
+  "mine": true,
+  "creatorMp": true,
+  "arranger": true,
+  "invitationStatus": null,
+  "ndaType": "NONE",
+  "ndaResponseMethod": null,
+  "ndaResponseType": null,
+  "inviteLenderPermission": "NOT_ALLOWED",
+  "tranches": [
+    {
+      "id": "831d718c-d8ae-4f88-8b1f-c4e8d4dc2c1e",
+      "trancheName": "Tranche-1",
+      "dealSize": "222222222222000000",
+      "dealSizeOption": "1000000",
+      "dealCurrency": "AED",
+      "tenorMaturity": 2,
+      "loanPurpose": "",
+      "trancheType": "",
+      "marketSegment": "",
+      "rating": "",
+      "ranking": "",
+      "securityValues": [],
+      "interestRateType": "",
+      "interestRate": null,
+      "benchmark": "",
+      "margin": null,
+      "minTicketSize": null,
+      "maxTicketSize": null,
+      "acceptedAmount": 0,
+      "createdAt": "2025-06-30T13:24:45.812",
+      "trancheResponses": [],
+      "actualDealSizeUnit": ""
+    }
+  ],
+  "docs": [],
+  "arrangers": [
+    {
+      "arrangerMpId": "a94a3a08-ba9a-4f0a-8860-e5ee4496c5e1",
+      "arrangerOrganization": "Spurqlabs",
+      "arrangerDesignation": "Head Loan Syndications",
+      "arrangerFullName": "Arranger1 DemoSpurqlabs",
+      "arrangerContactNumber": "",
+      "arrangerEmailId": "arranger1.spq@getnada.com",
+      "arrangerSelectedFromDl": null,
+      "arrangerRoles": [
+        "ARRANGER"
+      ],
+      "userRoles": [
+        "DEAL_CREATOR"
+      ]
+    }
+  ],
+  "arrangerOrgs": [
+    {
+      "id": null,
+      "mpId": null,
+      "mpName": "Spurqlabs",
+      "countryOfDomicile": "United Kingdom",
+      "titles": [
+        "ARRANGER"
+      ],
+      "users": [
+        {
+          "userEmail": "arranger1.spq@getnada.com",
+          "userName": "Arranger1 DemoSpurqlabs",
+          "userFirstName": "Arranger1",
+          "userLastName": "DemoSpurqlabs",
+          "userDesignation": "Head Loan Syndications",
+          "roles": [
+            "DEAL_CREATOR"
+          ]
+        }
+      ]
+    }
+  ],
+  "lenders": [],
+  "responses": [],
+  "accessRequests": [],
+  "cps": [],
+  "allocationApprovers": [],
+  "arrangerInviteeEmails": [],
+  "arrangerInviteeDistributionLists": [],
+  "arrangerInvitees": [
+    {
+      "marketParticipantId": "a94a3a08-ba9a-4f0a-8860-e5ee4496c5e1",
+      "countryOfDomicile": "United Kingdom",
+      "nameOfOrganization": "Spurqlabs",
+      "users": [
+        {
+          "arrangerRoles": [
+            "ARRANGER"
+          ],
+          "userName": "Arranger1 DemoSpurqlabs",
+          "firstName": "Arranger1",
+          "lastName": "DemoSpurqlabs",
+          "designation": "Head Loan Syndications",
+          "userRoles": [
+            "DEAL_CREATOR"
+          ],
+          "email": "arranger1.spq@getnada.com"
+        }
+      ]
+    }
+  ],
+  "investors": [
+    {
+      "mpId": "2b5d8967-d006-4fdb-bd1d-bb181b0c9357",
+      "mpName": "ADCB",
+      "invitationGroupId": "a58344c8-0f97-4542-b750-8e99492e8d59",
+      "users": [
+        {
+          "userEmail": "on@inboxbear.com"
+        }
+      ]
+    }
+  ],
+  "invitees": [
+    {
+      "marketParticipantId": "2b5d8967-d006-4fdb-bd1d-bb181b0c9357",
+      "nameOfOrganization": "ADCB",
+      "category": "Bank",
+      "city": "NYK",
+      "countryOfDomicile": "Belarus",
+      "address": null,
+      "regulator": null,
+      "status": "LIVE",
+      "logoUrl": "https://docx-sit.s3.amazonaws.com/private/2b5d8967-d006-4fdb-bd1d-bb181b0c9357/media/highest_1716354675.svg?response-content-disposition=attachment%3B&response-content-type=image%2Fsvg%2Bxml&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZW75R6LMUAJ6HGPR%2F20250701%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20250701T083735Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=da1762a00dfc6276c6a867e7234e84566cbb88d20e6f3cc753ff1a4137f29c17",
+      "creditRatings": {
+        "moodyRating": "Not Rated",
+        "fitchRating": "Not Rated",
+        "sAndPRating": "Not Rated",
+        "equivalentRating": "Not Rated"
+      },
+      "users": [
+        {
+          "extUserId": "09c5959c-613e-4ad3-af47-e2b719dd9466",
+          "firstName": "APS Updated",
+          "lastName": "Test",
+          "email": "on@inboxbear.com",
+          "userName": "APS Updated Test",
+          "designation": "Tester",
+          "contactNumber": "+918976545678",
+          "department": "",
+          "phone": "+918976545678",
+          "roles": [
+            "USER"
+          ],
+          "last_login": "2025-06-30 05:11:56+00:00",
+          "lastLoginDatetime": "2025-06-30 05:11:56+00:00",
+          "isEmailVerified": true,
+          "isPasswordUpdated": true,
+          "market_participant_id": "2b5d8967-d006-4fdb-bd1d-bb181b0c9357",
+          "user_id": "27340894-c311-4784-8b1e-e413c6d4af19",
+          "mp_is_automatic_live": false,
+          "org_name": "ADCB",
+          "mp_live_from": "2024-03-11 10:13:45.096499+00:00",
+          "registration_date": "2024-03-11 09:47:29.241568+00:00",
+          "mp_status": "LIVE",
+          "created_at": "2025-04-01 06:38:09.847671+00:00",
+          "country": "Belarus",
+          "is_registered": true,
+          "is_trained": false,
+          "include_to_lb_directory": false,
+          "isRequestInitiator": false,
+          "isRequestAcceptor": false,
+          "isCurrentUser": false,
+          "isActive": true,
+          "selected": true,
+          "userRoles": []
+        }
+      ],
+      "partnershipStatus": null,
+      "isRecommendedMP": true,
+      "invitationGroupId": "a58344c8-0f97-4542-b750-8e99492e8d59"
+    }
+  ],
+  "inviteeDistributionLists": []
+}
