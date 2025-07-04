@@ -8,7 +8,9 @@ Feature: get-mpp-logos API Validation
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
       | scenarioName   | method | url                    | headers        | queryFile | bodyFile              | statusCode | schemaFile               | contentType | fields         |
-#      | Valid creation | POST   | /api/v1//get-mpp-logos | NA             | NA        | get-mpp-logos_Request | 200        | get-mpp-logos_Schema_200 | json        | type,success   |
-#      | Bad request    | POST   | /api/v1//get-mpp-logos | NA             | NA        | get-mpp-logos_Request | 400        | NA                       | text        |                           |
+      | Valid creation | POST   | /api/v1//get-mpp-logos | NA             | NA        | get-mpp-logos_Request | 200        | get-mpp-logos_Schema_200 | json        | type,success   |
+#      | Bad request    | POST   | /api/v1//get-mpp-logos | NA             | NA        | get-mpp-logos_Request | 400        |                          |             |                |
       | Unauthorized   | POST   | /api/v1//get-mpp-logos | InvalidHeaders | NA        | get-mpp-logos_Request | 401        | NA                       | json        | Jwt is expired |
-#      | Forbidden      | POST   | /api/v1//get-mpp-logos | InvestorToken  | NA        | get-mpp-logos_Request | 403        | NA                       | json        | error,Unauthorized action |
+#      | Forbidden      | POST   | /api/v1//get-mpp-logos | InvestorToken  | NA        | get-mpp-logos_Request | 403        |                          |             |                |
+#      | Duplicate resource | POST   | /api/v1//get-mpp-logos | NA             | NA        | get-mpp-logos_Request | 409        |                          |             |                           |
+#      | Validation failed  | POST   | /api/v1//get-mpp-logos | NA             | NA        | get-mpp-logos_Request | 422        |                          |             |                           |

@@ -80,6 +80,12 @@
             <version>1.5.18</version>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-devtools-v130</artifactId>
+            <version>4.26.0</version>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>

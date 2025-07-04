@@ -1,24 +1,30 @@
+
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
   "type": "object",
   "properties": {
-    "timestamp": {
-      "type": "string"
-    },
     "status": {
       "type": "integer"
     },
     "error": {
       "type": "string"
     },
-    "path": {
+    "message": {
+      "type": "string"
+    },
+    "errorDetails": {
+      "type": "array",
+      "items": {}
+    },
+    "timestamp": {
       "type": "string"
     }
   },
   "required": [
-    "timestamp",
     "status",
     "error",
-    "path"
+    "message",
+    "errorDetails",
+    "timestamp"
   ]
 }

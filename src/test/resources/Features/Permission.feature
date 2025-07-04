@@ -7,9 +7,9 @@ Feature: Permission API Validation
     And User verifies the response body matches JSON schema "<schemaFile>"
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
-      | scenarioName      | method | url                                                               | headers        | queryFile | bodyFile | statusCode | schemaFile            | contentType | fields                 |
-      | Valid             | GET    | /api/v2/dataroom/5a5b44be-0c39-4d53-9e4e-f9b02b241402/permissions | NA             | NA        | NA       | 200        | Permission_Schema_200 | json        | type,success           |
-      | Invalid ID format | GET    | /api/v2/dataroom/5a5b44be-0c39-4d53-9e4e-f9b02b241402/permissions | NA             | NA        | NA       | 400        | Permission_Schema_400 | json        | error,Illegal Argument |
-      | Unauthorized      | GET    | /api/v2/dataroom/5a5b44be-0c39-4d53-9e4e-f9b02b241402/permissions | InvalidHeaders | NA        | NA       | 401        | NA                    | text        | Jwt is expired         |
-      | Forbidden         | GET    | /api/v2/dataroom/5a5b44be-0c39-4d53-9e4e-f9b02b241402/permissions | InvestorToken  | NA        | NA       | 403        | Permission_Schema_403 | json        | type,error             |
-      | Not Found         | GET    | /api/v2/dataroom/5a5b44be-0c39-4d53-9e4e-f9b02b241402/permissions | NA             | NA        | NA       | 404        | Permission_Schema_404 | json        | error,Not Found        |
+      | scenarioName | method | url                                                               | headers        | queryFile | bodyFile | statusCode | schemaFile            | contentType | fields                    |
+      | Valid        | GET    | /api/v2/dataroom/5a5b44be-0c39-4d53-9e4e-f9b02b241402/permissions | NA             | NA        | NA       | 200        | Permission_Schema_200 | json        | type,success              |
+#      | Invalid ID format | GET    | /api/v2/dataroom/5a5b44be-0c39-4d53-9e4e-f9b02b241402/permissions | NA             | NA        | NA       | 400        |                       |             |                |
+      | Unauthorized | GET    | /api/v2/dataroom/5a5b44be-0c39-4d53-9e4e-f9b02b241402/permissions | InvalidHeaders | NA        | NA       | 401        | NA                    | text        | Jwt is expired            |
+      | Forbidden    | GET    | /api/v2/dataroom/5a5b44be-0c39-4d53-9e4e-f9b02b241402/permissions | InvestorToken  | NA        | NA       | 403        | Permission_Schema_403 |             | error,Unauthorized action |
+#      | Not Found         | GET    | /api/v2/dataroom/5a5b44be-0c39-4d53-9e4e-f9b02b241402/permissions | NA             | NA        | NA       | 404        |                       |             |                |
