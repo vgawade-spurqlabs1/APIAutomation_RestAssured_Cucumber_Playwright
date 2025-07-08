@@ -1,13 +1,6 @@
 {
-  "id": "8bcec917-be10-4dd3-858f-1c5dbfcd29f5",
   "originLoanId": null,
-  "userId": "86804eb8-1258-48ee-9058-50dfeca4932c",
-  "userName": "Arranger1 DemoSpurqlabs",
-  "userDesignation": "Head Loan Syndications",
-  "mpId": "a94a3a08-ba9a-4f0a-8860-e5ee4496c5e1",
-  "mpName": "Spurqlabs",
-  "arrangerLegalName": null,
-  "borrowerName": "New_Borrower_1751306048171",
+  "borrowerName": "ABC Technologies Inc",
   "borrowerCountry": "",
   "borrowerType": "",
   "region": "",
@@ -15,30 +8,13 @@
   "sic": "",
   "parent": "",
   "guarantor": "",
-  "documentationType": "LMA",
-  "commitmentDate": 1751481000000,
-  "launchDate": 1749061800000,
-  "publishedDate": 0,
-  "notes": "",
-  "inviteOnly": true,
-  "state": "DRAFT",
-  "dataRoomId": null,
-  "ndaDocId": null,
-  "mine": true,
-  "creatorMp": true,
-  "arranger": true,
-  "invitationStatus": null,
-  "ndaType": "NONE",
-  "ndaResponseMethod": null,
-  "ndaResponseType": null,
-  "inviteLenderPermission": "NOT_ALLOWED",
+  "launchDate": null,
+  "commitmentDate": 1753381800000,
   "tranches": [
     {
-      "id": "831d718c-d8ae-4f88-8b1f-c4e8d4dc2c1e",
-      "trancheName": "Tranche-1",
-      "dealSize": "222222222222000000",
+      "dealCurrency": "INR",
+      "dealSize": "102310000000",
       "dealSizeOption": "1000000",
-      "dealCurrency": "AED",
       "tenorMaturity": 2,
       "loanPurpose": "",
       "trancheType": "",
@@ -46,19 +22,24 @@
       "rating": "",
       "ranking": "",
       "securityValues": [],
+      "trancheName": "Tranche-1",
       "interestRateType": "",
       "interestRate": null,
-      "benchmark": "",
       "margin": null,
+      "benchmark": "",
       "minTicketSize": null,
       "maxTicketSize": null,
-      "acceptedAmount": 0,
-      "createdAt": "2025-06-30T13:24:45.812",
-      "trancheResponses": [],
       "actualDealSizeUnit": ""
     }
   ],
+  "documentationType": "",
+  "notes": "",
+  "ndaDocId": "0e3be421-4cce-44e6-b90f-8b577fb14aee",
+  "invitationLetterId": null,
   "docs": [],
+  "ndaType": "BESPOKE",
+  "ndaResponseType": "USER",
+  "ndaResponseMethod": "ELECTRONIC",
   "arrangers": [
     {
       "arrangerMpId": "a94a3a08-ba9a-4f0a-8860-e5ee4496c5e1",
@@ -79,7 +60,7 @@
   "arrangerOrgs": [
     {
       "id": null,
-      "mpId": null,
+      "mpId": "a94a3a08-ba9a-4f0a-8860-e5ee4496c5e1",
       "mpName": "Spurqlabs",
       "countryOfDomicile": "United Kingdom",
       "titles": [
@@ -88,7 +69,6 @@
       "users": [
         {
           "userEmail": "arranger1.spq@getnada.com",
-          "userName": "Arranger1 DemoSpurqlabs",
           "userFirstName": "Arranger1",
           "userLastName": "DemoSpurqlabs",
           "userDesignation": "Head Loan Syndications",
@@ -100,39 +80,11 @@
     }
   ],
   "lenders": [],
-  "responses": [],
-  "accessRequests": [],
-  "cps": [],
-  "allocationApprovers": [],
-  "arrangerInviteeEmails": [],
-  "arrangerInviteeDistributionLists": [],
-  "arrangerInvitees": [
-    {
-      "marketParticipantId": "a94a3a08-ba9a-4f0a-8860-e5ee4496c5e1",
-      "countryOfDomicile": "United Kingdom",
-      "nameOfOrganization": "Spurqlabs",
-      "users": [
-        {
-          "arrangerRoles": [
-            "ARRANGER"
-          ],
-          "userName": "Arranger1 DemoSpurqlabs",
-          "firstName": "Arranger1",
-          "lastName": "DemoSpurqlabs",
-          "designation": "Head Loan Syndications",
-          "userRoles": [
-            "DEAL_CREATOR"
-          ],
-          "email": "arranger1.spq@getnada.com"
-        }
-      ]
-    }
-  ],
   "investors": [
     {
       "mpId": "2b5d8967-d006-4fdb-bd1d-bb181b0c9357",
       "mpName": "ADCB",
-      "invitationGroupId": "a58344c8-0f97-4542-b750-8e99492e8d59",
+      "invitationGroupId": "c9be596f-37e0-4dc4-8eac-147c9ff5dedb",
       "users": [
         {
           "userEmail": "on@inboxbear.com"
@@ -140,6 +92,7 @@
       ]
     }
   ],
+  "inviteOnly": true,
   "invitees": [
     {
       "marketParticipantId": "2b5d8967-d006-4fdb-bd1d-bb181b0c9357",
@@ -150,7 +103,7 @@
       "address": null,
       "regulator": null,
       "status": "LIVE",
-      "logoUrl": "https://docx-sit.s3.amazonaws.com/private/2b5d8967-d006-4fdb-bd1d-bb181b0c9357/media/highest_1716354675.svg?response-content-disposition=attachment%3B&response-content-type=image%2Fsvg%2Bxml&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZW75R6LMUAJ6HGPR%2F20250701%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20250701T083735Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=da1762a00dfc6276c6a867e7234e84566cbb88d20e6f3cc753ff1a4137f29c17",
+      "logoUrl": "https://docx-sit.s3.amazonaws.com/private/2b5d8967-d006-4fdb-bd1d-bb181b0c9357/media/highest_1716354675.svg?response-content-disposition=attachment%3B&response-content-type=image%2Fsvg%2Bxml&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAZW75R6LMUAJ6HGPR%2F20250704%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20250704T042711Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=aa182b3254ff9763bd358960b0df97e6ce3ba49ff85724ce6ebf3edb5b069ffb",
       "creditRatings": {
         "moodyRating": "Not Rated",
         "fitchRating": "Not Rated",
@@ -171,8 +124,8 @@
           "roles": [
             "USER"
           ],
-          "last_login": "2025-06-30 05:11:56+00:00",
-          "lastLoginDatetime": "2025-06-30 05:11:56+00:00",
+          "last_login": "2025-07-03 11:29:09+00:00",
+          "lastLoginDatetime": "2025-07-03 11:29:09+00:00",
           "isEmailVerified": true,
           "isPasswordUpdated": true,
           "market_participant_id": "2b5d8967-d006-4fdb-bd1d-bb181b0c9357",
@@ -197,8 +150,44 @@
       ],
       "partnershipStatus": null,
       "isRecommendedMP": true,
-      "invitationGroupId": "a58344c8-0f97-4542-b750-8e99492e8d59"
+      "invitationGroupId": "c9be596f-37e0-4dc4-8eac-147c9ff5dedb"
     }
   ],
-  "inviteeDistributionLists": []
+  "inviteeDistributionLists": [],
+  "dealTeamDetails": [],
+  "topActiveLenders": [],
+  "marketSoundingData": [],
+  "inviteLenderPermission": "NOT_ALLOWED",
+  "arrangerInvitees": [
+    {
+      "nameOfOrganization": "Spurqlabs",
+      "countryOfDomicile": "United Kingdom",
+      "marketParticipantId": "a94a3a08-ba9a-4f0a-8860-e5ee4496c5e1",
+      "logoUrl": null,
+      "users": [
+        {
+          "firstName": "Arranger1",
+          "lastName": "DemoSpurqlabs",
+          "email": "arranger1.spq@getnada.com",
+          "isMPLive": true,
+          "marketParticipantId": "a94a3a08-ba9a-4f0a-8860-e5ee4496c5e1",
+          "user_id": "0bf311d9-a4f9-4dc3-a6f3-c1f337f0a76c",
+          "roles": [
+            "ADMINISTRATOR"
+          ],
+          "org_name": "Spurqlabs",
+          "org_country": "United Kingdom",
+          "designation": "Head Loan Syndications",
+          "phone_number": "+447839832982",
+          "userRoles": [
+            "DEAL_CREATOR"
+          ],
+          "arrangerRoles": [
+            "ARRANGER"
+          ]
+        }
+      ]
+    }
+  ],
+  "arrangerInviteeDistributionLists": []
 }

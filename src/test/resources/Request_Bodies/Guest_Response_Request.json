@@ -9,7 +9,7 @@
   "lenderCountry": "India",
   "trancheResponses": [
     {
-      "id": "b905befb-6277-48c4-bef6-768e95981f7a",
+      "id": "{trancheId}",
       "committedAmount": "1111111111"
     }
   ],

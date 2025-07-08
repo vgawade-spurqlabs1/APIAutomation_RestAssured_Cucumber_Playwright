@@ -87,7 +87,7 @@
       "type": "boolean"
     },
     "invitationStatus": {
-      "type": "null"
+      "type": "string"
     },
     "ndaType": {
       "type": "string"
@@ -170,7 +170,91 @@
             },
             "trancheResponses": {
               "type": "array",
-              "items": {}
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "investorId": {
+                      "type": "string"
+                    },
+                    "lenderUserId": {
+                      "type": "null"
+                    },
+                    "lenderUserEmail": {
+                      "type": "string"
+                    },
+                    "lenderUserName": {
+                      "type": "null"
+                    },
+                    "lenderUserDesignation": {
+                      "type": "null"
+                    },
+                    "lenderMpId": {
+                      "type": "null"
+                    },
+                    "lenderUserOrganization": {
+                      "type": "string"
+                    },
+                    "lenderUserCountry": {
+                      "type": "string"
+                    },
+                    "dealCurrency": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "null"
+                    },
+                    "allocationAmount": {
+                      "type": "null"
+                    },
+                    "allocationStatus": {
+                      "type": "boolean"
+                    },
+                    "allocatedBy": {
+                      "type": "null"
+                    },
+                    "allocationApprovedBy": {
+                      "type": "null"
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    },
+                    "commitmentLetterId": {
+                      "type": "null"
+                    },
+                    "commitmentLetterDate": {
+                      "type": "integer"
+                    },
+                    "state": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "investorId",
+                    "lenderUserId",
+                    "lenderUserEmail",
+                    "lenderUserName",
+                    "lenderUserDesignation",
+                    "lenderMpId",
+                    "lenderUserOrganization",
+                    "lenderUserCountry",
+                    "dealCurrency",
+                    "amount",
+                    "allocationAmount",
+                    "allocationStatus",
+                    "allocatedBy",
+                    "allocationApprovedBy",
+                    "createdAt",
+                    "commitmentLetterId",
+                    "commitmentLetterDate",
+                    "state"
+                  ]
+                }
+              ]
             }
           },
           "required": [
@@ -770,10 +854,10 @@
                   "type": "boolean"
                 },
                 "ndaSkippedBy": {
-                  "type": "null"
+                  "type": "string"
                 },
                 "ndaSkippedDate": {
-                  "type": "null"
+                  "type": "integer"
                 },
                 "invitedByUserId": {
                   "type": "string"
@@ -869,7 +953,99 @@
     },
     "responses": {
       "type": "array",
-      "items": {}
+      "items": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "investorId": {
+              "type": "string"
+            },
+            "lenderUserId": {
+              "type": "string"
+            },
+            "lenderUserEmail": {
+              "type": "string"
+            },
+            "lenderUserName": {
+              "type": "string"
+            },
+            "lenderUserDesignation": {
+              "type": "string"
+            },
+            "lenderMpId": {
+              "type": "string"
+            },
+            "lenderUserOrganization": {
+              "type": "string"
+            },
+            "lenderUserCountry": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "null"
+            },
+            "responseReceivedOn": {
+              "type": "integer"
+            },
+            "commitmentLetterId": {
+              "type": "null"
+            },
+            "commitmentLetterDate": {
+              "type": "integer"
+            },
+            "state": {
+              "type": "string"
+            },
+            "initiatedByArranger": {
+              "type": "boolean"
+            },
+            "rejectionReason": {
+              "type": "string"
+            },
+            "otherDocs": {
+              "type": "array",
+              "items": {}
+            },
+            "kycCompletions": {
+              "type": "array",
+              "items": {}
+            },
+            "internalApprovals": {
+              "type": "array",
+              "items": {}
+            },
+            "trancheResponses": {
+              "type": "array",
+              "items": {}
+            }
+          },
+          "required": [
+            "id",
+            "investorId",
+            "lenderUserId",
+            "lenderUserEmail",
+            "lenderUserName",
+            "lenderUserDesignation",
+            "lenderMpId",
+            "lenderUserOrganization",
+            "lenderUserCountry",
+            "notes",
+            "responseReceivedOn",
+            "commitmentLetterId",
+            "commitmentLetterDate",
+            "state",
+            "initiatedByArranger",
+            "rejectionReason",
+            "otherDocs",
+            "kycCompletions",
+            "internalApprovals",
+            "trancheResponses"
+          ]
+        }
+      ]
     },
     "accessRequests": {
       "type": "array",

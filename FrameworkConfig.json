@@ -9,7 +9,7 @@
   "Schema": "src/test/resources/Schema/",
   "TestResultsDir": "test-output/",
   "headers": "src/test/resources/headers/",
-  "Files_Path": "/src/test/resources/Upload_Files/",
+  "Files_Path": "src/test/resources/Upload_Files/",
   "PrimarySetupMethod": "POST",
   "PrimarySetupUrl": "/api/v1/loan-syndications/draft/{locationId}/setup",
   "PrimarySetupRequestBody": "Primary_Setup_Request.json",
@@ -18,7 +18,10 @@
   "DraftRequestBody": "Draft_Request.json",
   "GetDealsMethod": "GET",
   "GetDealsUrl": "/api/v1/loan-syndications?page=0&size=10&state=OPEN&type=MY&borrowerName=",
-  "DealDetails": "DealDetails.json"
+  "DealDetails": "DealDetails.json",
+  "SearchBorrowerMethod": "POST",
+  "SearchBorrowerUrl": "/api/v1/platform-assets/search",
+  "SearchBorrowerRequestBody": "Search_Borrower_Request.json"
 }
 
 
