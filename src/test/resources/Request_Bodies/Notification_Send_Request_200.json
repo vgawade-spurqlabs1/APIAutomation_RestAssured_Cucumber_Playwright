@@ -1,0 +1,16 @@
+{
+  "to_emails": [
+    "on^@inboxbear.com",
+    "un_dealteam^@inboxbear.com"
+  ],
+  "cc_emails": [
+    ""
+  ],
+  "subject": "New Message",
+  "email_body": "<p>wdf</p>",
+  "from_user_name": "Patrick braneli",
+  "from_org_name": "Alcentra",
+  "attachments": [],
+  "source_type": "PRIMARY",
+  "source_id": "{dealId}"
+}
