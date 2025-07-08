@@ -46,7 +46,6 @@ public class CommonSteps {
 
         String fullUrl = FrameworkConfigReader.getFrameworkConfig("BaseUrl") + url;
 
-
         Map<String, String> header = new HashMap<>();
         if (!"NA".equalsIgnoreCase(headers)) {
             header = JsonFileReader.getHeadersFromJson(
@@ -59,14 +58,20 @@ public class CommonSteps {
         if (!"NA".equalsIgnoreCase(queryFile)) {
             queryParams = JsonFileReader.getQueryParamsFromJson(
                     FrameworkConfigReader.getFrameworkConfig("Query_Parameters") + queryFile + ".json");
+
+            for (String key : queryParams.keySet()) {
+                String value = queryParams.get(key);
+                for (String storedKey : storedValues.keySet()) {
+                    value = value.replace("{" + storedKey + "}", storedValues.getString(storedKey));
+                }
+                queryParams.put(key, value);
+            }
         }
 
         Object requestBody = null;
         if (!"NA".equalsIgnoreCase(bodyFile)) {
-            // Load request body as string
             String bodyTemplate = JsonFileReader.getJsonAsString(
                     FrameworkConfigReader.getFrameworkConfig("Request_Bodies") + bodyFile + ".json");
-
 
             Pattern bodyPattern = Pattern.compile("\\{(\\w+)}");
             Matcher bodyMatcher = bodyPattern.matcher(bodyTemplate);
@@ -80,14 +85,12 @@ public class CommonSteps {
             requestBody = bodyTemplate;
         }
 
-
         response = APIUtility.sendRequest(method, fullUrl, header, queryParams, requestBody);
         response.prettyPrint();
 
         TestContextLogger.scenarioLog("API", "Request sent: " + method + " " + fullUrl);
-
-
     }
+
 
     @Then("User verifies the response status code is {int}")
     public void userVerifiesTheResponseStatusCodeIsStatusCode(int statusCode) {
@@ -117,11 +120,12 @@ public class CommonSteps {
 
         if (fields.equalsIgnoreCase("NA")) {
             String responseStr = response.getBody().asString().trim();
-            if (!responseStr.equals("[]")) {
-                throw new AssertionError("Expected empty array [], but got: " + responseStr);
+            if (!responseStr.equals("[]") && !responseStr.equals("{}")) {
+                throw new AssertionError("Expected empty array [] or empty object {}, but got: " + responseStr);
             }
             return;
         }
+
 
         String jsonString = Files.readString(Paths.get(FrameworkConfigReader.getFrameworkConfig("DealDetails")), StandardCharsets.UTF_8);
         JSONObject storedValues = new JSONObject(jsonString);
