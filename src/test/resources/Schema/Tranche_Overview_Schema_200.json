@@ -131,7 +131,7 @@
               "type": "null"
             },
             "allocationAmount": {
-              "type": "integer"
+              "type": "null"
             },
             "allocated": {
               "type": "boolean"

@@ -2,7 +2,7 @@
   "dealroomId": "5195872c-069f-4e6c-b48b-d30d3b3939eb",
   "userId": "33e02d21-c017-4487-bf49-63a9188450a9",
   "mpId": "964319ea-e94a-4c4a-97ad-6e82cc512e5e",
-  "borrowerName": "fty",
+  "borrowerName": "{borrowerName}",
   "arrangers": [
     {
       "userId": "2c4bb1be-7dcf-4dac-87bf-25d7189aeeae",
