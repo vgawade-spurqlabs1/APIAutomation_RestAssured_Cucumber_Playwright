@@ -8,7 +8,7 @@ Feature: Notes API Validation
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
       | scenarioName      | method | url                                                              | headers        | queryFile | bodyFile | statusCode | schemaFile       | contentType | fields                    |
-      | Valid             | GET    | /api/v1/loan-syndications/{dealId}/investors/{investorId}/notes  | NA             | NA        | NA       | 200        | Notes_Schema_200 | json        | [0].note,null             |
+      | Valid             | GET    | /api/v1/loan-syndications/{dealId}/investors/{investorId}/notes  | NA             | NA        | NA       | 200        | Notes_Schema_200 | json        | note, This is Note        |
       | Invalid ID format | GET    | /api/v1/loan-syndications/{dealId}_/investors/{investorId}/notes | NA             | NA        | NA       | 400        | Notes_Schema_400 | json        | error,Illegal Argument    |
       | Unauthorized      | GET    | /api/v1/loan-syndications/{dealId}/investors/{investorId}/notes  | InvalidHeaders | NA        | NA       | 401        | NA               | text        | Jwt is expired            |
       | Forbidden         | GET    | /api/v1/loan-syndications/{dealId}/investors/{investorId}/notes  | InvestorToken  | NA        | NA       | 403        | Notes_Schema_403 | json        | error,Unauthorized action |

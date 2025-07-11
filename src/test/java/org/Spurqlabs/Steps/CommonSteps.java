@@ -6,32 +6,28 @@ import io.restassured.response.Response;
 import org.Spurqlabs.Core.TestContext;
 import org.Spurqlabs.Utils.*;
 import org.json.JSONObject;
+import org.json.JSONArray;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.json.JSONArray;
-import java.util.List;
-
-
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.Matchers.equalTo;
 
-public class CommonSteps {
+public class CommonSteps extends TestContext {
     private Response response;
+
+    JSONObject dealDetails = new JSONObject();
+    private String lastUrl;
 
     @When("User sends {string} request to {string} with headers {string} and query file {string} and body file {string}")
     public void user_sends_request_to_with_query_file_and_body_file(String method, String url, String headers, String queryFile, String bodyFile) throws IOException {
-
         String jsonString = Files.readString(Paths.get(FrameworkConfigReader.getFrameworkConfig("DealDetails")), StandardCharsets.UTF_8);
         JSONObject storedValues = new JSONObject(jsonString);
 
@@ -45,20 +41,18 @@ public class CommonSteps {
         }
 
         String fullUrl = FrameworkConfigReader.getFrameworkConfig("BaseUrl") + url;
+        this.lastUrl = url;
 
         Map<String, String> header = new HashMap<>();
         if (!"NA".equalsIgnoreCase(headers)) {
-            header = JsonFileReader.getHeadersFromJson(
-                    FrameworkConfigReader.getFrameworkConfig("headers") + headers + ".json");
+            header = JsonFileReader.getHeadersFromJson(FrameworkConfigReader.getFrameworkConfig("headers") + headers + ".json");
         } else {
             header.put("cookie", TokenManager.getToken());
         }
 
         Map<String, String> queryParams = new HashMap<>();
         if (!"NA".equalsIgnoreCase(queryFile)) {
-            queryParams = JsonFileReader.getQueryParamsFromJson(
-                    FrameworkConfigReader.getFrameworkConfig("Query_Parameters") + queryFile + ".json");
-
+            queryParams = JsonFileReader.getQueryParamsFromJson(FrameworkConfigReader.getFrameworkConfig("Query_Parameters") + queryFile + ".json");
             for (String key : queryParams.keySet()) {
                 String value = queryParams.get(key);
                 for (String storedKey : storedValues.keySet()) {
@@ -70,9 +64,7 @@ public class CommonSteps {
 
         Object requestBody = null;
         if (!"NA".equalsIgnoreCase(bodyFile)) {
-            String bodyTemplate = JsonFileReader.getJsonAsString(
-                    FrameworkConfigReader.getFrameworkConfig("Request_Bodies") + bodyFile + ".json");
-
+            String bodyTemplate = JsonFileReader.getJsonAsString(FrameworkConfigReader.getFrameworkConfig("Request_Bodies") + bodyFile + ".json");
             Pattern bodyPattern = Pattern.compile("\\{(\\w+)}");
             Matcher bodyMatcher = bodyPattern.matcher(bodyTemplate);
             while (bodyMatcher.find()) {
@@ -81,16 +73,18 @@ public class CommonSteps {
                     bodyTemplate = bodyTemplate.replace("{" + key + "}", storedValues.getString(key));
                 }
             }
-
             requestBody = bodyTemplate;
         }
 
         response = APIUtility.sendRequest(method, fullUrl, header, queryParams, requestBody);
         response.prettyPrint();
-
         TestContextLogger.scenarioLog("API", "Request sent: " + method + " " + fullUrl);
-    }
 
+        if (scenario.toString().contains("Create Notes")){
+            dealDetails.put("noteId", (Object) response.path("id"));
+        }
+        JsonFileReader.updateJsonFile(FrameworkConfigReader.getFrameworkConfig("DealDetails"), dealDetails);
+    }
 
     @Then("User verifies the response status code is {int}")
     public void userVerifiesTheResponseStatusCodeIsStatusCode(int statusCode) {
@@ -117,7 +111,6 @@ public class CommonSteps {
 
     @Then("User verifies fields in response: {string} with content type {string}")
     public void userVerifiesFieldsInResponseWithContentType(String contentType, String fields) throws IOException {
-
         if (fields.equalsIgnoreCase("NA")) {
             String responseStr = response.getBody().asString().trim();
             if (!responseStr.equals("[]") && !responseStr.equals("{}")) {
@@ -125,7 +118,6 @@ public class CommonSteps {
             }
             return;
         }
-
 
         String jsonString = Files.readString(Paths.get(FrameworkConfigReader.getFrameworkConfig("DealDetails")), StandardCharsets.UTF_8);
         JSONObject storedValues = new JSONObject(jsonString);
@@ -208,7 +200,6 @@ public class CommonSteps {
                             response.then().body(path, org.hamcrest.Matchers.hasItem(expected));
                         } else {
                             Object expectedConverted = expected;
-
                             try {
                                 if (actualValue instanceof Integer) {
                                     expectedConverted = Integer.parseInt(expected);
@@ -217,9 +208,7 @@ public class CommonSteps {
                                 } else if (actualValue instanceof Boolean) {
                                     expectedConverted = Boolean.parseBoolean(expected);
                                 }
-                            } catch (Exception ex) {
-
-                            }
+                            } catch (Exception ignored) {}
 
                             response.then().body(path, equalTo(expectedConverted));
                         }
@@ -251,10 +240,24 @@ public class CommonSteps {
             TestContextLogger.scenarioLog("API", "Validation failed: " + e.getMessage());
             throw e;
         }
+
+        try {
+            if (lastUrl != null && lastUrl.contains("/notes")) {
+                JSONArray arr = new JSONArray(response.getBody().asString().trim());
+                if (!arr.isEmpty()) {
+                    String noteId = arr.getJSONObject(0).optString("id", null);
+                    if (noteId != null) {
+                        String path = FrameworkConfigReader.getFrameworkConfig("DealDetails");
+                        JSONObject obj = new JSONObject(Files.readString(Paths.get(path), StandardCharsets.UTF_8));
+                        obj.put("noteId", noteId);
+                        Files.write(Paths.get(path), obj.toString(4).getBytes(StandardCharsets.UTF_8));
+                    }
+                }
+            }
+        } catch (Exception e) {
+            TestContextLogger.scenarioLog("API", "Note ID extract failed: " + e.getMessage());
+        }
     }
-
-
-
 
     @When("User uploads file using {string} request to {string} with headers {string} and file {string} and fileName {string}")
     public void userUploadsFile(String method, String url, String headers, String filePath, String fileName) throws IOException {
@@ -282,5 +285,4 @@ public class CommonSteps {
         response.prettyPrint();
         TestContextLogger.scenarioLog("API", "Request sent: " + method + " " + fullUrl);
     }
-
 }

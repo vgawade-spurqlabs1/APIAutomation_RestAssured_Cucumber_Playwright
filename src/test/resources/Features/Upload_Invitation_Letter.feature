@@ -7,8 +7,8 @@ Feature: Upload Invitation Letter API Validation
     And User verifies fields in response: "<contentType>" with content type "<fields>"
 
     Examples:
-      | scenarioName        | method | url               | headers        | filePath              | fileName              | statusCode | contentType | fields          |
-      | Valid PDF Upload    | POST   | /api/v1/documents | NA             | Invitation_Letter.pdf | Invitation_Letter.pdf | 200        | json        | type,success    |
-      | Invalid File Type   | POST   | /api/v1/documents | NA             | Invitation_Letter.txt | Invitation_Letter.txt | 400        | json        | type, error     |
-      | Unauthorized Access | POST   | /api/v1/documents | InvalidHeaders | Invitation_Letter.pdf | Invitation_Letter.pdf | 401        | json        | Jwt is expired  |
+      | scenarioName        | method | url               | headers        | filePath              | fileName              | statusCode | contentType | fields               |
+      | Valid PDF Upload    | POST   | /api/v1/documents | NA             | Invitation_Letter.pdf | Invitation_Letter.pdf | 200        | json        | type,application/pdf |
+      | Invalid File Type   | POST   | /api/v1/documents | NA             | Invitation_Letter.txt | Invitation_Letter.txt | 400        | json        | type, error          |
+      | Unauthorized Access | POST   | /api/v1/documents | InvalidHeaders | Invitation_Letter.pdf | Invitation_Letter.pdf | 401        | text        | Jwt is expired       |
 #      | Forbidden Access    | POST   | /api/v1/documents | InvestorToken  | Invitation_Letter.pdf | Invitation_Letter.pdf | 403        | json        | error,Forbidden |
