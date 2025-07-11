@@ -8,7 +8,7 @@ Feature: Skip NDA API Validation
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
       | scenarioName  | method | url                                                                   | headers        | queryFile | bodyFile | statusCode | schemaFile          | contentType | fields                    |
-      | Valid update  | PUT    | /api/v1/loan-syndications/{dealId}/investors/{lenderMpid}/skip-nda    | NA             | NA        | NA       | 200        | NA                  |             | NA                        |
+      | Valid update  | PUT    | /api/v1/loan-syndications/{dealId}/investors/{lenderMpid}/skip-nda    | NA             | NA        | NA       | 200        | NA                  |             |                         |
       | Invalid input | PUT    | /api/v1/loan-syndications/{dealId}sd3/investors/{lenderMpid}/skip-nda | NA             | NA        | NA       | 400        | Skip_NDA_Schema_400 | json        | error, Illegal Argument   |
       | Unauthorized  | PUT    | /api/v1/loan-syndications/{dealId}/investors/{lenderMpid}/skip-nda    | InvalidHeaders | NA        | NA       | 401        | NA                  | text        | Jwt is expired            |
       | Forbidden     | PUT    | /api/v1/loan-syndications/{dealId}/investors/{lenderMpid}/skip-nda    | InvestorToken  | NA        | NA       | 403        | Skip_NDA_Schema_403 | json        | error,Unauthorized action |

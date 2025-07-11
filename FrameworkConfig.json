@@ -21,7 +21,12 @@
   "DealDetails": "DealDetails.json",
   "SearchBorrowerMethod": "POST",
   "SearchBorrowerUrl": "/api/v1/platform-assets/search",
-  "SearchBorrowerRequestBody": "Search_Borrower_Request.json"
+  "SearchBorrowerRequestBody": "Search_Borrower_Request.json",
+  "UploadDocUrl": "/api/v1/documents",
+  "UploadFileName": "Transaction_Doc.pdf",
+  "EnterNotesMethod": "POST",
+  "EnterNotesRequestBody": "Enter_Notes_Request.json",
+  "getNotesMethod": "GET"
 }
 
 

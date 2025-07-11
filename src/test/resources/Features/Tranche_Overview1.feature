@@ -8,7 +8,7 @@ Feature: Tranche Overview1 API Validation
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
       | scenarioName      | method | url                                                   | headers        | queryFile | bodyFile | statusCode | schemaFile                   | contentType | fields                                           |
-      | Valid             | GET    | /api/v1/loan-syndications/{dealId}/tranches-overview  | NA             | NA        | NA       | 200        | Tranche_Overview1_Schema_200 | json        | trancheList[0].investorsInterests[0].mpId,{mpId} |
+      | Valid             | GET    | /api/v1/loan-syndications/{dealId}/tranches-overview  | NA             | NA        | NA       | 200        | Tranche_Overview1_Schema_200 | json        | trancheList[0].investorsInterests[0].mpId,{dealCreatorMpId} |
       | Invalid ID format | GET    | /api/v1/loan-syndications/{dealId}_/tranches-overview | NA             | NA        | NA       | 400        | Tranche_Overview1_Schema_400 | json        | error,Illegal Argument                           |
       | Unauthorized      | GET    | /api/v1/loan-syndications/{dealId}/tranches-overview  | InvalidHeaders | NA        | NA       | 401        | NA                           | text        | Jwt is expired                                   |
       | Forbidden         | GET    | /api/v1/loan-syndications/{dealId}/tranches-overview  | InvestorToken  | NA        | NA       | 403        | Tranche_Overview1_Schema_403 | json        | error,Unauthorized action                        |

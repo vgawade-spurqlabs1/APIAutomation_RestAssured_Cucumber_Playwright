@@ -1,10 +1,10 @@
 {
   "id": "{dealID}",
   "originLoanId": null,
-  "userId": "{userId}",
+  "userId": "{dealCreatorUserId}",
   "userName": "Arranger1 DemoSpurqlabs",
   "userDesignation": "Head Loan Syndications",
-  "mpId": "{mpId}",
+  "mpId": "{dealCreatorMpId}",
   "mpName": "Spurqlabs",
   "arrangerLegalName": null,
   "borrowerName": "{borrowerName}",
@@ -61,7 +61,7 @@
   "docs": [],
   "arrangers": [
     {
-      "arrangerMpId": "{mpId}",
+      "arrangerMpId": "{dealCreatorMpId}",
       "arrangerOrganization": "Spurqlabs",
       "arrangerDesignation": "Head Loan Syndications",
       "arrangerFullName": "Arranger1 DemoSpurqlabs",
@@ -108,7 +108,7 @@
   "arrangerInviteeDistributionLists": [],
   "arrangerInvitees": [
     {
-      "marketParticipantId": "{mpId}",
+      "marketParticipantId": "{dealCreatorMpId}",
       "countryOfDomicile": "United Kingdom",
       "nameOfOrganization": "Spurqlabs",
       "users": [

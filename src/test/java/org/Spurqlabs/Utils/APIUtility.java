@@ -1,5 +1,6 @@
 package org.Spurqlabs.Utils;
 
+import io.restassured.http.Method;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import io.restassured.RestAssured;
@@ -39,13 +40,6 @@ public class APIUtility {
         }
     }
 
-    /**
-     * Sends a multipart/form-data request for file upload.
-     * @param url the endpoint URL
-     * @param headers the header map
-     * @param multipartParams a map containing fileBody (File) and form fields
-     * @return the Response
-     */
     public static Response sendMultipartRequest(String url, Map<String, String> headers, Map<String, Object> multipartParams) {
         RequestSpecification request = RestAssured.given();
         if (headers != null && !headers.isEmpty()) {

@@ -9,15 +9,7 @@
     "searchCriteria": [
       {
         "attributeName": "borrowerName",
-        "attributeValue": "ABC"
-      },
-      {
-        "attributeName": "borrowerCountry",
-        "attributeValue": "Afghanistan"
-      },
-      {
-        "attributeName": "industry",
-        "attributeValue": "Agriculture"
+        "attributeValue": "Tata Capital Ltd"
       }
     ]
   }
