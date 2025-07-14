@@ -20,6 +20,6 @@ public class TestContextLogger extends TestContext {
         TestContextLogger.setStringContext(data, value);
         data = TestContextLogger.removeSpecialCharsFromString(data);
         value = TestContextLogger.removeDoubleEmptySpaces(value);
-        scenario.log(data + ":" + value);
+        scenarioLogger.log(data + ":" + value);
     }
 }

@@ -5,8 +5,8 @@ import io.cucumber.java.en.When;
 import io.restassured.response.Response;
 import org.Spurqlabs.Core.TestContext;
 import org.Spurqlabs.Utils.*;
-import org.json.JSONObject;
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 import java.io.File;
 import java.io.IOException;
@@ -22,8 +22,6 @@ import static org.hamcrest.Matchers.equalTo;
 
 public class CommonSteps extends TestContext {
     private Response response;
-
-    JSONObject dealDetails = new JSONObject();
     private String lastUrl;
 
     @When("User sends {string} request to {string} with headers {string} and query file {string} and body file {string}")
@@ -80,10 +78,9 @@ public class CommonSteps extends TestContext {
         response.prettyPrint();
         TestContextLogger.scenarioLog("API", "Request sent: " + method + " " + fullUrl);
 
-        if (scenario.toString().contains("Create Notes")){
-            dealDetails.put("noteId", (Object) response.path("id"));
+        if (scenarioName.contains("Create Notes") && response.getStatusCode() == 201) {
+            DealDetailsManager.put("noteId", response.path("id"));
         }
-        JsonFileReader.updateJsonFile(FrameworkConfigReader.getFrameworkConfig("DealDetails"), dealDetails);
     }
 
     @Then("User verifies the response status code is {int}")
@@ -208,7 +205,8 @@ public class CommonSteps extends TestContext {
                                 } else if (actualValue instanceof Boolean) {
                                     expectedConverted = Boolean.parseBoolean(expected);
                                 }
-                            } catch (Exception ignored) {}
+                            } catch (Exception ignored) {
+                            }
 
                             response.then().body(path, equalTo(expectedConverted));
                         }
