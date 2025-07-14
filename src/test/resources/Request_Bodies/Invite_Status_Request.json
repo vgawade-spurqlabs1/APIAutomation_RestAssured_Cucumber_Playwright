@@ -4,9 +4,9 @@
   "includeInvitationLetter": true,
   "investors": [
     {
-      "investorId": "f0821699-bbae-4202-847e-400aaa654262",
+      "investorId": "{lenderMpid}",
       "users": [
-        "34987006-30d9-4cfe-9f1b-2804f1e12c7b"
+        "{investor1LendersId}"
       ]
     }
   ]

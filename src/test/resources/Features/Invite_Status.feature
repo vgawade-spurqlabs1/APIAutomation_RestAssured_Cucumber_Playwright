@@ -7,10 +7,10 @@ Feature: Invite Status API Validation
     And User verifies the response body matches JSON schema "<schemaFile>"
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
-      | scenarioName   | method | url                                                                             | headers        | queryFile | bodyFile              | statusCode | schemaFile              | contentType | fields                    |
-      | Valid creation | POST   | /api/v1/loan-syndications/d05d0a29-cccd-42f8-a486-63ee0885b8a2/investors/invite | NA             | NA        | Invite_Status_Request | 200        | NA                      | NA          |                           |
-      | Bad Request    | POST   | /api/v1/loan-syndications/d05d0a29-cccd-42f8-a486-63ee0885b8a2/investors/invite | NA             | NA        | Invite_Status_Request | 400        | Add_Investor_Schema_400 | NA          | error,Illegal Argument    |
-      | Unauthorized   | POST   | /api/v1/loan-syndications/d05d0a29-cccd-42f8-a486-63ee0885b8a2/investors/invite | InvalidHeaders | NA        | Invite_Status_Request | 401        | NA                      | text        | Jwt is expired            |
-      | Forbidden      | POST   | /api/v1/loan-syndications/d05d0a29-cccd-42f8-a486-63ee0885b8a2/investors/invite | InvestorToken  | NA        | Invite_Status_Request | 403        | Add_Investor_Schema_403 | json        | error,Unauthorized action |
-#      | Duplicate resource | POST   | /api/v1/loan-syndications/d05d0a29-cccd-42f8-a486-63ee0885b8a2/investors/invite  | InvestorToken  | NA        | Add_Investor_Request | 409        |                         |             |                           |
-#      | Validation failed  | POST   | /api/v1/loan-syndications/d05d0a29-cccd-42f8-a486-63ee0885b8a2/investors/invite  | InvestorToken  | NA        | Add_Investor_Request | 422        |                         |             |                           |
+      | scenarioName   | method | url                                                  | headers        | queryFile | bodyFile              | statusCode | schemaFile              | contentType | fields                    |
+      | Valid creation | POST   | /api/v1/loan-syndications/{dealId}/investors/invite  | NA             | NA        | Invite_Status_Request | 200        | NA                      | NA          |                           |
+      | Bad Request    | POST   | /api/v1/loan-syndications/{dealId}_/investors/invite | NA             | NA        | Invite_Status_Request | 400        | Add_Investor_Schema_400 | NA          | error,Illegal Argument    |
+      | Unauthorized   | POST   | /api/v1/loan-syndications/{dealId}/investors/invite  | InvalidHeaders | NA        | Invite_Status_Request | 401        | NA                      | text        | Jwt is expired            |
+      | Forbidden      | POST   | /api/v1/loan-syndications/{dealId}/investors/invite  | InvestorToken  | NA        | Invite_Status_Request | 403        | Add_Investor_Schema_403 | json        | error,Unauthorized action |
+#      | Duplicate resource | POST   | /api/v1/loan-syndications/{dealId}/investors/invite  | NA  | NA        | Invite_Status_Request | 409        |                         |             |                           |
+#      | Validation failed  | POST   | /api/v1/loan-syndications/{dealId}/investors/invite  | NA  | NA        | Invite_Status_Request | 422        |                         |             |                           |

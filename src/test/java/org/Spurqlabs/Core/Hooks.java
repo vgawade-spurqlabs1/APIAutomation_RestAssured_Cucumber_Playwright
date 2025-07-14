@@ -4,25 +4,31 @@ import io.cucumber.java.Before;
 import io.cucumber.java.BeforeAll;
 import io.cucumber.java.Scenario;
 import io.restassured.response.Response;
-import org.Spurqlabs.Utils.APIUtility;
-import org.Spurqlabs.Utils.DealDetailsManager;
-import org.Spurqlabs.Utils.JsonFileReader;
-import org.Spurqlabs.Utils.TokenManager;
+import org.Spurqlabs.Utils.*;
 import org.json.JSONObject;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
+import static org.Spurqlabs.Utils.DealDetailsManager.dealDetails;
 import static org.Spurqlabs.Utils.FrameworkConfigReader.getFrameworkConfig;
 
 public class Hooks extends TestContext {
+
+    static Map<String, String> headers = new HashMap<>();
 
     @BeforeAll
     public static void executeSetupProcess() throws IOException {
 
         String token = TokenManager.getToken();
-        Map<String, String> headers = new HashMap<>();
+
         headers.put("cookie", token);
 
         // Step 1: Create Draft
@@ -61,6 +67,22 @@ public class Hooks extends TestContext {
         DealDetailsManager.put("dealCreatorUserId", getDealsResponse.path("result[0].userId"));
         DealDetailsManager.put("investor2Id", getDealsResponse.path("result[0].lenders[1].id"));
         DealDetailsManager.put("investor1MpId", getDealsResponse.path("result[0].lenders[0].lenderMpId"));
+        DealDetailsManager.put("investor1LendersId", getDealsResponse.path("result[0].lenders[0].id"));
+
+        // Step 4: Upload Document
+        String uploadDocUrl = FrameworkConfigReader.getFrameworkConfig("BaseUrl") +
+                FrameworkConfigReader.getFrameworkConfig("UploadDocUrl");
+
+        String filePath = FrameworkConfigReader.getFrameworkConfig("Files_Path") +
+                FrameworkConfigReader.getFrameworkConfig("UploadFileName");
+
+        Map<String, Object> multipartParams = new HashMap<>();
+        multipartParams.put("fileBody", new File(filePath));
+        multipartParams.put("fileName", FrameworkConfigReader.getFrameworkConfig("UploadFileName"));
+
+        Response uploadDocResponse = APIUtility.sendMultipartRequest(uploadDocUrl, headers, multipartParams);
+        DealDetailsManager.put("documentId", uploadDocResponse.path("data.documentId"));
+
     }
 
     @Before
@@ -68,4 +90,18 @@ public class Hooks extends TestContext {
         scenarioLogger = scenario;
         scenarioName = scenario.getName();
     }
+
+    @Before("@removeInvestor")
+    public void beforeScenarioRemoveInvestor() throws IOException {
+
+        String getDealsMethod = getFrameworkConfig("GetDealsMethod");
+        String jsonString = Files.readString(Paths.get(FrameworkConfigReader.getFrameworkConfig("DealDetails")), StandardCharsets.UTF_8);
+        JSONObject storedValues = new JSONObject(jsonString);
+
+        String getDealsUrl = getFrameworkConfig("BaseUrl") + getFrameworkConfig("GetDealsUrl") + storedValues.getString("borrowerName");
+
+        Response getDealsResponse = APIUtility.sendRequest(getDealsMethod, getDealsUrl, headers, null, null);
+        DealDetailsManager.put("newAddedLenderId", getDealsResponse.path("result[0].lenders[2].lenderMp.id"));
+    }
+
 }
