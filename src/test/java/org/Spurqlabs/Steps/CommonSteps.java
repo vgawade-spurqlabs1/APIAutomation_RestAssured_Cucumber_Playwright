@@ -81,6 +81,9 @@ public class CommonSteps extends TestContext {
         if (scenarioName.contains("Create Notes") && response.getStatusCode() == 201) {
             DealDetailsManager.put("noteId", response.path("id"));
         }
+        if (scenarioName.contains("DELETE Investor") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("", response.path("id"));
+        }
     }
 
     @Then("User verifies the response status code is {int}")

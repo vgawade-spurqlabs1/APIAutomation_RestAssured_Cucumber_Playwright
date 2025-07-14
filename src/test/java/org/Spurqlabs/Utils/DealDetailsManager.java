@@ -7,7 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 
 public class DealDetailsManager {
-    private static JSONObject dealDetails;
+    public static JSONObject dealDetails;
     private static final String filePath = org.Spurqlabs.Utils.FrameworkConfigReader.getFrameworkConfig("DealDetails");
 
     static {

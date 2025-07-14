@@ -1,4 +1,4 @@
 {
-  "reason": "Reject",
-  "lenderMpId": "{lenderMpid}"
+  "reason": "Rejected through Api",
+  "lenderMpId": "{newAddedLenderId}"
 }
