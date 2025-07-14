@@ -5,6 +5,7 @@ import io.cucumber.java.BeforeAll;
 import io.cucumber.java.Scenario;
 import io.restassured.response.Response;
 import org.Spurqlabs.Utils.APIUtility;
+import org.Spurqlabs.Utils.DealDetailsManager;
 import org.Spurqlabs.Utils.JsonFileReader;
 import org.Spurqlabs.Utils.TokenManager;
 import org.json.JSONObject;
@@ -47,26 +48,24 @@ public class Hooks extends TestContext {
         String getDealsUrl = getFrameworkConfig("BaseUrl") + getFrameworkConfig("GetDealsUrl") + newBorrowerName;
 
         Response getDealsResponse = APIUtility.sendRequest(getDealsMethod, getDealsUrl, headers, null, null);
-        dealDetails.put("dealId", (Object) getDealsResponse.path("result[0].id"));
-        dealDetails.put("borrowerName", (Object) getDealsResponse.path("result[0].borrowerName"));
-        dealDetails.put("trancheId", (Object) getDealsResponse.path("result[0].tranches[0].id"));
-        dealDetails.put("investorId", (Object) getDealsResponse.path("result[0].tranches[0].trancheResponses[0].investorId"));
-        dealDetails.put("arrangerEmail", (Object) getDealsResponse.path("result[0].arrangers[0].arrangerEmailId"));
-        dealDetails.put("lenderMpid", (Object) getDealsResponse.path("result[0].lenders[0].lenderMp.id"));
-        dealDetails.put("dataRoomId", (Object) getDealsResponse.path("result[0].dataRoomId"));
-        dealDetails.put("trancheResponseId", (Object) getDealsResponse.path("result[0].tranches[0].trancheResponses[0].id"));
-        dealDetails.put("ndaDocId", (Object) getDealsResponse.path("result[0].ndaDocId"));
-        dealDetails.put("dealCreatorMpId", (Object) getDealsResponse.path("result[0].mpId"));
-        dealDetails.put("dealCreatorUserId", (Object) getDealsResponse.path("result[0].userId"));
-        dealDetails.put("investor2Id", (Object) getDealsResponse.path("result[0].lenders[1].id"));
-        dealDetails.put("investor1MpId", (Object) getDealsResponse.path("result[0].lenders[0].lenderMpId"));
-
-        //  Write Ids in Json File
-        JsonFileReader.updateJsonFile(getFrameworkConfig("DealDetails"), dealDetails);
+        DealDetailsManager.put("dealId", getDealsResponse.path("result[0].id"));
+        DealDetailsManager.put("borrowerName", getDealsResponse.path("result[0].borrowerName"));
+        DealDetailsManager.put("trancheId", getDealsResponse.path("result[0].tranches[0].id"));
+        DealDetailsManager.put("investorId", getDealsResponse.path("result[0].tranches[0].trancheResponses[0].investorId"));
+        DealDetailsManager.put("arrangerEmail", getDealsResponse.path("result[0].arrangers[0].arrangerEmailId"));
+        DealDetailsManager.put("lenderMpid", getDealsResponse.path("result[0].lenders[0].lenderMp.id"));
+        DealDetailsManager.put("dataRoomId", getDealsResponse.path("result[0].dataRoomId"));
+        DealDetailsManager.put("trancheResponseId", getDealsResponse.path("result[0].tranches[0].trancheResponses[0].id"));
+        DealDetailsManager.put("ndaDocId", getDealsResponse.path("result[0].ndaDocId"));
+        DealDetailsManager.put("dealCreatorMpId", getDealsResponse.path("result[0].mpId"));
+        DealDetailsManager.put("dealCreatorUserId", getDealsResponse.path("result[0].userId"));
+        DealDetailsManager.put("investor2Id", getDealsResponse.path("result[0].lenders[1].id"));
+        DealDetailsManager.put("investor1MpId", getDealsResponse.path("result[0].lenders[0].lenderMpId"));
     }
 
     @Before
-    public void beforeScenario(Scenario scenario1) {
-        scenario = scenario1;
+    public void beforeScenario(Scenario scenario) {
+        scenarioLogger = scenario;
+        scenarioName = scenario.getName();
     }
 }
