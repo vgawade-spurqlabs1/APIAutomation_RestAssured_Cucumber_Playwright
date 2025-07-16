@@ -1,5 +1,6 @@
 package org.Spurqlabs.Core;
 
+import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.BeforeAll;
 import io.cucumber.java.Scenario;
@@ -14,10 +15,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
-import static org.Spurqlabs.Utils.DealDetailsManager.dealDetails;
 import static org.Spurqlabs.Utils.FrameworkConfigReader.getFrameworkConfig;
 
 public class Hooks extends TestContext {
@@ -102,6 +100,12 @@ public class Hooks extends TestContext {
 
         Response getDealsResponse = APIUtility.sendRequest(getDealsMethod, getDealsUrl, headers, null, null);
         DealDetailsManager.put("newAddedLenderId", getDealsResponse.path("result[0].lenders[2].lenderMp.id"));
+    }
+
+    @After
+    public void afterScenario(io.cucumber.java.Scenario scenario) {
+        boolean passed = !scenario.isFailed();
+        ScenarioResultCollector.addResult(scenario.getName(), passed);
     }
 
 }
