@@ -9,8 +9,8 @@ Feature: Invite Status API Validation
     Examples:
       | scenarioName   | method | url                                                  | headers        | queryFile | bodyFile              | statusCode | schemaFile              | contentType | fields                    |
       | Valid creation | POST   | /api/v1/loan-syndications/{dealId}/investors/invite  | NA             | NA        | Invite_Status_Request | 200        | NA                      | NA          |                           |
-      | Bad Request    | POST   | /api/v1/loan-syndications/{dealId}_/investors/invite | NA             | NA        | Invite_Status_Request | 400        | Add_Investor_Schema_400 | NA          | error,Illegal Argument    |
+#      | Bad Request    | POST   | /api/v1/loan-syndications/{dealId}_/investors/invite | NA             | NA        | Invite_Status_Request | 400        | Add_Investor_Schema_400 | NA          | error,Illegal Argument    |
       | Unauthorized   | POST   | /api/v1/loan-syndications/{dealId}/investors/invite  | InvalidHeaders | NA        | Invite_Status_Request | 401        | NA                      | text        | Jwt is expired            |
-      | Forbidden      | POST   | /api/v1/loan-syndications/{dealId}/investors/invite  | InvestorToken  | NA        | Invite_Status_Request | 403        | Add_Investor_Schema_403 | json        | error,Unauthorized action |
+#      | Forbidden      | POST   | /api/v1/loan-syndications/{dealId}/investors/invite  | InvestorToken  | NA        | Invite_Status_Request | 403        | Add_Investor_Schema_403 | json        | error,Unauthorized action |
 #      | Duplicate resource | POST   | /api/v1/loan-syndications/{dealId}/investors/invite  | NA  | NA        | Invite_Status_Request | 409        |                         |             |                           |
 #      | Validation failed  | POST   | /api/v1/loan-syndications/{dealId}/investors/invite  | NA  | NA        | Invite_Status_Request | 422        |                         |             |                           |

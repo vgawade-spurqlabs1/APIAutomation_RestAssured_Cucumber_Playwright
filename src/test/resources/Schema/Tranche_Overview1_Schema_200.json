@@ -51,11 +51,166 @@
               "type": "integer"
             },
             "probabilityAdjustedTotalCommitmentValue": {
-              "type": "integer"
+              "type": "number"
             },
             "investorsInterests": {
               "type": "array",
               "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "investorId": {
+                      "type": "string"
+                    },
+                    "investorLogoUrl": {
+                      "type": "string"
+                    },
+                    "mpId": {
+                      "type": "null"
+                    },
+                    "mpName": {
+                      "type": "string"
+                    },
+                    "mpCountry": {
+                      "type": "null"
+                    },
+                    "role": {
+                      "type": "string"
+                    },
+                    "invitedByArranger": {
+                      "type": "object",
+                      "properties": {
+                        "arrangerId": {
+                          "type": "string"
+                        },
+                        "arrangerLogoUrl": {
+                          "type": "string"
+                        },
+                        "mpId": {
+                          "type": "string"
+                        },
+                        "mpName": {
+                          "type": "string"
+                        },
+                        "mpCountry": {
+                          "type": "string"
+                        },
+                        "userId": {
+                          "type": "string"
+                        },
+                        "userName": {
+                          "type": "string"
+                        },
+                        "userEmail": {
+                          "type": "string"
+                        },
+                        "userContact": {
+                          "type": "string"
+                        },
+                        "role": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "arrangerId",
+                        "arrangerLogoUrl",
+                        "mpId",
+                        "mpName",
+                        "mpCountry",
+                        "userId",
+                        "userName",
+                        "userEmail",
+                        "userContact",
+                        "role"
+                      ]
+                    },
+                    "dealCurrency": {
+                      "type": "string"
+                    },
+                    "commitmentAmount": {
+                      "type": "null"
+                    },
+                    "commitmentPercentage": {
+                      "type": "integer"
+                    },
+                    "shortlistedAmount": {
+                      "type": "integer"
+                    },
+                    "shortlistedAPercentage": {
+                      "type": "integer"
+                    },
+                    "allocatedAmount": {
+                      "type": "null"
+                    },
+                    "expressionInterestAmount": {
+                      "type": "null"
+                    },
+                    "estimatedCommitmentAmount": {
+                      "type": "null"
+                    },
+                    "investorProbability": {
+                      "type": "null"
+                    },
+                    "finalCommitmentAmount": {
+                      "type": "integer"
+                    },
+                    "finalCommitmentPercentage": {
+                      "type": "integer"
+                    },
+                    "allocationAmount": {
+                      "type": "integer"
+                    },
+                    "allocationPercentage": {
+                      "type": "integer"
+                    },
+                    "shortlisted": {
+                      "type": "boolean"
+                    },
+                    "allocated": {
+                      "type": "boolean"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "pinnedNote": {
+                      "type": "null"
+                    },
+                    "createdAt": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "investorId",
+                    "investorLogoUrl",
+                    "mpId",
+                    "mpName",
+                    "mpCountry",
+                    "role",
+                    "invitedByArranger",
+                    "dealCurrency",
+                    "commitmentAmount",
+                    "commitmentPercentage",
+                    "shortlistedAmount",
+                    "shortlistedAPercentage",
+                    "allocatedAmount",
+                    "expressionInterestAmount",
+                    "estimatedCommitmentAmount",
+                    "investorProbability",
+                    "finalCommitmentAmount",
+                    "finalCommitmentPercentage",
+                    "allocationAmount",
+                    "allocationPercentage",
+                    "shortlisted",
+                    "allocated",
+                    "state",
+                    "pinnedNote",
+                    "createdAt"
+                  ]
+                },
                 {
                   "type": "object",
                   "properties": {
@@ -149,10 +304,10 @@
                       "type": "null"
                     },
                     "estimatedCommitmentAmount": {
-                      "type": "null"
+                      "type": "integer"
                     },
                     "investorProbability": {
-                      "type": "null"
+                      "type": "string"
                     },
                     "finalCommitmentAmount": {
                       "type": "null"

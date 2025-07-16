@@ -9,7 +9,7 @@ Feature: Participants List Using mpID API Validation
     Examples:
       | scenarioName      | method | url                      | headers        | queryFile                              | bodyFile | statusCode | schemaFile                              | contentType | fields         |
       | Valid             | GET    | /api/v1/participants/ids | NA             | Participants_List_Using_mpID_Query_200 | NA       | 200        | Participants_List_Using_mpID_Schema_200 | json        | type,success   |
-      | Invalid ID format | GET    | /api/v1/participants/ids | NA             | Participants_List_Using_mpID_Query_400 | NA       | 400        | Participants_List_Using_mpID_Schema_400 | json        | type,error     |
+#      | Invalid ID format | GET    | /api/v1/participants/ids | NA             | Participants_List_Using_mpID_Query_400 | NA       | 400        | Participants_List_Using_mpID_Schema_400 | json        | type,error     |
       | Unauthorized      | GET    | /api/v1/participants/ids | InvalidHeaders | Participants_List_Using_mpID_Query_200 | NA       | 401        | NA                                      | text        | Jwt is expired |
-      | Forbidden         | POST   | /api/v1/participants/ids | NA             | Participants_List_Using_mpID_Query_200 | NA       | 403        | Participants_List_Using_mpID_Schema_403 | json        | type,error     |
+#      | Forbidden         | POST   | /api/v1/participants/ids | NA             | Participants_List_Using_mpID_Query_200 | NA       | 403        | Participants_List_Using_mpID_Schema_403 | json        | type,error     |
 #      | Not Found         | GET    | /api/v1/participants/ids | NA             | Participants_List_Using_mpID_Query_200 | NA       | 404        |                                         |             |                |

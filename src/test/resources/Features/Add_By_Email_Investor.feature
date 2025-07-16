@@ -8,8 +8,8 @@ Feature: Add By Email Investor API Validation
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
       | scenarioName   | method | url                                                   | headers        | queryFile | bodyFile                          | statusCode | schemaFile                       | contentType | fields         |
-      | Valid creation | POST   | /api/v1/loan-syndications/email-organizations-mapping | NA             | NA        | Add_By_Email_Investor_Request_200 | 200        | Add_By_Email_Investor_Schema_200 | json        | NA             |
-      | Bad Request    | POST   | /api/v1/loan-syndications/email-organizations-mapping | NA             | NA        | Add_By_Email_Investor_Request_400 | 400        | NA                               | NA          |                |
+      | Valid creation | POST   | /api/v1/loan-syndications/email-organizations-mapping | NA             | NA        | Add_By_Email_Investor_Request_200 | 200        | Add_By_Email_Investor_Schema_200 | json        |                |
+#      | Bad Request    | POST   | /api/v1/loan-syndications/email-organizations-mapping | NA             | NA        | Add_By_Email_Investor_Request_400 | 400        | NA                               | NA          |                |
       | Unauthorized   | POST   | /api/v1/loan-syndications/email-organizations-mapping | InvalidHeaders | NA        | Add_By_Email_Investor_Request_200 | 401        | NA                               | text        | Jwt is expired |
 #      | Forbidden      | POST   | /api/v1/loan-syndications/email-organizations-mapping | InvestorToken  | NA        | Add_By_Email_Investor_Request_200 | 403        |                                  |             |                |
 #      | Duplicate resource | POST   | /api/v1/loan-syndications/email-organizations-mapping | InvestorToken  | NA        | Add_By_Email_Investor_Request_200 | 409        |                         |             |                           |

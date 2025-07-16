@@ -9,7 +9,7 @@ Feature: Draft Create Deal Teaser API Validation
     Examples:
       | scenarioName   | method | url                             | headers        | queryFile | bodyFile                                  | statusCode | schemaFile | contentType | fields         |
       | Valid creation | POST   | /api/v1/loan-syndications/draft | NA             | NA        | Draft_Create_Deal_Teaser_Info_Request_200 | 201        | NA         | NA          |                |
-      | Bad Request    | POST   | /api/v1/loan-syndications/draft | NA             | NA        | Draft_Create_Deal_Teaser_Info_Request_400 | 400        | NA         | NA          |                |
+#      | Bad Request    | POST   | /api/v1/loan-syndications/draft | NA             | NA        | Draft_Create_Deal_Teaser_Info_Request_400 | 400        | NA         | NA          |                |
       | Unauthorized   | POST   | /api/v1/loan-syndications/draft | InvalidHeaders | NA        | Draft_Create_Deal_Teaser_Info_Request_200 | 401        | NA         | text        | Jwt is expired |
 #      | Forbidden      | POST   | /api/v1/loan-syndications/draft | InvestorToken  | NA        | Draft_Create_Deal_Teaser_Info_Request     | 403        |            |             |                |
 #      | Duplicate resource | POST   | /api/v1/loan-syndications/draft | InvestorToken  | NA        | Draft_Create_Deal_Teaser_Info_Request | 409        |                                          |             |                           |

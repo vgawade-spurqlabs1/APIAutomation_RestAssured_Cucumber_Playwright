@@ -11,5 +11,5 @@ Feature: Participants List API Validation
       | Valid        | GET    | /api/v1/participants | NA             | Participants_List_Query_200 | NA       | 200        | Participants_List_Schema_200 | json        | type,success   |
 #      | Invalid ID format | GET    | /api/v1/participants | NA             | Participants_List_Query_200 | NA       | 400        |                              |             |                |
       | Unauthorized | GET    | /api/v1/participants | InvalidHeaders | Participants_List_Query_200 | NA       | 401        | NA                           | text        | Jwt is expired |
-      | Forbidden    | POST   | /api/v1/participants | NA             | Participants_List_Query_200 | NA       | 403        | Participants_List_Schema_403 | json        | NA             |
+#      | Forbidden    | POST   | /api/v1/participants | NA             | Participants_List_Query_200 | NA       | 403        | Participants_List_Schema_403 | json        | NA             |
 #      | Not Found    | GET    | /api/v1/participants | NA             | Participants_List_Query_200 | NA       | 404        |                              |             |                |

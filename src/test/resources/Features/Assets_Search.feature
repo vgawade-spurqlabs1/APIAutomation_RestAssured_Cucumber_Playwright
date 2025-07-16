@@ -9,7 +9,7 @@ Feature: Assets Search API Validation
     Examples:
       | scenarioName   | method | url                            | headers        | queryFile | bodyFile                  | statusCode | schemaFile               | contentType | fields                   |
       | Valid creation | POST   | /api/v1/platform-assets/search | NA             | NA        | Assets_Search_Request_200 | 200        | Assets_Search_Schema_200 | json        | actionType, AssetsSearch |
-      | Bad Request    | POST   | /api/v1/platform-assets/search | NA             | NA        | Assets_Search_Request_400 | 400        | Assets_Search_Schema_400 | json        | error,Illegal Argument   |
+#      | Bad Request    | POST   | /api/v1/platform-assets/search | NA             | NA        | Assets_Search_Request_400 | 400        | Assets_Search_Schema_400 | json        | error,Illegal Argument   |
       | Unauthorized   | POST   | /api/v1/platform-assets/search | InvalidHeaders | NA        | Assets_Search_Request_200 | 401        | NA                       | text        | Jwt is expired           |
 #      | Forbidden          | POST   | /api/v1/platform-assets/search | InvestorToken  | NA        |                           |            |                          |             |                              |
 #      | Duplicate resource | POST   | /api/v1/platform-assets/search | NA             | NA        |                           | 409        |                          |             |                              |

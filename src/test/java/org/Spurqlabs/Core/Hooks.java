@@ -69,20 +69,6 @@ public class Hooks extends TestContext {
         DealDetailsManager.put("investor1MpId", getDealsResponse.path("result[0].lenders[0].lenderMpId"));
         DealDetailsManager.put("investor1LendersId", getDealsResponse.path("result[0].lenders[0].id"));
 
-        // Step 4: Upload Document
-        String uploadDocUrl = FrameworkConfigReader.getFrameworkConfig("BaseUrl") +
-                FrameworkConfigReader.getFrameworkConfig("UploadDocUrl");
-
-        String filePath = FrameworkConfigReader.getFrameworkConfig("Files_Path") +
-                FrameworkConfigReader.getFrameworkConfig("UploadFileName");
-
-        Map<String, Object> multipartParams = new HashMap<>();
-        multipartParams.put("fileBody", new File(filePath));
-        multipartParams.put("fileName", FrameworkConfigReader.getFrameworkConfig("UploadFileName"));
-
-        Response uploadDocResponse = APIUtility.sendMultipartRequest(uploadDocUrl, headers, multipartParams);
-        DealDetailsManager.put("documentId", uploadDocResponse.path("data.documentId"));
-
     }
 
     @Before
@@ -101,7 +87,36 @@ public class Hooks extends TestContext {
         String getDealsUrl = getFrameworkConfig("BaseUrl") + getFrameworkConfig("GetDealsUrl") + storedValues.getString("borrowerName");
 
         Response getDealsResponse = APIUtility.sendRequest(getDealsMethod, getDealsUrl, headers, null, null);
-        DealDetailsManager.put("newAddedLenderId", getDealsResponse.path("result[0].lenders[2].lenderMp.id"));
+        DealDetailsManager.put("newAddedLenderMpId", getDealsResponse.path("result[0].lenders[2].lenderMp.id"));
+
+    }
+    @Before("@setUpDeal")
+    public void beforeScenarioSetUpDeal() throws IOException {
+
+        // Step 1: Create Draft
+        String draftMethod = getFrameworkConfig("DraftMethod");
+        String draftUrl = getFrameworkConfig("BaseUrl") + getFrameworkConfig("DraftUrl");
+        Object draftRequestBody = JsonFileReader.getJsonAsString(getFrameworkConfig("Request_Bodies") + getFrameworkConfig("DraftRequestBody"));
+        Response draftResponse = APIUtility.sendRequest(draftMethod, draftUrl, headers, null, draftRequestBody);
+        DealDetailsManager.put("locationId", draftResponse.getHeader("Location"));
+    }
+    @Before("@uploadDoc")
+    public void beforeScenarioUploadDoc() throws IOException {
+
+        // Upload Document
+        String uploadDocUrl = FrameworkConfigReader.getFrameworkConfig("BaseUrl") +
+                FrameworkConfigReader.getFrameworkConfig("UploadDocUrl");
+
+        String filePath = FrameworkConfigReader.getFrameworkConfig("Files_Path") +
+                FrameworkConfigReader.getFrameworkConfig("UploadFileName");
+
+        Map<String, Object> multipartParams = new HashMap<>();
+        multipartParams.put("fileBody", new File(filePath));
+        multipartParams.put("fileName", FrameworkConfigReader.getFrameworkConfig("UploadFileName"));
+
+        Response uploadDocResponse = APIUtility.sendMultipartRequest(uploadDocUrl, headers, multipartParams);
+        DealDetailsManager.put("documentId", uploadDocResponse.path("data.documentId"));
+
     }
 
 }

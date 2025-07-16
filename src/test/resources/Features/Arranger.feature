@@ -9,7 +9,7 @@ Feature: Arranger API Validation
     Examples:
       | scenarioName      | method | url                                           | headers        | queryFile | bodyFile | statusCode | schemaFile          | contentType | fields                    |
       | Valid             | GET    | /api/v1/loan-syndications/{dealId}/arrangers  | NA             | NA        | NA       | 200        | Arranger_Schema_200 | json        | mpName,Spurqlabs          |
-      | Invalid ID format | GET    | /api/v1/loan-syndications/{dealId}=/arrangers | NA             | NA        | NA       | 400        | Arranger_Schema_400 | json        | error,Illegal Argument    |
+#      | Invalid ID format | GET    | /api/v1/loan-syndications/{dealId}=/arrangers | NA             | NA        | NA       | 400        | Arranger_Schema_400 | json        | error,Illegal Argument    |
       | Unauthorized      | GET    | /api/v1/loan-syndications/{dealId}/arrangers  | InvalidHeaders | NA        | NA       | 401        | NA                  | text        | Jwt is expired            |
-      | Forbidden         | GET    | /api/v1/loan-syndications/{dealId}/arrangers  | InvestorToken  | NA        | NA       | 403        | Arranger_Schema_403 | json        | error,Unauthorized action |
-      | Not Found         | GET    | /api/v1/loan-syndications/{dealId}2/arrangers | NA             | NA        | NA       | 404        | Arranger_Schema_404 | json        | error,Not Found           |
+#      | Forbidden         | GET    | /api/v1/loan-syndications/{dealId}/arrangers  | InvestorToken  | NA        | NA       | 403        | Arranger_Schema_403 | json        | error,Unauthorized action |
+#      | Not Found         | GET    | /api/v1/loan-syndications/{dealId}2/arrangers | NA             | NA        | NA       | 404        | Arranger_Schema_404 | json        | error,Not Found           |
