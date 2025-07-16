@@ -4,6 +4,8 @@ import io.cucumber.testng.CucumberOptions;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.DataProvider;
+import org.Spurqlabs.Utils.CustomHtmlReport;
+import org.Spurqlabs.Utils.ScenarioResultCollector;
 
 @CucumberOptions(
         features = {"src/test/resources/Features"},
@@ -25,5 +27,8 @@ public class TestRunner extends  AbstractTestNGCucumberTests {
     }
     @AfterSuite
     public void AfterSuite() {
+        // Generate custom HTML report after all tests
+        String reportPath = "reports/api-custom-report.html";
+        CustomHtmlReport.generateHtmlReport(ScenarioResultCollector.getResults(), reportPath);
     }
 }
