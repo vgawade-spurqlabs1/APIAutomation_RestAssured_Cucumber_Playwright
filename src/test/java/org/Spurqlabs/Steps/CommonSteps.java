@@ -84,7 +84,10 @@ public class CommonSteps extends TestContext {
             DealDetailsManager.put("noteId", response.path("id"));
         }
         if (scenarioName.contains("Tranche Overview1") && response.getStatusCode() == 200) {
-            DealDetailsManager.put("InvestorInterestID", response.path("trancheList[0].investorsInterests[0].id"));
+            DealDetailsManager.put("investorInterestID", response.path("trancheList[0].investorsInterests[0].id"));
+        }
+        if (scenarioName.contains("Permission of Folder") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataRoomFolderID", response.path("data.root_folder_id"));
         }
     }
 

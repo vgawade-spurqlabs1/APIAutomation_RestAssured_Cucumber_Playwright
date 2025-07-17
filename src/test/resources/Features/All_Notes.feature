@@ -1,6 +1,7 @@
 Feature: All Notes API Validation
 
   @api
+
   Scenario Outline: Validate POST Create Notes API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
@@ -15,6 +16,8 @@ Feature: All Notes API Validation
 #      | Duplicate resource | POST   | /api/v1/loan-syndications/{dealId}/investors/{investorId}/notes                        | NA             | NA        | Create_Notes_Request | 409        |                         |             |                           |
 #      | Validation failed  | POST   | /api/v1/loan-syndications/{dealId}/investors/{investorId}/notes                        | NA             | NA        | Create_Notes_Request | 422        |                         |             |                           |
 
+  @api
+
   Scenario Outline: Validate GET Notes API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
@@ -27,6 +30,8 @@ Feature: All Notes API Validation
       | Unauthorized    | GET    | /api/v1/loan-syndications/{dealId}/investors/{investorId}/notes | InvalidHeaders | NA        | NA       | 401        | NA               | text        | Jwt is expired      |
 #      | Forbidden         | GET    | /api/v1/loan-syndications/{dealId}/investors/{investorId}/notes                        | InvestorToken  | NA        | NA                   | 403        | Notes_Schema_403        | json        | error,Unauthorized action |
 #      | Not Found          | GET    | /api/v1/loan-syndications/{dealId}2/investors/{investorId}/notes                       | NA             | NA        | NA                   | 404        | Notes_Schema_404        | json        | error,Not Found           |
+
+  @api
 
   Scenario Outline: Validate PUT Notes API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
@@ -42,6 +47,7 @@ Feature: All Notes API Validation
 #      | Not Found          | PUT    | /api/v1/loan-syndications/{dealId}2/investors/{investorId}/notes/{noteId}/update-notes | NA             | NA        | Update_Notes_Request | 404        | Update_Notes_Schema_404 | json        | error,Not Found           |
 #      | Duplicate resource | PUT    | /api/v1/loan-syndications/{dealId}/investors/{investorId}/notes/{noteId}/update-notes | NA             | NA        | Update_Notes_Request | 409        |                         |             |                           |
 
+  @api
   Scenario Outline: Validate PUT Pin Note API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
@@ -56,6 +62,7 @@ Feature: All Notes API Validation
 #      | Not Found          | PUT    | /api/v1/loan-syndications/{dealId}2/investors/{investorId}/notes/{noteId}/pin          | NA             | NA        | NA                   | 404        | Pin_Notes_Schema_404    | json        | error,Not Found           |
 #      | Duplicate resource | PUT    | /api/v1/loan-syndications/{dealId}/investors/{investorId}/notes/{noteId}/pin          | NA             | NA        | NA                   | 409        |                         |             |                           |
 
+  @api
   Scenario Outline: Validate PUT Unpin Note API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
@@ -70,6 +77,7 @@ Feature: All Notes API Validation
 #      | Not Found          | PUT    | /api/v1/loan-syndications/{dealId}2/investors/{investorId}/notes/{noteId}/unpin        | NA             | NA        | NA                   | 404        | UnPin_Notes_Schema_404  | json        | error,Not Found           |
 #      | Duplicate resource | PUT    | /api/v1/loan-syndications/{dealId}/investors/{investorId}/notes/{noteId}/unpin        | NA             | NA        | NA                   | 409        |                         |             |                           |
 
+  @api
   Scenario Outline: Validate DELETE Create Notes API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
