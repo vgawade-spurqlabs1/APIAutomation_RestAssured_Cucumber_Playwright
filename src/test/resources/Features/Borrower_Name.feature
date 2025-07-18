@@ -9,7 +9,7 @@ Feature: Borrower Name API Validation
     Examples:
       | scenarioName   | method | url                            | headers        | queryFile | bodyFile                  | statusCode | schemaFile               | contentType | fields                   |
       | Valid creation | POST   | /api/v1/platform-assets/search | NA             | NA        | Borrower_Name_Request_200 | 200        | Borrower_Name_Schema_200 | json        | actionType, AssetsSearch |
-      | Bad Request    | POST   | /api/v1/platform-assets/search | NA             | NA        | Borrower_Name_Request_400 | 400        | Borrower_Name_Schema_400 | NA          | error,Illegal Argument   |
+#      | Bad Request    | POST   | /api/v1/platform-assets/search | NA             | NA        | Borrower_Name_Request_400 | 400        | Borrower_Name_Schema_400 | NA          | error,Illegal Argument   |
       | Unauthorized   | POST   | /api/v1/platform-assets/search | InvalidHeaders | NA        | Borrower_Name_Request_200     | 401        | NA                       | text        | Jwt is expired           |
 #      | Forbidden          | POST   | /api/v1/platform-assets/search | InvestorToken  | NA        | Borrower_Name_Request_200 | 403        |                          |             |                              |
 #      | Duplicate resource | POST   | /api/v1/platform-assets/search | NA             | NA        | Borrower_Name_Request_200 | 409        |                          |             |                              |

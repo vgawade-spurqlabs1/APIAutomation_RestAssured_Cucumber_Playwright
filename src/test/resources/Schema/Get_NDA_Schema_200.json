@@ -41,6 +41,9 @@
         "type": {
           "type": "string"
         },
+        "s3_bucket": {
+          "type": "string"
+        },
         "fileUrl": {
           "type": "string"
         },
@@ -55,6 +58,7 @@
         "extUserId",
         "fileName",
         "type",
+        "s3_bucket",
         "fileUrl",
         "filePreviewUrl"
       ]

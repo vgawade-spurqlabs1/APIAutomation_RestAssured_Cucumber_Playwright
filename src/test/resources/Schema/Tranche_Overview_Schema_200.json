@@ -95,7 +95,7 @@
       "type": "integer"
     },
     "investorProbability": {
-      "type": "null"
+      "type": "string"
     },
     "investorTrancheInterests": {
       "type": "array",
@@ -122,7 +122,7 @@
               "type": "null"
             },
             "estimatedCommitmentAmount": {
-              "type": "null"
+              "type": "integer"
             },
             "estimatedCommitmentPercentage": {
               "type": "integer"

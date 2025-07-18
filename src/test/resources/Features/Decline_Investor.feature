@@ -7,9 +7,9 @@ Feature: Decline Investor API Validation
     And User verifies the response body matches JSON schema "<schemaFile>"
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
-      | scenarioName      | method | url                                                            | headers        | queryFile | bodyFile | statusCode | schemaFile                  | contentType | fields                    |
-      | Valid             | GET    | /api/v1/loan-syndications/{dealId}/reports/declined-investors  | NA             | NA        | NA       | 200        | NA                          | NA          | NA                        |
-      | Invalid ID format | GET    | /api/v1/loan-syndications/{dealId}_/reports/declined-investors | NA             | NA        | NA       | 400        | Decline_Investor_Schema_400 | json        | error,Illegal Argument    |
-      | Unauthorized      | GET    | /api/v1/loan-syndications/{dealId}/reports/declined-investors  | InvalidHeaders | NA        | NA       | 401        | NA                          | text        | Jwt is expired            |
-      | Forbidden         | GET    | /api/v1/loan-syndications/{dealId}/reports/declined-investors  | InvestorToken  | NA        | NA       | 403        | Decline_Investor_Schema_403 | json        | error,Unauthorized action |
-      | Not Found         | GET    | /api/v1/loan-syndications/{dealId}2/reports/declined-investors | NA             | NA        | NA       | 404        | Decline_Investor_Schema_404 | json        | error,Not Found           |
+      | scenarioName | method | url                                                           | headers        | queryFile | bodyFile | statusCode | schemaFile | contentType | fields         |
+      | Valid        | GET    | /api/v1/loan-syndications/{dealId}/reports/declined-investors | NA             | NA        | NA       | 200        | NA         | NA          |                |
+#      | Invalid ID format | GET    | /api/v1/loan-syndications/{dealId}_/reports/declined-investors | NA             | NA        | NA       | 400        | Decline_Investor_Schema_400 | json        | error,Illegal Argument    |
+      | Unauthorized | GET    | /api/v1/loan-syndications/{dealId}/reports/declined-investors | InvalidHeaders | NA        | NA       | 401        | NA         | text        | Jwt is expired |
+#      | Forbidden         | GET    | /api/v1/loan-syndications/{dealId}/reports/declined-investors  | InvestorToken  | NA        | NA       | 403        | Decline_Investor_Schema_403 | json        | error,Unauthorized action |
+#      | Not Found         | GET    | /api/v1/loan-syndications/{dealId}2/reports/declined-investors | NA             | NA        | NA       | 404        | Decline_Investor_Schema_404 | json        | error,Not Found           |

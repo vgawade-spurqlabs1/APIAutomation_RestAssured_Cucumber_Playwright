@@ -1,8 +1,8 @@
 {
-  "dealroomId": "1322fb13-8762-480d-a330-d7abe0b158f5",
+  "dealroomId": "25ee27d4-f0c0-48a1-b280-57c00f3ba2e7",
   "userId": "0bf311d9-a4f9-4dc3-a6f3-c1f337f0a76c",
   "mpId": "{dealCreatorMpId}",
-  "borrowerName": "NewBorrower_1752497267661",
+  "borrowerName": "{borrowerName}",
   "arrangers": [
     {
       "userId": "{dealCreatorUserId}",

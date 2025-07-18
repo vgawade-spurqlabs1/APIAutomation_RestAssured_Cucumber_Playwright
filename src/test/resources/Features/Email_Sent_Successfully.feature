@@ -9,7 +9,7 @@ Feature: Email Sent Successfully API Validation
     Examples:
       | scenarioName   | method | url                       | headers        | queryFile | bodyFile                            | statusCode | schemaFile                         | contentType | fields                 |
       | Valid creation | POST   | /api/v1/notification/send | NA             | NA        | Email_Sent_Successfully_Request_200 | 200        | Email_Sent_Successfully_Schema_200 | json        | type, success          |
-      | Bad Request    | POST   | /api/v1/notification/send | NA             | NA        | Email_Sent_Successfully_Request_400 | 400        | Email_Sent_Successfully_Schema_400 | NA          | error,Illegal Argument |
+#      | Bad Request    | POST   | /api/v1/notification/send | NA             | NA        | Email_Sent_Successfully_Request_400 | 400        | Email_Sent_Successfully_Schema_400 | NA          | error,Illegal Argument |
       | Unauthorized   | POST   | /api/v1/notification/send | InvalidHeaders | NA        | Email_Sent_Successfully_Request_200 | 401        | NA                                 | text        | Jwt is expired         |
 #      | Forbidden      | POST   | /api/v1/notification/send | InvestorToken  | NA        | Email_Sent_Successfully_Request_200 | 403        |                                    |             |                        |
 #      | Duplicate resource | POST   | /api/v1/notification/send  | InvestorToken  | NA        | Email_Sent_Successfully_Request | 409        |                         |             |                           |

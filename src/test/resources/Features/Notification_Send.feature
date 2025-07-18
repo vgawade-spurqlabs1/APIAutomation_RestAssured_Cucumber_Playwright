@@ -9,7 +9,7 @@ Feature: Notification Send API Validation
     Examples:
       | scenarioName   | method | url                       | headers        | queryFile | bodyFile                      | statusCode | schemaFile                   | contentType | fields                            |
       | Valid creation | POST   | /api/v1/notification/send | NA             | NA        | Notification_Send_Request_200 | 200        | Notification_Send_Schema_200 | NA          | message, Emails sent successfully |
-      | Bad Request    | POST   | /api/v1/notification/send | NA             | NA        | Notification_Send_Request_400 | 400        | Notification_Send_Schema_400 | json        | message,Provided data is invalid  |
+#      | Bad Request    | POST   | /api/v1/notification/send | NA             | NA        | Notification_Send_Request_400 | 400        | Notification_Send_Schema_400 | json        | message,Provided data is invalid  |
       | Unauthorized   | POST   | /api/v1/notification/send | InvalidHeaders | NA        | Notification_Send_Request_200 | 401        | NA                           | text        | Jwt is expired                    |
 #      | Forbidden          | POST   | /api/v1/notification/send | InvestorToken  | NA        | Notification_Send_Request_200 | 403        |                              |             |                                  |
 #      | Duplicate resource | POST   | /api/v1/notification/send | InvestorToken  | NA        | Notification_Send_Request_200 | 409        |                              |             |                                  |

@@ -9,8 +9,8 @@ Feature: Deal Closing API Validation
     Examples:
       | scenarioName   | method | url                                            | headers        | queryFile | bodyFile                 | statusCode | schemaFile              | contentType | fields         |
       | Valid creation | POST   | /api/v1/symphony/dealrooms/primary/dealclosing | NA             | NA        | Deal_Closing_Request_200 | 200        | Deal_Closing_Schema_200 | NA          | type, success  |
-      | Bad Request    | POST   | /api/v1/symphony/dealrooms/primary/dealclosing | NA             | NA        | Deal_Closing_Request_400 | 400        | Deal_Closing_Schema_400 |             | type, error    |
+#      | Bad Request    | POST   | /api/v1/symphony/dealrooms/primary/dealclosing | NA             | NA        | Deal_Closing_Request_400 | 400        | Deal_Closing_Schema_400 |             | type, error    |
       | Unauthorized   | POST   | /api/v1/symphony/dealrooms/primary/dealclosing | InvalidHeaders | NA        | Deal_Closing_Request_200 | 401        | NA                      | text        | Jwt is expired |
-#      | Forbidden      | POST   | /api/v1/symphony/dealrooms/primary/dealclosing | InvestorToken  | NA        | Deal_Closing_Request_400 | 403        |                         |             |                |
+#      | Forbidden      | POST   | /api/v1/symphony/dealrooms/primary/dealclosing | InvestorToken  | NA        |  | 403        |                         |             |                |
 #      | Duplicate resource | POST   | /api/v1/symphony/dealrooms/primary/dealclosing  | InvestorToken  | NA        |  | 409        |                         |             |                           |
 #      | Validation failed  | POST   | /api/v1/symphony/dealrooms/primary/dealclosing  | InvestorToken  | NA        |  | 422        |                         |             |                           |

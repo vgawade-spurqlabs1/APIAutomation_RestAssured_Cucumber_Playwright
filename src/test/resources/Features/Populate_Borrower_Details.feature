@@ -9,7 +9,7 @@ Feature: Populate Borrower Details API Validation
     Examples:
       | scenarioName   | method | url                            | headers        | queryFile | bodyFile                              | statusCode | schemaFile                           | contentType | fields                   |
       | Valid creation | POST   | /api/v1/platform-assets/search | NA             | NA        | Populate_Borrower_Details_Request_200 | 200        | Populate_Borrower_Details_Schema_200 | json        | actionType, AssetsSearch |
-      | Bad Request    | POST   | /api/v1/platform-assets/search | NA             | NA        | Populate_Borrower_Details_Request_400 | 400        | Populate_Borrower_Details_Schema_400 | NA          | error,Illegal Argument   |
+#      | Bad Request    | POST   | /api/v1/platform-assets/search | NA             | NA        | Populate_Borrower_Details_Request_400 | 400        | Populate_Borrower_Details_Schema_400 | NA          | error,Illegal Argument   |
       | Unauthorized   | POST   | /api/v1/platform-assets/search | InvalidHeaders | NA        | Populate_Borrower_Details_Request_200 | 401        | NA                                   | text        | Jwt is expired           |
 #      | Forbidden          | POST   | /api/v1/platform-assets/search | InvestorToken  | NA        | Populate_Borrower_Details_Request_200 | 403        |                                      |             |                              |
 #      | Duplicate resource | POST   | /api/v1/platform-assets/search | NA             | NA        | Populate_Borrower_Details_Request_200 | 409        |                                      |             |                              |

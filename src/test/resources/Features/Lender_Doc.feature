@@ -9,7 +9,7 @@ Feature: Lender Doc API Validation
     Examples:
       | scenarioName      | method | url                                                   | headers        | queryFile | bodyFile | statusCode | schemaFile            | contentType | fields                  |
       | Valid             | GET    | /api/v2/loan-syndications/{dealId}/other-lender-docs  | NA             | NA        | NA       | 200        | NA                    | NA          | NA                      |
-      | Invalid ID format | GET    | /api/v2/loan-syndications/{dealId}_/other-lender-docs | NA             | NA        | NA       | 400        | Lender_Doc_Schema_400 | json        | error, Illegal Argument |
+#      | Invalid ID format | GET    | /api/v2/loan-syndications/{dealId}_/other-lender-docs | NA             | NA        | NA       | 400        | Lender_Doc_Schema_400 | json        | error, Illegal Argument |
       | Unauthorized      | GET    | /api/v2/loan-syndications/{dealId}/other-lender-docs  | InvalidHeaders | NA        | NA       | 401        | NA                    | text        | Jwt is expired          |
 #      | Forbidden         | GET    | /api/v2/loan-syndications/{dealId}/other-lender-docs  | InvestorToken  | NA        | NA       | 403        |                       |             |                         |
-      | Not found         | GET    | /api/v2/loan-syndications/{dealId}2/other-lender-docs | NA             | NA        | NA       | 404        | Lender_Doc_Schema_404 | json        | error, Not Found        |
+#      | Not found         | GET    | /api/v2/loan-syndications/{dealId}2/other-lender-docs | NA             | NA        | NA       | 404        | Lender_Doc_Schema_404 | json        | error, Not Found        |

@@ -62,17 +62,19 @@ public class CommonSteps extends TestContext {
 
         Object requestBody = null;
         if (!"NA".equalsIgnoreCase(bodyFile)) {
-            String bodyTemplate = JsonFileReader.getJsonAsString(FrameworkConfigReader.getFrameworkConfig("Request_Bodies") + bodyFile + ".json");
-            Pattern bodyPattern = Pattern.compile("\\{(\\w+)}");
-            Matcher bodyMatcher = bodyPattern.matcher(bodyTemplate);
-            while (bodyMatcher.find()) {
-                String key = bodyMatcher.group(1);
-                if (storedValues.has(key)) {
-                    bodyTemplate = bodyTemplate.replace("{" + key + "}", storedValues.getString(key));
+            String bodyTemplate = JsonFileReader.getJsonAsString(
+                    FrameworkConfigReader.getFrameworkConfig("Request_Bodies") + bodyFile + ".json");
+
+            for (String key : storedValues.keySet()) {
+                String placeholder = "{" + key + "}";
+                if (bodyTemplate.contains(placeholder)) {
+                    bodyTemplate = bodyTemplate.replace(placeholder, storedValues.getString(key));
                 }
             }
+
             requestBody = bodyTemplate;
         }
+
 
         response = APIUtility.sendRequest(method, fullUrl, header, queryParams, requestBody);
         response.prettyPrint();
@@ -81,8 +83,8 @@ public class CommonSteps extends TestContext {
         if (scenarioName.contains("Create Notes") && response.getStatusCode() == 201) {
             DealDetailsManager.put("noteId", response.path("id"));
         }
-        if (scenarioName.contains("DELETE Investor") && response.getStatusCode() == 200) {
-            DealDetailsManager.put("", response.path("id"));
+        if (scenarioName.contains("Tranche Overview1") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("InvestorInterestID", response.path("trancheList[0].investorsInterests[0].id"));
         }
     }
 

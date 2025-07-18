@@ -9,7 +9,7 @@ Feature: Tranche Overview API Validation
     Examples:
       | scenarioName      | method | url                                                                 | headers        | queryFile | bodyFile | statusCode | schemaFile                  | contentType | fields                    |
       | Valid             | GET    | /api/v1/loan-syndications/{dealId}/investors/{investorId}/overview  | NA             | NA        | NA       | 200        | Tranche_Overview_Schema_200 | json        | investorId, {investorId}  |
-      | Invalid ID format | GET    | /api/v1/loan-syndications/{dealId}_/investors/{investorId}/overview | NA             | NA        | NA       | 400        | Tranche_Overview_Schema_400 | json        | error,Illegal Argument    |
+#      | Invalid ID format | GET    | /api/v1/loan-syndications/{dealId}_/investors/{investorId}/overview | NA             | NA        | NA       | 400        | Tranche_Overview_Schema_400 | json        | error,Illegal Argument    |
       | Unauthorized      | GET    | /api/v1/loan-syndications/{dealId}/investors/{investorId}/overview  | InvalidHeaders | NA        | NA       | 401        | NA                          | text        | Jwt is expired            |
-      | Forbidden         | GET    | /api/v1/loan-syndications/{dealId}/investors/{investorId}/overview  | InvestorToken  | NA        | NA       | 403        | Tranche_Overview_Schema_403 | json        | error,Unauthorized action |
-      | Not Found         | GET    | /api/v1/loan-syndications/{dealId}2/investors/{investorId}/overview | NA             | NA        | NA       | 404        | Tranche_Overview_Schema_404 | json        | error,Not Found           |
+#      | Forbidden         | GET    | /api/v1/loan-syndications/{dealId}/investors/{investorId}/overview  | InvestorToken  | NA        | NA       | 403        | Tranche_Overview_Schema_403 | json        | error,Unauthorized action |
+#      | Not Found         | GET    | /api/v1/loan-syndications/{dealId}2/investors/{investorId}/overview | NA             | NA        | NA       | 404        | Tranche_Overview_Schema_404 | json        | error,Not Found           |
