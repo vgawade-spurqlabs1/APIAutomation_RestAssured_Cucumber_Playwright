@@ -4,10 +4,12 @@ pipelines:
   branches:
     Sumit_API:
       - step:
-          name: Run API Tests
+          name: Install Playwright Browsers & Run API Tests
           caches:
             - maven
           script:
+            - mvn dependency:resolve
+            - mvn exec:java -e -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install"
             - mvn clean test -Dcucumber.filter.tags="@api"
           artifacts:
             - target/**
