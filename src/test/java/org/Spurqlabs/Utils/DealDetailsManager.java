@@ -1,18 +1,19 @@
 package org.Spurqlabs.Utils;
 
 import org.json.JSONObject;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
 public class DealDetailsManager {
-    public static JSONObject dealDetails;
     private static final String filePath = org.Spurqlabs.Utils.FrameworkConfigReader.getFrameworkConfig("DealDetails");
+    public static JSONObject dealDetails;
 
     static {
         try {
-            String content = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
+            String content = Files.readString(Paths.get(filePath));
             dealDetails = new JSONObject(content);
         } catch (Exception e) {
             dealDetails = new JSONObject();
@@ -38,6 +39,16 @@ public class DealDetailsManager {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    // Helper for placeholder replacement
+    public static String replacePlaceholders(String value) throws IOException {
+        JSONObject getDealDetails = new JSONObject(Files.readString(Paths.get(FrameworkConfigReader.getFrameworkConfig("DealDetails")), StandardCharsets.UTF_8));
+
+        for (String key : getDealDetails.keySet()) {
+            value = value.replace("{" + key + "}", getDealDetails.getString(key));
+        }
+        return value;
     }
 }
 
