@@ -1,0 +1,35 @@
+image: maven:3.8.6-openjdk-17
+
+pipelines:
+  branches:
+    main:
+      - step:
+          name: Daily Scheduled Test (@api)
+          script:
+            # Print Java version
+            - java -version
+
+            # Install Node.js for Playwright
+            - apt-get update && apt-get install -y curl
+            - curl -fsSL https://deb.nodesource.com/setup_18.x | bash -
+            - apt-get install -y nodejs
+            - node -v
+            - npm -v
+
+            # Install Playwright globally and its dependencies
+            - npm install -g playwright
+            - playwright install --with-deps
+
+            # Install X11/GUI libraries required by Playwright for screenshots
+            - apt-get install -y libxext6 libxrender1 libxtst6 libxi6 libxt6 libxrandr2 libgtk-3-0
+            - apt-get install -y xvfb
+
+            # Start virtual display
+            - Xvfb :99 -screen 0 1024x768x24 &
+            - export DISPLAY=:99
+
+            # Run only @primary tagged tests
+            - mvn clean test "-Dcucumber.filter.tags=@api"
+
+          artifacts:
+            - test-output/**

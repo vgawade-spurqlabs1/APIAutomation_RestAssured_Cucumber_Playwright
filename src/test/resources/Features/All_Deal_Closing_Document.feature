@@ -8,10 +8,10 @@ Feature: All Deal Closing Document API Validation
     And User verifies fields in response: "<contentType>" with content type "<fields>"
 
     Examples:
-      | scenarioName        | method | url               | headers        | filePath            | fileName            | statusCode | contentType | fields               |
-      | Valid PDF Upload    | POST   | /api/v1/documents | NA             | Transaction_Doc.pdf | Transaction_Doc.pdf | 200        | json        | type,application/pdf |
+      | scenarioName        | method | url               | headers        | filePath            | fileName            | statusCode | contentType | fields                                 |
+      | Valid PDF Upload    | POST   | /api/v1/documents | NA             | Transaction_Doc.pdf | Transaction_Doc.pdf | 200        | json        | type=success;data.type=application/pdf |
 #      | Invalid File Type   | POST   | /api/v1/documents | NA             | Invitation_Letter.txt | Invitation_Letter.txt | 400        | json        | type, error          |
-      | Unauthorized Access | POST   | /api/v1/documents | InvalidHeaders | Transaction_Doc.pdf | Transaction_Doc.pdf | 401        | text        | Jwt is expired       |
+      | Unauthorized Access | POST   | /api/v1/documents | InvalidHeaders | Transaction_Doc.pdf | Transaction_Doc.pdf | 401        | text        | Jwt is expired                         |
 #      | Forbidden Access    | POST   | /api/v1/documents | InvestorToken  | Transaction_Doc.pdf | Transaction_Doc.pdf | 403        | json        | error,Forbidden |
 
 
@@ -24,9 +24,9 @@ Feature: All Deal Closing Document API Validation
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
 
     Examples:
-      | scenarioName   | method | url                                                | headers        | queryFile                      | bodyFile          | statusCode | schemaFile               | contentType | fields                    |
-      | Valid creation | POST   | /api/v2/loan-syndications/{dealId}/txn-docs/draft  | NA             | NA                             | Draft_Doc_Request | 200        | Draft_Doc_Schema_200     | json        | notificationEnabled, true |
-      | Valid Get      | GET    | /api/v2/loan-syndications/{dealId}/txn-docs/draft  | NA             | NA                             | NA                | 200        | Get_Draft_DOc_Schema_200 | json        | mpId,{dealCreatorMpId}    |
+      | scenarioName   | method | url                                               | headers | queryFile | bodyFile          | statusCode | schemaFile               | contentType | fields                    |
+      | Valid creation | POST   | /api/v2/loan-syndications/{dealId}/txn-docs/draft | NA      | NA        | Draft_Doc_Request | 200        | Draft_Doc_Schema_200     | json        | notificationEnabled, true |
+      | Valid Get      | GET    | /api/v2/loan-syndications/{dealId}/txn-docs/draft | NA      | NA        | NA                | 200        | Get_Draft_DOc_Schema_200 | json        | mpId,{dealCreatorMpId}    |
 
   @api
   Scenario Outline: Validate POST Deal Closing API Response for "<scenarioName>" Scenario

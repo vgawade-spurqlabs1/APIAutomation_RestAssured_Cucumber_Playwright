@@ -1,10 +1,9 @@
 package org.Spurqlabs.Utils;
 
-import io.restassured.http.Method;
-import io.restassured.response.Response;
-import io.restassured.specification.RequestSpecification;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
+import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
 
 import java.io.File;
 import java.util.Map;
