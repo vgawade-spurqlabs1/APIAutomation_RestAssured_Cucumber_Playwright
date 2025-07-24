@@ -1,6 +1,6 @@
 Feature: Add By Email Investor API Validation
 
-  @api
+  @api1
   Scenario Outline: Validate POST Add By Email Investor API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
