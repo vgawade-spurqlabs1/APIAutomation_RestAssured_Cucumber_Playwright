@@ -1,6 +1,5 @@
 image: maven:3.9.6-eclipse-temurin-17
 
-
 pipelines:
   branches:
     main:
@@ -21,16 +20,23 @@ pipelines:
             - npm install -g playwright
             - playwright install --with-deps
 
-            # Install X11/GUI libraries required by Playwright for screenshots
-            - apt-get install -y libxext6 libxrender1 libxtst6 libxi6 libxt6 libxrandr2 libgtk-3-0
-            - apt-get install -y xvfb
-
             # Start virtual display
             - Xvfb :99 -screen 0 1024x768x24 &
             - export DISPLAY=:99
 
-            # Run only @primary tagged tests
-            - mvn clean test "-Dcucumber.filter.tags=@api"
+            # Build the project with Maven
+            - echo "Building project with Maven..."
+            - mvn clean
+            - mvn compile
+
+            # Compile EmailSender.java (include your actual path if in subdirectory)
+            - echo "Compiling EmailSender.java..."
+            - javac -cp .:lib/* EmailSender.java
+
+            # Run only @api tagged tests
+            - mvn clean test "-Dcucumber.filter.tags=@api1"
+
+            - mvn exec:java -Dexec.mainClass="SendMail"
 
           artifacts:
             - test-output/**
