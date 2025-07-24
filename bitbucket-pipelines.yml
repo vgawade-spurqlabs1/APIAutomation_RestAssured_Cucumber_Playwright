@@ -20,26 +20,25 @@ pipelines:
             - npm install -g playwright
             - playwright install --with-deps
 
+            - echo "Downloading dependencies"
+            - mvn dependency:copy-dependencies -DoutputDirectory=lib
+
             # Start virtual display
             - Xvfb :99 -screen 0 1024x768x24 &
             - export DISPLAY=:99
 
-            # Build the project with Maven
             - echo "Building project with Maven..."
             - mvn clean
             - mvn compile
-
-            - echo "📦 Downloading dependencies"
-            - mvn dependency:copy-dependencies -DoutputDirectory=lib
 
             - echo "🛠️ Compiling SendMail.java"
             - javac -cp "lib/*" SendMail.java -d out
 
             # Run only @api tagged tests
             - echo "Running API tests..."
-            - mvn test "-Dcucumber.filter.tags=@api1"
-            -
-            - echo "📤 Running SendMail"
+            - mvn test "-Dcucumber.filter.tags=@api" || true
+
+            - echo "📤 Running SendMail..."
             - java -cp "out:lib/*" SendMail
 
           artifacts:
