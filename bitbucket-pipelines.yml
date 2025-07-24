@@ -29,16 +29,18 @@ pipelines:
             - mvn clean
             - mvn compile
 
-            # Compile EmailSender.java (include your actual path if in subdirectory)
-            - echo "Compiling EmailSender.java..."
-            - javac -cp .:lib/* SendMail.java
+            - echo "📦 Downloading dependencies"
+            - mvn dependency:copy-dependencies -DoutputDirectory=lib
+
+            - echo "🛠️ Compiling SendMail.java"
+            - javac -cp "lib/*" SendMail.java -d out
 
             # Run only @api tagged tests
             - echo "Running API tests..."
-            - mvn clean test "-Dcucumber.filter.tags=@api1"
+            - mvn test "-Dcucumber.filter.tags=@api1"
             -
-            - echo "Sending email with test results..."
-            - mvn exec:java -Dexec.mainClass="SendMail"
+            - echo "📤 Running SendMail"
+            - java -cp "out:lib/*" SendMail
 
           artifacts:
             - test-output/**
