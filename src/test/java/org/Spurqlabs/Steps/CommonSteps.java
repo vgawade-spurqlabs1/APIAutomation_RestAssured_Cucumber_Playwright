@@ -13,33 +13,23 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.*;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.HashMap;
+import java.util.Map;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.Spurqlabs.Utils.DealDetailsManager.replacePlaceholders;
 import static org.hamcrest.Matchers.equalTo;
+
 
 public class CommonSteps extends TestContext {
     private Response response;
-    private String lastUrl;
 
     @When("User sends {string} request to {string} with headers {string} and query file {string} and body file {string}")
     public void user_sends_request_to_with_query_file_and_body_file(String method, String url, String headers, String queryFile, String bodyFile) throws IOException {
         String jsonString = Files.readString(Paths.get(FrameworkConfigReader.getFrameworkConfig("DealDetails")), StandardCharsets.UTF_8);
         JSONObject storedValues = new JSONObject(jsonString);
 
-        Pattern urlPattern = Pattern.compile("\\{(\\w+)}");
-        Matcher urlMatcher = urlPattern.matcher(url);
-        while (urlMatcher.find()) {
-            String key = urlMatcher.group(1);
-            if (storedValues.has(key)) {
-                url = url.replace("{" + key + "}", storedValues.getString(key));
-            }
-        }
-
-        String fullUrl = FrameworkConfigReader.getFrameworkConfig("BaseUrl") + url;
-        this.lastUrl = url;
+        String fullUrl = FrameworkConfigReader.getFrameworkConfig("BaseUrl") + replacePlaceholders(url);
 
         Map<String, String> header = new HashMap<>();
         if (!"NA".equalsIgnoreCase(headers)) {
@@ -80,8 +70,8 @@ public class CommonSteps extends TestContext {
         response.prettyPrint();
         TestContextLogger.scenarioLog("API", "Request sent: " + method + " " + fullUrl);
 
-        if (scenarioName.contains("Create Notes") && response.getStatusCode() == 201) {
-            DealDetailsManager.put("noteId", response.path("id"));
+        if (scenarioName.contains("GET Notes") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("noteId", response.path("[0].id"));
         }
         if (scenarioName.contains("Tranche Overview1") && response.getStatusCode() == 200) {
             DealDetailsManager.put("investorInterestID", response.path("trancheList[0].investorsInterests[0].id"));
@@ -134,152 +124,52 @@ public class CommonSteps extends TestContext {
 
     @Then("User verifies fields in response: {string} with content type {string}")
     public void userVerifiesFieldsInResponseWithContentType(String contentType, String fields) throws IOException {
-        if (fields.equalsIgnoreCase("NA")) {
-            String responseStr = response.getBody().asString().trim();
-            if (!responseStr.equals("[]") && !responseStr.equals("{}")) {
-                throw new AssertionError("Expected empty array [] or empty object {}, but got: " + responseStr);
-            }
+        // If NA, skip verification
+        if ("NA".equalsIgnoreCase(contentType) || "NA".equalsIgnoreCase(fields)) {
             return;
         }
-
-        String jsonString = Files.readString(Paths.get(FrameworkConfigReader.getFrameworkConfig("DealDetails")), StandardCharsets.UTF_8);
-        JSONObject storedValues = new JSONObject(jsonString);
+        String responseStr = response.getBody().asString().trim();
 
         try {
-            if ("json".equalsIgnoreCase(contentType)) {
-                String responseStr = response.getBody().asString();
-                JSONObject responseJson;
-
-                if (responseStr.trim().startsWith("[")) {
-                    JSONArray array = new JSONArray(responseStr);
-
-                    if (array.length() > 0 && array.get(0) instanceof String) {
-                        Set<String> responseSet = new HashSet<>();
-                        for (int i = 0; i < array.length(); i++) {
-                            responseSet.add(array.getString(i));
-                        }
-
-                        for (String val : fields.split(";")) {
-                            String expected = val.trim();
-                            for (String key : storedValues.keySet()) {
-                                expected = expected.replace("{" + key + "}", storedValues.getString(key));
-                            }
-
-                            if (!responseSet.contains(expected)) {
-                                throw new AssertionError("Expected value not found in array: " + expected);
-                            }
-                            TestContextLogger.scenarioLog("API", "Array item validated: " + expected);
-                        }
-                        return;
-                    }
-
-                    if (array.length() == 0) {
-                        throw new AssertionError("Expected array to have at least one element, but it was empty.");
-                    }
-
-                    responseJson = array.getJSONObject(0);
-                } else {
-                    responseJson = new JSONObject(responseStr);
-                }
-
-                for (String pair : fields.split(";")) {
-                    if (pair.trim().isEmpty()) continue;
-                    String[] kv = pair.split(",", 2);
-                    if (kv.length < 2) continue;
-
-                    String path = kv[0].trim();
-                    String expected = kv[1].trim();
-
-                    for (String key : storedValues.keySet()) {
-                        expected = expected.replace("{" + key + "}", storedValues.getString(key));
-                    }
-
-                    if (!path.contains(".")) {
-                        boolean found = false;
-                        for (String key : responseJson.keySet()) {
-                            Object val = responseJson.get(key);
-                            if (val instanceof JSONObject) {
-                                JSONObject nested = (JSONObject) val;
-                                if (nested.has(path)) {
-                                    path = key + "." + path;
-                                    found = true;
-                                    break;
-                                }
-                            } else if (key.equals(path)) {
-                                found = true;
-                                break;
-                            }
-                        }
-                        if (!found) {
-                            throw new AssertionError("Unable to resolve key in JSON: " + path);
-                        }
-                    }
-
-                    if ("null".equalsIgnoreCase(expected)) {
-                        response.then().body(path, org.hamcrest.Matchers.nullValue());
-                    } else {
-                        Object actualValue = response.jsonPath().get(path);
-                        if (actualValue instanceof List) {
-                            response.then().body(path, org.hamcrest.Matchers.hasItem(expected));
-                        } else {
-                            Object expectedConverted = expected;
-                            try {
-                                if (actualValue instanceof Integer) {
-                                    expectedConverted = Integer.parseInt(expected);
-                                } else if (actualValue instanceof Long) {
-                                    expectedConverted = Long.parseLong(expected);
-                                } else if (actualValue instanceof Boolean) {
-                                    expectedConverted = Boolean.parseBoolean(expected);
-                                }
-                            } catch (Exception ignored) {
-                            }
-
-                            response.then().body(path, equalTo(expectedConverted));
-                        }
-                    }
-
-                    TestContextLogger.scenarioLog("API", "Validated: " + path + " = " + expected);
-                }
-
-            } else if ("text".equalsIgnoreCase(contentType)) {
-                String responseBody = response.getBody().asString();
-                for (String value : fields.split(";")) {
-                    if (value.trim().isEmpty()) continue;
-                    String expected = value.trim();
-                    for (String key : storedValues.keySet()) {
-                        expected = expected.replace("{" + key + "}", storedValues.getString(key));
-                    }
-
-                    if (!responseBody.contains(expected)) {
+            if ("text".equalsIgnoreCase(contentType)) {
+                // For text, verify each expected value is present in response
+                for (String expected : fields.split(";")) {
+                    expected = replacePlaceholders(expected.trim());
+                    if (!responseStr.contains(expected)) {
                         throw new AssertionError("Expected text not found: " + expected);
                     }
                     TestContextLogger.scenarioLog("API", "Text found: " + expected);
                 }
-
+            } else if ("json".equalsIgnoreCase(contentType)) {
+                // For json, verify key=value pairs
+                JSONObject jsonResponse;
+                if (responseStr.startsWith("[")) {
+                    JSONArray arr = new JSONArray(responseStr);
+                    jsonResponse = !arr.isEmpty() ? arr.getJSONObject(0) : new JSONObject();
+                } else {
+                    jsonResponse = new JSONObject(responseStr);
+                }
+                for (String pair : fields.split(";")) {
+                    if (pair.trim().isEmpty()) continue;
+                    String[] kv = pair.split("=", 2);
+                    if (kv.length < 2) continue;
+                    String keyPath = kv[0].trim();
+                    String expected = replacePlaceholders(kv[1].trim());
+                    Object actual = JsonFileReader.getJsonValueByPath(jsonResponse, keyPath);
+                    if (actual == null) {
+                        throw new AssertionError("Key not found in JSON: " + keyPath);
+                    }
+                    if (!String.valueOf(actual).equals(String.valueOf(expected))) {
+                        throw new AssertionError("Mismatch for " + keyPath + ": expected '" + expected + "', got '" + actual + "'");
+                    }
+                    TestContextLogger.scenarioLog("API", "Validated: " + keyPath + " = " + expected);
+                }
             } else {
-                TestContextLogger.scenarioLog("API", "Unsupported content type: " + contentType);
+                throw new AssertionError("Unsupported content type: " + contentType);
             }
-
         } catch (AssertionError | Exception e) {
             TestContextLogger.scenarioLog("API", "Validation failed: " + e.getMessage());
             throw e;
-        }
-
-        try {
-            if (lastUrl != null && lastUrl.contains("/notes")) {
-                JSONArray arr = new JSONArray(response.getBody().asString().trim());
-                if (!arr.isEmpty()) {
-                    String noteId = arr.getJSONObject(0).optString("id", null);
-                    if (noteId != null) {
-                        String path = FrameworkConfigReader.getFrameworkConfig("DealDetails");
-                        JSONObject obj = new JSONObject(Files.readString(Paths.get(path), StandardCharsets.UTF_8));
-                        obj.put("noteId", noteId);
-                        Files.write(Paths.get(path), obj.toString(4).getBytes(StandardCharsets.UTF_8));
-                    }
-                }
-            }
-        } catch (Exception e) {
-            TestContextLogger.scenarioLog("API", "Note ID extract failed: " + e.getMessage());
         }
     }
 

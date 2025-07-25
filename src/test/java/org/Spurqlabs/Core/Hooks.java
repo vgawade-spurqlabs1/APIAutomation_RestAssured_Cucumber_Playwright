@@ -88,6 +88,7 @@ public class Hooks extends TestContext {
         DealDetailsManager.put("newAddedLenderMpId", getDealsResponse.path("result[0].lenders[2].lenderMp.id"));
 
     }
+
     @Before("@setUpDeal")
     public void beforeScenarioSetUpDeal() throws IOException {
 
@@ -98,8 +99,9 @@ public class Hooks extends TestContext {
         Response draftResponse = APIUtility.sendRequest(draftMethod, draftUrl, headers, null, draftRequestBody);
         DealDetailsManager.put("locationId", draftResponse.getHeader("Location"));
     }
+
     @Before("@uploadDoc")
-    public void beforeScenarioUploadDoc() throws IOException {
+    public void beforeScenarioUploadDoc() {
 
         // Upload Document
         String uploadDocUrl = FrameworkConfigReader.getFrameworkConfig("BaseUrl") +

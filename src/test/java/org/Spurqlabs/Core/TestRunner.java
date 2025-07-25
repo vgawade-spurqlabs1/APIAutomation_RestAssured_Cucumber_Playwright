@@ -14,7 +14,6 @@ import org.Spurqlabs.Utils.ScenarioResultCollector;
         plugin = {"pretty", "json:test-output/Cucumber.json","html:test-output/Cucumber.html"}
 )
 
-
 public class TestRunner extends  AbstractTestNGCucumberTests {
     public TestRunner()
     {}
@@ -29,7 +28,7 @@ public class TestRunner extends  AbstractTestNGCucumberTests {
     @AfterSuite
     public void AfterSuite() {
         // Generate custom HTML report after all tests
-        String reportPath = "reports/api-custom-report.html";
+        String reportPath = "test-output/api-custom-report.html";
         CustomHtmlReport.generateHtmlReport(ScenarioResultCollector.getResults(), reportPath);
     }
 }
