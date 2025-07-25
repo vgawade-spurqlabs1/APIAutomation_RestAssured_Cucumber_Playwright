@@ -117,6 +117,25 @@ public class Hooks extends TestContext {
 
     }
 
+    @Before("@GetFolderPermission")
+    public void beforeScenarioGetFolderPermission() throws IOException {
+        String method = getFrameworkConfig("GetFolderPermissionMethod");
+        String url = getFrameworkConfig("GetFolderPermissionUrl");
+
+        JSONObject stored = new JSONObject(Files.readString(
+                Paths.get(FrameworkConfigReader.getFrameworkConfig("DealDetails")),
+                StandardCharsets.UTF_8));
+
+        for (String key : stored.keySet())
+            url = url.replace("{" + key + "}", stored.getString(key));
+
+        String mainUrl = getFrameworkConfig("BaseUrl") + url;
+
+        Response res = APIUtility.sendRequest(method, mainUrl, headers, null, null);
+        DealDetailsManager.put("dataRoomFileResourceID", res.path("data.resources[0].id"));
+    }
+
+
     @After
     public void afterScenario(io.cucumber.java.Scenario scenario) {
         boolean passed = !scenario.isFailed();

@@ -20,9 +20,6 @@
     "userId": {
       "type": "null"
     },
-    "userId": {
-      "type": "string"
-    },
     "userName": {
       "type": "string"
     },

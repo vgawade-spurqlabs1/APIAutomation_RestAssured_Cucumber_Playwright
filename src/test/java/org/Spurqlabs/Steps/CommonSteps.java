@@ -87,7 +87,25 @@ public class CommonSteps extends TestContext {
             DealDetailsManager.put("investorInterestID", response.path("trancheList[0].investorsInterests[0].id"));
         }
         if (scenarioName.contains("Permission of Folder") && response.getStatusCode() == 200) {
-            DealDetailsManager.put("dataRoomFolderID", response.path("data.root_folder_id"));
+            DealDetailsManager.put("dataRoomRootFolderID", response.path("data.root_folder_id"));
+        }
+        if (scenarioName.contains("Folder Structure") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataRoomFolderId", response.path("data.folder_id"));
+        }
+        if (scenarioName.contains("Existing Folder Permission") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataRoomFileResourceID", response.path("data.resources[0].id"));
+        }
+        if (scenarioName.contains("Group Permission File") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataRoomDealTeamId", response.path("data.permissions[0].id"));
+        }
+        if (scenarioName.contains("Group Permission File") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataRoomAllInviteesId", response.path("data.permissions[1].id"));
+        }
+        if (scenarioName.contains("Data Room Document") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataRoomDocID", response.path("data.documentId"));
+        }
+        if (scenarioName.contains("DataRoom Create Group") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataRoomNewGroupId", response.path("data.id"));
         }
     }
 

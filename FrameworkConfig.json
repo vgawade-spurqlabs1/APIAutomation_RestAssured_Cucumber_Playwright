@@ -26,7 +26,9 @@
   "UploadFileName": "Transaction_Doc.pdf",
   "EnterNotesMethod": "POST",
   "EnterNotesRequestBody": "Enter_Notes_Request.json",
-  "getNotesMethod": "GET"
+  "getNotesMethod": "GET",
+  "GetFolderPermissionMethod": "GET",
+  "GetFolderPermissionUrl": "/api/v2/dataroom/{dataRoomId}/permissions"
 }
 
 
