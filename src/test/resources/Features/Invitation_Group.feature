@@ -1,6 +1,6 @@
 Feature: Invitation Group API Validation
 
-  @api
+
   Scenario Outline: Validate GET Invitation Group API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
