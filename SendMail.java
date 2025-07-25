@@ -12,7 +12,7 @@ public class SendMail {
 
         // Use direct values for email and password
         String to = "sumit.kunjir@spurqlabs.com";
-        String from = "skspurqlabs@gmail.com";
+        String from = "skspurqlabs@gmail.com, chandrashekhar.bora@spurqlabs.com";
         String username = "skspurqlabs@gmail.com";
         String password = "ubdx oruz lmpp fxgs"; // Use your Gmail app password here
 
