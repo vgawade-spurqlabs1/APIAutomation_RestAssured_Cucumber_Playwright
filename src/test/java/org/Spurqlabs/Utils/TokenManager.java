@@ -27,7 +27,7 @@ public class TokenManager {
                 expiry = ((Number) fileToken.get("expiry")).longValue();
             }
             // If still null or expired, fetch new
-            if (token == null || Instant.now().getEpochSecond() >= expiry) {
+            if (token == null || expiry == null || Instant.now().getEpochSecond() >= expiry) {
                 Map<String, Object> newToken = generateAuthTokenViaBrowser();
                 token = (String) newToken.get("token");
                 expiry = (Long) newToken.get("expiry");
