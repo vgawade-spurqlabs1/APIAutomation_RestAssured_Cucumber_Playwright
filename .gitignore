@@ -31,3 +31,6 @@ STDOUT
 /src/test/resources/Screenshots/
 /PageResponse/
 /logs/
+token.json
+DealDetails.json
+*.vscode
