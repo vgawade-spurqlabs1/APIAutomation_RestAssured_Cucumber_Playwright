@@ -11,10 +11,10 @@ public class SendMail {
         String html = new String(Files.readAllBytes(Paths.get("test-output/api-custom-report.html")));
 
         // Use direct values for email and password
-        String to = "sumit.kunjir@spurqlabs.com";
-        String from = "skspurqlabs@gmail.com, chandrashekhar.bora@spurqlabs.com";
-        String username = "skspurqlabs@gmail.com";
-        String password = "ubdx oruz lmpp fxgs"; // Use your Gmail app password here
+        String to = "sumit.kunjir@spurqlabs.com, chandrashekhar.bora@spurqlabs.com";
+        String from = System.getenv("EMAIL_USERNAME");
+        String username = System.getenv("EMAIL_USERNAME");
+        String password = System.getenv("EMAIL_PASSWORD");
 
         Properties props = new Properties();
         props.put("mail.smtp.auth", "true");
