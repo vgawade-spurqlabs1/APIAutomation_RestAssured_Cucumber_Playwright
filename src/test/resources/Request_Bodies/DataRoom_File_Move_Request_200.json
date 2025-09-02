@@ -1,6 +1,6 @@
 {
   "type": "FILE",
-  "id": "{dataRoomDocID}",
+  "id": "{dataRoomFileId}",
   "source_folder": "{dataRoomRootFolderID}",
-  "destination_folder": "{dataRoomFolderId}"
+  "destination_folder": "{dataRoomChildFolderID}"
 }

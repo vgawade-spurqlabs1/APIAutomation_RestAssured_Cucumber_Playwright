@@ -1,7 +1,6 @@
 Feature: DataRoom Folder Update API Validation
 
   @api2
-
   Scenario Outline: Validate PUT Folder Update  API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
@@ -14,3 +13,4 @@ Feature: DataRoom Folder Update API Validation
       | Unauthorized | PUT    | /api/v2/dataroom/{dataRoomId}/folders/{dataRoomRootFolderID} | InvalidHeaders | NA        | NA                             | 401        | NA                            | text        | Jwt is expired |
 #      | Forbidden     | PUT    | /api/v2/dataroom/{dataRoomId}/folders/{dataRoomRootFolderID}    | InvestorToken  | NA        | NA       | 403        |  | json        | error,Unauthorized action |
 #      | Not Found     | PUT    | /api/v2/dataroom/{dataRoomId}/folders/{dataRoomRootFolderID}    | NA             | NA        | NA       | 404        |  | json        | error,Not Found           |
+
