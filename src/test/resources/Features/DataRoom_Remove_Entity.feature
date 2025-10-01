@@ -1,6 +1,6 @@
 Feature: DataRoom Admin Level Activity API Validation
 
-  @api2
+  @api
   Scenario Outline: Validate DELETE  DataRoom Entity API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>

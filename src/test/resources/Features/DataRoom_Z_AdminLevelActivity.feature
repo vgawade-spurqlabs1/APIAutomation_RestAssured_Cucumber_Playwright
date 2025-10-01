@@ -1,6 +1,6 @@
 Feature: DataRoom Admin Level Activity API Validation
 
-  @api2
+  @api
   Scenario Outline: Validate POST DataRoom Create API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
@@ -11,7 +11,7 @@ Feature: DataRoom Admin Level Activity API Validation
       | Valid creation | POST   | /api/v2/dataroom | NA             | NA        | DataRoom_Create_Request_200 | 200        | DataRoom_Create_Schema_200 | json        | type, success  |
       | Unauthorized   | POST   | /api/v2/dataroom | InvalidHeaders | NA        | DataRoom_Create_Request_200 | 401        | NA                         | text        | Jwt is expired |
 
-  @api2
+  @api
   Scenario Outline: Validate POST Organisation Create API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
@@ -22,7 +22,7 @@ Feature: DataRoom Admin Level Activity API Validation
       | Valid creation | POST   | /api/v2/dataroom/{dataRoomId}/organisations | NA             | NA        | Organisation_Create_Request_200 | 200        | Organisation_Create_Schema_200 | json        | type, success  |
       | Unauthorized   | POST   | /api/v2/dataroom/{dataRoomId}/organisations | InvalidHeaders | NA        | Organisation_Create_Request_200 | 401        | NA                             | text        | Jwt is expired |
 
-  @api2
+  @api
   Scenario Outline: Validate PUT Assign Organisation Group API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
@@ -33,7 +33,7 @@ Feature: DataRoom Admin Level Activity API Validation
       | Valid creation | PUT    | /api/v2/dataroom/{dataRoomId}/organisations | NA             | NA        | Assign_Organisation_Create_Request_200 | 200        | Assign_Organisation_Create_Schema_200 | json        | type, success  |
       | Unauthorized   | PUT    | /api/v2/dataroom/{dataRoomId}/organisations | InvalidHeaders | NA        | Assign_Organisation_Create_Request_200 | 401        | NA                                    | text        | Jwt is expired |
 
-  @api2
+  @api
   Scenario Outline: Validate POST Delete DataRoom User API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>

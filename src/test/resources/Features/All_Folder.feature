@@ -1,6 +1,6 @@
 Feature: All Folder API Validation
 
-  @api2
+  @api
 
   Scenario Outline: Validate GET Folder Structure API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
@@ -15,7 +15,7 @@ Feature: All Folder API Validation
 #      | Forbidden    | GET    | /api/v2/dataroom/{dataRoomId}/folders | InvestorToken  | NA        | NA       | 403        | Folder_Structure_Schema_403 | json        | error,User not allowed to access dataroom |
 #      | Not Found         | GET    | /api/v2/dataroom/{dataRoomId}2/folders | NA             | NA        | NA       | 404        |                             |             |                                           |
 
-  @api2
+  @api
   Scenario Outline: Validate GET Permission of Folder API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
@@ -29,7 +29,7 @@ Feature: All Folder API Validation
 #      | Forbidden    | GET    | /api/v2/dataroom/{dataRoomId}/permissions | InvestorToken  | NA        | NA       | 403        | Permission_of_Folder_Schema_403 | json        | error,User not allowed to access dataroom |
 #      | Not Found         | GET    | /api/v2/dataroom/{dataRoomId}2/permissions | NA             | NA        | NA       | 404        |                                 |             |                                           |
 
-  @api2
+  @api
   Scenario Outline: Validate POST Visits API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
@@ -44,7 +44,7 @@ Feature: All Folder API Validation
 #      | Duplicate resource | POST   | /api/v2/dataroom/{dataRoomId}/visit | NA             | NA        | NA       | 409        |                   |             |                                            |
 #      | Validation failed  | POST   | /api/v2/dataroom/{dataRoomId}/visit | NA             | NA        | NA       | 422        |                   |             |                                            |
 
-  @api2
+  @api
   Scenario Outline: Validate POST Root Folder Name API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
@@ -59,7 +59,7 @@ Feature: All Folder API Validation
 #      | Duplicate resource | POST   | /api/v2/dataroom/{dataRoomId}/folders/{dataRoomRootFolderID} | NA             | NA        | Upload_File_Request_200 | 409        |                        |             |                                           |
 #      | Validation failed  | POST   | /api/v2/dataroom/{dataRoomId}/folders/{dataRoomRootFolderID} | NA             | NA        | Upload_File_Request_200 | 422        |                        |             |                                           |
 
-  @api2
+  @api
   Scenario Outline: Validate GET Existing Folder Permission API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
@@ -73,7 +73,7 @@ Feature: All Folder API Validation
 #      | Forbidden    | GET    | /api/v2/dataroom/{dataRoomId}/folders/{dataRoomFolderId} | InvestorToken  | NA        | NA       | 403        | Existing_Folder_Permission_Schema_403 | json        | error,User not allowed to access dataroom |
 #      | Not Found         | GET    | /api/v2/dataroom/{dataRoomId}/folders/{dataRoomFolderId} | NA             | NA        | NA       | 404        |                             |             |                                           |
 
-  @api2
+  @api
   Scenario Outline: Validate POST Upload Data Room Document for "<scenarioName>" scenario
     When User uploads file using "<method>" request to "<url>" with headers "<headers>" and file "<filePath>" and fileName "<fileName>"
     Then User verifies the response status code is <statusCode>
@@ -86,7 +86,7 @@ Feature: All Folder API Validation
       | Unauthorized Access | POST   | /api/v1/documents | InvalidHeaders | Invitation_Letter.pdf | Invitation_Letter.pdf | 401        | text        | Jwt is expired       |
 #      | Forbidden Access    | POST   | /api/v1/documents | InvestorToken  | Invitation_Letter.pdf | Invitation_Letter.pdf | 403        | json        | error,Forbidden |
 
-  @api2
+  @api
   Scenario Outline: Validate GET Existing Folder Permission API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
@@ -100,7 +100,7 @@ Feature: All Folder API Validation
 #      | Forbidden    | GET    | /api/v2/dataroom/{dataRoomId}/folders/{dataRoomFolderId} | InvestorToken  | NA        | NA       | 403        | Existing_Folder_Permission_Schema_403 | json        | error,User not allowed to access dataroom |
 #      | Not Found         | GET    | /api/v2/dataroom/{dataRoomId}/folders/{dataRoomFolderId} | NA             | NA        | NA       | 404        |                             |             |                                           |
 
-  @api2
+  @api
   Scenario Outline: Validate GET Group Permission File API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
@@ -114,7 +114,7 @@ Feature: All Folder API Validation
 #      | Forbidden    | GET    | /api/v2/dataroom/{dataRoomId}/permissions/files/{dataRoomFileResourceID}/GROUP | InvestorToken  | NA        | NA       | 403        | Group_Permission_Schema_403 | json        | error,User not allowed to access dataroom |
 #      | Not Found         | GET    | /api/v2/dataroom/{dataRoomId}/permissions/files/{dataRoomFileResourceID}/GROUP | NA             | NA        | NA       | 404        |                             |             |                                           |
 
-  @api2
+  @api
   Scenario Outline: Validate GET Group Permission folder API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
@@ -128,7 +128,7 @@ Feature: All Folder API Validation
 #      | Forbidden    | GET    | /api/v2/dataroom/{dataRoomId}/permissions/folders/{dataRoomRootFolderID}/GROUP | InvestorToken  | NA        | NA       | 403        | Group_Permission_Folder_Schema_403 | json        | error,User not allowed to access dataroom |
 #      | Not Found         | GET    | /api/v2/dataroom/{dataRoomId}/permissions/folders/{dataRoomRootFolderID}/GROUP | NA             | NA        | NA       | 404        |                             |             |                                           |
 
-  @api2
+  @api
   Scenario Outline: Validate POST Assign New Group Permission Folder API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>

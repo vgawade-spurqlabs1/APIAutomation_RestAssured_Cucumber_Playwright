@@ -1,6 +1,6 @@
 Feature: DataRoom Set and Get Org Permission API Validation
 
-  @api2
+  @api
   Scenario Outline: Validate GET DataRoom Get Org Permission API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
@@ -11,7 +11,7 @@ Feature: DataRoom Set and Get Org Permission API Validation
       | Valid creation | GET    | /api/v2/dataroom/{dataRoomId}/permissions/organisations/{dataRoomOrgId} | NA             | NA        | NA       | 200        | DataRoom_Get_Org_Permission_Schema_200 | json        | type, success  |
       | Unauthorized   | GET    | /api/v2/dataroom/{dataRoomId}/permissions/organisations/{dataRoomOrgId} | InvalidHeaders | NA        | NA       | 401        | NA                                     | text        | Jwt is expired |
 
-  @api2
+  @api
   Scenario Outline: Validate POST DataRoom Set Org Permission API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>

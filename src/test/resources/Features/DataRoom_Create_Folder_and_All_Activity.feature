@@ -1,6 +1,6 @@
 Feature: DataRoom Create Folder and Activity API Validation
 
-  @api2
+  @api
 
   Scenario Outline: Validate POST DataRoom Create Folder API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
@@ -16,7 +16,7 @@ Feature: DataRoom Create Folder and Activity API Validation
 #      | Duplicate resource | POST   | /api/v2/dataroom/{dataRoomId}/folders/{dataRoomFolderId} | NA             | NA        | DataRoom_Create_Folder_Request_200 | 409        |                        |             |                                           |
 #      | Validation failed  | POST   | /api/v2/dataroom/{dataRoomId}/folders/{dataRoomFolderId} | NA             | NA        | DataRoom_Create_Folder_Request_200 | 422        |                        |             |                                           |
 
-  @api2
+  @api
   Scenario Outline: Validate POST Create Folder Activity API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
@@ -31,7 +31,7 @@ Feature: DataRoom Create Folder and Activity API Validation
 #      | Duplicate resource | POST   | /api/v2/dataroom/{dataRoomId}/activity | NA             | Activity_Query | Create_Folder_Activity_Request_200     | 409        |                     |             |                              |
 #      | Validation failed  | POST   | /api/v2/dataroom/{dataRoomId}/activity | NA             | Activity_Query | Create_Folder_Activity_Request_200     | 422        |                     |             |                              |
 
-  @api2
+  @api
   Scenario Outline: Validate GET File and Folder Structure API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>

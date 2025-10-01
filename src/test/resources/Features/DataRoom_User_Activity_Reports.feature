@@ -1,6 +1,6 @@
 Feature: DataRoom User Activity Reports API Validation
 
-  @api2
+  @api
   Scenario Outline: Validate GET DataRoom User Activity Reports API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
