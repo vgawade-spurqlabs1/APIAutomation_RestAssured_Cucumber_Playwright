@@ -1,6 +1,6 @@
 Feature: DataRoom Download File API Validation
 
-  @api2
+  @api
 
   Scenario Outline: Validate POST DataRoom Download File API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"

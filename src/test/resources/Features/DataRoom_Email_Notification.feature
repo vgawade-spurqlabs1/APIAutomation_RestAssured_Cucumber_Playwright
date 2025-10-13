@@ -1,6 +1,6 @@
 Feature: DataRoom Email Notification API Validation
 
-  @api2
+  @api
 
   Scenario Outline: Validate GET Email Notification API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
@@ -15,7 +15,7 @@ Feature: DataRoom Email Notification API Validation
 #      | Forbidden    | GET    | /api/v2/dataroom/{dataRoomId}/notification | NA      | NA        | NA | 403        | NA                   |         |       |
 #      | Not Found         | GET    | /api/v2/dataroom/{dataRoomId}/notification | NA             | NA | NA       | 404        |                       |             |                        |
 
-  @api2
+  @api
   Scenario Outline: Validate POST Email Notification API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>

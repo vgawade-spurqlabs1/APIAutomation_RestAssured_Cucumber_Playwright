@@ -1,6 +1,6 @@
 Feature: DataRoom Multiple File Permission Set MP API Validation
 
-  @api2
+  @api
   Scenario Outline: Validate POST DataRoom Multiple File Permission Set API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>

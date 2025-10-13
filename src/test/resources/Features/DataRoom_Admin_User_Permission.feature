@@ -1,6 +1,6 @@
 Feature: DataRoom Admin User Permission API Validation
 
-  @api2
+  @api
   Scenario Outline: Validate GET DataRoom Admin User Permission API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
@@ -11,7 +11,7 @@ Feature: DataRoom Admin User Permission API Validation
       | Valid creation | GET    | /api/v2/dataroom/{dataRoomId}/admins | NA             | NA        | NA       | 200        | DataRoom_Get_Admin_User_Permission_Schema_200 | json        | type, success  |
       | Unauthorized   | GET    | /api/v2/dataroom/{dataRoomId}/admins | InvalidHeaders | NA        | NA       | 401        | NA                                            | text        | Jwt is expired |
 
-  @api2
+  @api
   Scenario Outline: Validate POST DataRoom Admin User Permission API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>

@@ -75,7 +75,7 @@
       "type": "string"
     },
     "ndaDocId": {
-      "type": "null"
+      "type": "string"
     },
     "mine": {
       "type": "boolean"
@@ -631,7 +631,7 @@
               "type": "string"
             },
             "dealNdaDocId": {
-              "type": "null"
+              "type": "string"
             },
             "ndaViewed": {
               "type": "boolean"
@@ -688,7 +688,7 @@
                   "type": "string"
                 },
                 "dealNdaDocId": {
-                  "type": "null"
+                  "type": "string"
                 },
                 "ndaSignedStatus": {
                   "type": "boolean"
