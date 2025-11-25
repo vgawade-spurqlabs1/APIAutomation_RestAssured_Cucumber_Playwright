@@ -21,7 +21,7 @@
       "type": "string"
     },
     "data": {
-      "type": "object"
+      "type": "string"
     }
   },
   "required": [

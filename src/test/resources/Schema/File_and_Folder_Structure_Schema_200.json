@@ -31,7 +31,117 @@
         },
         "resources": {
           "type": "array",
-          "items": {}
+          "items": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "created_at": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "original_name": {
+                  "type": "string"
+                },
+                "is_active": {
+                  "type": "boolean"
+                },
+                "index": {
+                  "type": "string"
+                },
+                "viewed_by": {
+                  "type": "array",
+                  "items": {}
+                },
+                "parent_folder": {
+                  "type": "string"
+                },
+                "creator_user_id": {
+                  "type": "string"
+                },
+                "mnpi": {
+                  "type": "boolean"
+                },
+                "size": {
+                  "type": "null"
+                },
+                "permissions": {
+                  "type": "object",
+                  "properties": {
+                    "is_active": {
+                      "type": "boolean"
+                    },
+                    "view": {
+                      "type": "boolean"
+                    },
+                    "download_original": {
+                      "type": "boolean"
+                    },
+                    "download_pdf": {
+                      "type": "boolean"
+                    },
+                    "upload": {
+                      "type": "boolean"
+                    },
+                    "delete": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "is_active",
+                    "view",
+                    "download_original",
+                    "download_pdf",
+                    "upload",
+                    "delete"
+                  ]
+                },
+                "notes": {
+                  "type": "array",
+                  "items": {}
+                },
+                "access_condition": {
+                  "type": "object",
+                  "properties": {
+                    "conditional_access": {
+                      "type": "boolean"
+                    },
+                    "access": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "conditional_access",
+                    "access"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "created_at",
+                "name",
+                "original_name",
+                "is_active",
+                "index",
+                "viewed_by",
+                "parent_folder",
+                "creator_user_id",
+                "mnpi",
+                "size",
+                "permissions",
+                "notes",
+                "access_condition"
+              ]
+            }
+          ]
         },
         "folder_structure": {
           "type": "array",
@@ -53,7 +163,36 @@
                 },
                 "subfolder": {
                   "type": "array",
-                  "items": {}
+                  "items": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "folder_id": {
+                          "type": "string"
+                        },
+                        "folder_name": {
+                          "type": "string"
+                        },
+                        "folder_index": {
+                          "type": "string"
+                        },
+                        "parent_id": {
+                          "type": "string"
+                        },
+                        "subfolder": {
+                          "type": "array",
+                          "items": {}
+                        }
+                      },
+                      "required": [
+                        "folder_id",
+                        "folder_name",
+                        "folder_index",
+                        "parent_id",
+                        "subfolder"
+                      ]
+                    }
+                  ]
                 }
               },
               "required": [

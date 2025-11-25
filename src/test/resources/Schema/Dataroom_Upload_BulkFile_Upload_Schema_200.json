@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string"
+    },
+    "shortDescription": {
+      "type": "string"
+    },
+    "longDescription": {
+      "type": "string"
+    },
+    "index": {
+      "type": "integer"
+    },
+    "success": {
+      "type": "string"
+    },
+    "success_message": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "total_files": {
+          "type": "integer"
+        },
+        "single_uploads": {
+          "type": "integer"
+        },
+        "multipart_uploads": {
+          "type": "integer"
+        },
+        "files": {
+          "type": "array",
+          "items": [
+            {
+              "type": "object",
+              "properties": {
+                "original_file_name": {
+                  "type": "string"
+                },
+                "server_file_name": {
+                  "type": "string"
+                },
+                "aws_path": {
+                  "type": "string"
+                },
+                "presigned_upload_url": {
+                  "type": "string"
+                },
+                "mime_type": {
+                  "type": "string"
+                },
+                "file_type": {
+                  "type": "string"
+                },
+                "upload_strategy": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "original_file_name",
+                "server_file_name",
+                "aws_path",
+                "presigned_upload_url",
+                "mime_type",
+                "file_type",
+                "upload_strategy"
+              ]
+            }
+          ]
+        },
+        "processing_time_ms": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "message",
+        "total_files",
+        "single_uploads",
+        "multipart_uploads",
+        "files",
+        "processing_time_ms"
+      ]
+    }
+  },
+  "required": [
+    "type",
+    "shortDescription",
+    "longDescription",
+    "index",
+    "success",
+    "success_message",
+    "data"
+  ]
+}

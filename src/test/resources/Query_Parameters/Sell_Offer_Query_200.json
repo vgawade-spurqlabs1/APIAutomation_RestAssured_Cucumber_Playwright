@@ -1,6 +1,6 @@
 {
   "page": 0,
-  "size": 5,
-  "type": "SUGGESTIONS",
+  "size": 10,
+  "type": "MY",
   "state": "OPEN"
 }

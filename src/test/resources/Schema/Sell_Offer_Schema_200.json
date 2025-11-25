@@ -121,6 +121,2583 @@
               "type": "null"
             },
             "interestRate": {
+              "type": "null"
+            },
+            "interestRateType": {
+              "type": "string"
+            },
+            "benchmark": {
+              "type": "string"
+            },
+            "margin": {
+              "type": "integer"
+            },
+            "lenderName": {
+              "type": "string"
+            },
+            "lenderAgentName": {
+              "type": "string"
+            },
+            "rating": {
+              "type": "string"
+            },
+            "loanPurpose": {
+              "type": "string"
+            },
+            "ranking": {
+              "type": "string"
+            },
+            "security": {
+              "type": "string"
+            },
+            "purpose": {
+              "type": "string"
+            },
+            "remarks": {
+              "type": "null"
+            },
+            "sellOfferSize": {
+              "type": "integer"
+            },
+            "sellOfferPrice": {
+              "type": "integer"
+            },
+            "minimumTicketSize": {
+              "type": "integer"
+            },
+            "maximumTicketSize": {
+              "type": "integer"
+            },
+            "sellOfferType": {
+              "type": "string"
+            },
+            "documentationType": {
+              "type": "string"
+            },
+            "riskParticipationFees": {
+              "type": "integer"
+            },
+            "expiryDate": {
+              "type": "integer"
+            },
+            "inviteOnly": {
+              "type": "boolean"
+            },
+            "state": {
+              "type": "string"
+            },
+            "acceptedAmount": {
+              "type": "integer"
+            },
+            "ndaDocId": {
+              "type": "null"
+            },
+            "dataRoomId": {
+              "type": "string"
+            },
+            "publishedByUserId": {
+              "type": "null"
+            },
+            "publishedByUserEmail": {
+              "type": "null"
+            },
+            "publishedByUserName": {
+              "type": "null"
+            },
+            "publishedDate": {
+              "type": "string"
+            },
+            "invitees": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                }
+              ]
+            },
+            "bids": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userContactNumber": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "integer"
+                    },
+                    "price": {
+                      "type": "integer"
+                    },
+                    "settlementType": {
+                      "type": "string"
+                    },
+                    "ndaDocId": {
+                      "type": "null"
+                    },
+                    "ndaSignedStatus": {
+                      "type": "boolean"
+                    },
+                    "ndaViewStatus": {
+                      "type": "boolean"
+                    },
+                    "dataRoomAccess": {
+                      "type": "boolean"
+                    },
+                    "dataRoomViewed": {
+                      "type": "boolean"
+                    },
+                    "circlingDate": {
+                      "type": "null"
+                    },
+                    "sellerPartnership": {
+                      "type": "boolean"
+                    },
+                    "buyerPartnership": {
+                      "type": "boolean"
+                    },
+                    "acceptedDate": {
+                      "type": "null"
+                    },
+                    "closedDate": {
+                      "type": "null"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "bindingBid": {
+                      "type": "boolean"
+                    },
+                    "editRequestedByMpId": {
+                      "type": "null"
+                    },
+                    "closingAgreements": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userContactNumber",
+                    "currency",
+                    "amount",
+                    "price",
+                    "settlementType",
+                    "ndaDocId",
+                    "ndaSignedStatus",
+                    "ndaViewStatus",
+                    "dataRoomAccess",
+                    "dataRoomViewed",
+                    "circlingDate",
+                    "sellerPartnership",
+                    "buyerPartnership",
+                    "acceptedDate",
+                    "closedDate",
+                    "state",
+                    "bindingBid",
+                    "editRequestedByMpId",
+                    "closingAgreements"
+                  ]
+                }
+              ]
+            },
+            "bid": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "id",
+            "userId",
+            "userName",
+            "userEmail",
+            "userDesignation",
+            "userMpId",
+            "userMpName",
+            "userCountry",
+            "originLoanId",
+            "borrowerName",
+            "borrowerType",
+            "borrowerCountry",
+            "region",
+            "industry",
+            "sic",
+            "parent",
+            "guarantor",
+            "loanActiveDate",
+            "loanMaturityDate",
+            "currency",
+            "trancheType",
+            "marketSegment",
+            "interestRate",
+            "interestRateType",
+            "benchmark",
+            "margin",
+            "lenderName",
+            "lenderAgentName",
+            "rating",
+            "loanPurpose",
+            "ranking",
+            "security",
+            "purpose",
+            "remarks",
+            "sellOfferSize",
+            "sellOfferPrice",
+            "minimumTicketSize",
+            "maximumTicketSize",
+            "sellOfferType",
+            "documentationType",
+            "riskParticipationFees",
+            "expiryDate",
+            "inviteOnly",
+            "state",
+            "acceptedAmount",
+            "ndaDocId",
+            "dataRoomId",
+            "publishedByUserId",
+            "publishedByUserEmail",
+            "publishedByUserName",
+            "publishedDate",
+            "invitees",
+            "bids",
+            "bid"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "userId": {
+              "type": "string"
+            },
+            "userName": {
+              "type": "string"
+            },
+            "userEmail": {
+              "type": "string"
+            },
+            "userDesignation": {
+              "type": "string"
+            },
+            "userMpId": {
+              "type": "string"
+            },
+            "userMpName": {
+              "type": "string"
+            },
+            "userCountry": {
+              "type": "string"
+            },
+            "originLoanId": {
+              "type": "null"
+            },
+            "borrowerName": {
+              "type": "string"
+            },
+            "borrowerType": {
+              "type": "string"
+            },
+            "borrowerCountry": {
+              "type": "string"
+            },
+            "region": {
+              "type": "string"
+            },
+            "industry": {
+              "type": "string"
+            },
+            "sic": {
+              "type": "string"
+            },
+            "parent": {
+              "type": "string"
+            },
+            "guarantor": {
+              "type": "string"
+            },
+            "loanActiveDate": {
+              "type": "integer"
+            },
+            "loanMaturityDate": {
+              "type": "integer"
+            },
+            "currency": {
+              "type": "string"
+            },
+            "trancheType": {
+              "type": "string"
+            },
+            "marketSegment": {
+              "type": "null"
+            },
+            "interestRate": {
+              "type": "null"
+            },
+            "interestRateType": {
+              "type": "string"
+            },
+            "benchmark": {
+              "type": "string"
+            },
+            "margin": {
+              "type": "integer"
+            },
+            "lenderName": {
+              "type": "string"
+            },
+            "lenderAgentName": {
+              "type": "string"
+            },
+            "rating": {
+              "type": "string"
+            },
+            "loanPurpose": {
+              "type": "string"
+            },
+            "ranking": {
+              "type": "string"
+            },
+            "security": {
+              "type": "string"
+            },
+            "purpose": {
+              "type": "string"
+            },
+            "remarks": {
+              "type": "null"
+            },
+            "sellOfferSize": {
+              "type": "integer"
+            },
+            "sellOfferPrice": {
+              "type": "integer"
+            },
+            "minimumTicketSize": {
+              "type": "integer"
+            },
+            "maximumTicketSize": {
+              "type": "integer"
+            },
+            "sellOfferType": {
+              "type": "string"
+            },
+            "documentationType": {
+              "type": "string"
+            },
+            "riskParticipationFees": {
+              "type": "integer"
+            },
+            "expiryDate": {
+              "type": "integer"
+            },
+            "inviteOnly": {
+              "type": "boolean"
+            },
+            "state": {
+              "type": "string"
+            },
+            "acceptedAmount": {
+              "type": "integer"
+            },
+            "ndaDocId": {
+              "type": "null"
+            },
+            "dataRoomId": {
+              "type": "string"
+            },
+            "publishedByUserId": {
+              "type": "null"
+            },
+            "publishedByUserEmail": {
+              "type": "null"
+            },
+            "publishedByUserName": {
+              "type": "null"
+            },
+            "publishedDate": {
+              "type": "string"
+            },
+            "invitees": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "null"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "null"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                }
+              ]
+            },
+            "bids": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userContactNumber": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "integer"
+                    },
+                    "price": {
+                      "type": "integer"
+                    },
+                    "settlementType": {
+                      "type": "string"
+                    },
+                    "ndaDocId": {
+                      "type": "null"
+                    },
+                    "ndaSignedStatus": {
+                      "type": "boolean"
+                    },
+                    "ndaViewStatus": {
+                      "type": "boolean"
+                    },
+                    "dataRoomAccess": {
+                      "type": "boolean"
+                    },
+                    "dataRoomViewed": {
+                      "type": "boolean"
+                    },
+                    "circlingDate": {
+                      "type": "null"
+                    },
+                    "sellerPartnership": {
+                      "type": "boolean"
+                    },
+                    "buyerPartnership": {
+                      "type": "boolean"
+                    },
+                    "acceptedDate": {
+                      "type": "null"
+                    },
+                    "closedDate": {
+                      "type": "null"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "bindingBid": {
+                      "type": "boolean"
+                    },
+                    "editRequestedByMpId": {
+                      "type": "null"
+                    },
+                    "closingAgreements": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userContactNumber",
+                    "currency",
+                    "amount",
+                    "price",
+                    "settlementType",
+                    "ndaDocId",
+                    "ndaSignedStatus",
+                    "ndaViewStatus",
+                    "dataRoomAccess",
+                    "dataRoomViewed",
+                    "circlingDate",
+                    "sellerPartnership",
+                    "buyerPartnership",
+                    "acceptedDate",
+                    "closedDate",
+                    "state",
+                    "bindingBid",
+                    "editRequestedByMpId",
+                    "closingAgreements"
+                  ]
+                }
+              ]
+            },
+            "bid": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "id",
+            "userId",
+            "userName",
+            "userEmail",
+            "userDesignation",
+            "userMpId",
+            "userMpName",
+            "userCountry",
+            "originLoanId",
+            "borrowerName",
+            "borrowerType",
+            "borrowerCountry",
+            "region",
+            "industry",
+            "sic",
+            "parent",
+            "guarantor",
+            "loanActiveDate",
+            "loanMaturityDate",
+            "currency",
+            "trancheType",
+            "marketSegment",
+            "interestRate",
+            "interestRateType",
+            "benchmark",
+            "margin",
+            "lenderName",
+            "lenderAgentName",
+            "rating",
+            "loanPurpose",
+            "ranking",
+            "security",
+            "purpose",
+            "remarks",
+            "sellOfferSize",
+            "sellOfferPrice",
+            "minimumTicketSize",
+            "maximumTicketSize",
+            "sellOfferType",
+            "documentationType",
+            "riskParticipationFees",
+            "expiryDate",
+            "inviteOnly",
+            "state",
+            "acceptedAmount",
+            "ndaDocId",
+            "dataRoomId",
+            "publishedByUserId",
+            "publishedByUserEmail",
+            "publishedByUserName",
+            "publishedDate",
+            "invitees",
+            "bids",
+            "bid"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "userId": {
+              "type": "string"
+            },
+            "userName": {
+              "type": "string"
+            },
+            "userEmail": {
+              "type": "string"
+            },
+            "userDesignation": {
+              "type": "string"
+            },
+            "userMpId": {
+              "type": "string"
+            },
+            "userMpName": {
+              "type": "string"
+            },
+            "userCountry": {
+              "type": "string"
+            },
+            "originLoanId": {
+              "type": "null"
+            },
+            "borrowerName": {
+              "type": "string"
+            },
+            "borrowerType": {
+              "type": "string"
+            },
+            "borrowerCountry": {
+              "type": "string"
+            },
+            "region": {
+              "type": "string"
+            },
+            "industry": {
+              "type": "string"
+            },
+            "sic": {
+              "type": "string"
+            },
+            "parent": {
+              "type": "string"
+            },
+            "guarantor": {
+              "type": "string"
+            },
+            "loanActiveDate": {
+              "type": "integer"
+            },
+            "loanMaturityDate": {
+              "type": "integer"
+            },
+            "currency": {
+              "type": "string"
+            },
+            "trancheType": {
+              "type": "string"
+            },
+            "marketSegment": {
+              "type": "null"
+            },
+            "interestRate": {
+              "type": "integer"
+            },
+            "interestRateType": {
+              "type": "string"
+            },
+            "benchmark": {
+              "type": "null"
+            },
+            "margin": {
+              "type": "null"
+            },
+            "lenderName": {
+              "type": "string"
+            },
+            "lenderAgentName": {
+              "type": "string"
+            },
+            "rating": {
+              "type": "string"
+            },
+            "loanPurpose": {
+              "type": "string"
+            },
+            "ranking": {
+              "type": "string"
+            },
+            "security": {
+              "type": "string"
+            },
+            "purpose": {
+              "type": "string"
+            },
+            "remarks": {
+              "type": "null"
+            },
+            "sellOfferSize": {
+              "type": "integer"
+            },
+            "sellOfferPrice": {
+              "type": "integer"
+            },
+            "minimumTicketSize": {
+              "type": "integer"
+            },
+            "maximumTicketSize": {
+              "type": "integer"
+            },
+            "sellOfferType": {
+              "type": "string"
+            },
+            "documentationType": {
+              "type": "string"
+            },
+            "riskParticipationFees": {
+              "type": "integer"
+            },
+            "expiryDate": {
+              "type": "integer"
+            },
+            "inviteOnly": {
+              "type": "boolean"
+            },
+            "state": {
+              "type": "string"
+            },
+            "acceptedAmount": {
+              "type": "integer"
+            },
+            "ndaDocId": {
+              "type": "string"
+            },
+            "dataRoomId": {
+              "type": "string"
+            },
+            "publishedByUserId": {
+              "type": "null"
+            },
+            "publishedByUserEmail": {
+              "type": "null"
+            },
+            "publishedByUserName": {
+              "type": "null"
+            },
+            "publishedDate": {
+              "type": "string"
+            },
+            "invitees": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                }
+              ]
+            },
+            "bids": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userContactNumber": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "integer"
+                    },
+                    "price": {
+                      "type": "integer"
+                    },
+                    "settlementType": {
+                      "type": "string"
+                    },
+                    "ndaDocId": {
+                      "type": "string"
+                    },
+                    "ndaSignedStatus": {
+                      "type": "boolean"
+                    },
+                    "ndaViewStatus": {
+                      "type": "boolean"
+                    },
+                    "dataRoomAccess": {
+                      "type": "boolean"
+                    },
+                    "dataRoomViewed": {
+                      "type": "boolean"
+                    },
+                    "circlingDate": {
+                      "type": "null"
+                    },
+                    "sellerPartnership": {
+                      "type": "boolean"
+                    },
+                    "buyerPartnership": {
+                      "type": "boolean"
+                    },
+                    "acceptedDate": {
+                      "type": "null"
+                    },
+                    "closedDate": {
+                      "type": "null"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "bindingBid": {
+                      "type": "boolean"
+                    },
+                    "editRequestedByMpId": {
+                      "type": "null"
+                    },
+                    "closingAgreements": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userContactNumber",
+                    "currency",
+                    "amount",
+                    "price",
+                    "settlementType",
+                    "ndaDocId",
+                    "ndaSignedStatus",
+                    "ndaViewStatus",
+                    "dataRoomAccess",
+                    "dataRoomViewed",
+                    "circlingDate",
+                    "sellerPartnership",
+                    "buyerPartnership",
+                    "acceptedDate",
+                    "closedDate",
+                    "state",
+                    "bindingBid",
+                    "editRequestedByMpId",
+                    "closingAgreements"
+                  ]
+                }
+              ]
+            },
+            "bid": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "id",
+            "userId",
+            "userName",
+            "userEmail",
+            "userDesignation",
+            "userMpId",
+            "userMpName",
+            "userCountry",
+            "originLoanId",
+            "borrowerName",
+            "borrowerType",
+            "borrowerCountry",
+            "region",
+            "industry",
+            "sic",
+            "parent",
+            "guarantor",
+            "loanActiveDate",
+            "loanMaturityDate",
+            "currency",
+            "trancheType",
+            "marketSegment",
+            "interestRate",
+            "interestRateType",
+            "benchmark",
+            "margin",
+            "lenderName",
+            "lenderAgentName",
+            "rating",
+            "loanPurpose",
+            "ranking",
+            "security",
+            "purpose",
+            "remarks",
+            "sellOfferSize",
+            "sellOfferPrice",
+            "minimumTicketSize",
+            "maximumTicketSize",
+            "sellOfferType",
+            "documentationType",
+            "riskParticipationFees",
+            "expiryDate",
+            "inviteOnly",
+            "state",
+            "acceptedAmount",
+            "ndaDocId",
+            "dataRoomId",
+            "publishedByUserId",
+            "publishedByUserEmail",
+            "publishedByUserName",
+            "publishedDate",
+            "invitees",
+            "bids",
+            "bid"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "userId": {
+              "type": "string"
+            },
+            "userName": {
+              "type": "string"
+            },
+            "userEmail": {
+              "type": "string"
+            },
+            "userDesignation": {
+              "type": "string"
+            },
+            "userMpId": {
+              "type": "string"
+            },
+            "userMpName": {
+              "type": "string"
+            },
+            "userCountry": {
+              "type": "string"
+            },
+            "originLoanId": {
+              "type": "null"
+            },
+            "borrowerName": {
+              "type": "string"
+            },
+            "borrowerType": {
+              "type": "string"
+            },
+            "borrowerCountry": {
+              "type": "string"
+            },
+            "region": {
+              "type": "string"
+            },
+            "industry": {
+              "type": "string"
+            },
+            "sic": {
+              "type": "string"
+            },
+            "parent": {
+              "type": "string"
+            },
+            "guarantor": {
+              "type": "string"
+            },
+            "loanActiveDate": {
+              "type": "integer"
+            },
+            "loanMaturityDate": {
+              "type": "integer"
+            },
+            "currency": {
+              "type": "string"
+            },
+            "trancheType": {
+              "type": "string"
+            },
+            "marketSegment": {
+              "type": "null"
+            },
+            "interestRate": {
               "type": "integer"
             },
             "interestRateType": {
@@ -261,7 +2838,123 @@
             },
             "bids": {
               "type": "array",
-              "items": {}
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userContactNumber": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "integer"
+                    },
+                    "price": {
+                      "type": "integer"
+                    },
+                    "settlementType": {
+                      "type": "string"
+                    },
+                    "ndaDocId": {
+                      "type": "null"
+                    },
+                    "ndaSignedStatus": {
+                      "type": "boolean"
+                    },
+                    "ndaViewStatus": {
+                      "type": "boolean"
+                    },
+                    "dataRoomAccess": {
+                      "type": "boolean"
+                    },
+                    "dataRoomViewed": {
+                      "type": "boolean"
+                    },
+                    "circlingDate": {
+                      "type": "null"
+                    },
+                    "sellerPartnership": {
+                      "type": "boolean"
+                    },
+                    "buyerPartnership": {
+                      "type": "boolean"
+                    },
+                    "acceptedDate": {
+                      "type": "null"
+                    },
+                    "closedDate": {
+                      "type": "null"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "bindingBid": {
+                      "type": "boolean"
+                    },
+                    "editRequestedByMpId": {
+                      "type": "null"
+                    },
+                    "closingAgreements": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userContactNumber",
+                    "currency",
+                    "amount",
+                    "price",
+                    "settlementType",
+                    "ndaDocId",
+                    "ndaSignedStatus",
+                    "ndaViewStatus",
+                    "dataRoomAccess",
+                    "dataRoomViewed",
+                    "circlingDate",
+                    "sellerPartnership",
+                    "buyerPartnership",
+                    "acceptedDate",
+                    "closedDate",
+                    "state",
+                    "bindingBid",
+                    "editRequestedByMpId",
+                    "closingAgreements"
+                  ]
+                }
+              ]
             },
             "bid": {
               "type": "null"
@@ -534,7 +3227,1652 @@
             },
             "bids": {
               "type": "array",
-              "items": {}
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userContactNumber": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "integer"
+                    },
+                    "price": {
+                      "type": "integer"
+                    },
+                    "settlementType": {
+                      "type": "string"
+                    },
+                    "ndaDocId": {
+                      "type": "string"
+                    },
+                    "ndaSignedStatus": {
+                      "type": "boolean"
+                    },
+                    "ndaViewStatus": {
+                      "type": "boolean"
+                    },
+                    "dataRoomAccess": {
+                      "type": "boolean"
+                    },
+                    "dataRoomViewed": {
+                      "type": "boolean"
+                    },
+                    "circlingDate": {
+                      "type": "null"
+                    },
+                    "sellerPartnership": {
+                      "type": "boolean"
+                    },
+                    "buyerPartnership": {
+                      "type": "boolean"
+                    },
+                    "acceptedDate": {
+                      "type": "integer"
+                    },
+                    "closedDate": {
+                      "type": "null"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "bindingBid": {
+                      "type": "boolean"
+                    },
+                    "editRequestedByMpId": {
+                      "type": "null"
+                    },
+                    "closingAgreements": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "userId": {
+                          "type": "string"
+                        },
+                        "dealId": {
+                          "type": "string"
+                        },
+                        "manualDocUpload": {
+                          "type": "boolean"
+                        },
+                        "sellerDocType": {
+                          "type": "string"
+                        },
+                        "sellerSettlementType": {
+                          "type": "string"
+                        },
+                        "sellerAccrualTreatment": {
+                          "type": "string"
+                        },
+                        "sellerTransferFee": {
+                          "type": "string"
+                        },
+                        "buyerDocType": {
+                          "type": "string"
+                        },
+                        "buyerSettlementType": {
+                          "type": "string"
+                        },
+                        "buyerAccrualTreatment": {
+                          "type": "string"
+                        },
+                        "buyerTransferFee": {
+                          "type": "string"
+                        },
+                        "approved": {
+                          "type": "boolean"
+                        },
+                        "docExchangeFrozen": {
+                          "type": "boolean"
+                        },
+                        "tradeDate": {
+                          "type": "string"
+                        },
+                        "closingDocuments": {
+                          "type": "object",
+                          "properties": {
+                            "21f52151-87ab-46e0-9c63-907281cc221c": {
+                              "type": "array",
+                              "items": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "userId": {
+                                      "type": "string"
+                                    },
+                                    "userMpId": {
+                                      "type": "string"
+                                    },
+                                    "documentReferenceId": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "userId",
+                                    "userMpId",
+                                    "documentReferenceId"
+                                  ]
+                                }
+                              ]
+                            },
+                            "a94a3a08-ba9a-4f0a-8860-e5ee4496c5e1": {
+                              "type": "array",
+                              "items": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "userId": {
+                                      "type": "string"
+                                    },
+                                    "userMpId": {
+                                      "type": "string"
+                                    },
+                                    "documentReferenceId": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "userId",
+                                    "userMpId",
+                                    "documentReferenceId"
+                                  ]
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "userId": {
+                                      "type": "string"
+                                    },
+                                    "userMpId": {
+                                      "type": "string"
+                                    },
+                                    "documentReferenceId": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "userId",
+                                    "userMpId",
+                                    "documentReferenceId"
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "21f52151-87ab-46e0-9c63-907281cc221c",
+                            "a94a3a08-ba9a-4f0a-8860-e5ee4496c5e1"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "userId",
+                        "dealId",
+                        "manualDocUpload",
+                        "sellerDocType",
+                        "sellerSettlementType",
+                        "sellerAccrualTreatment",
+                        "sellerTransferFee",
+                        "buyerDocType",
+                        "buyerSettlementType",
+                        "buyerAccrualTreatment",
+                        "buyerTransferFee",
+                        "approved",
+                        "docExchangeFrozen",
+                        "tradeDate",
+                        "closingDocuments"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userContactNumber",
+                    "currency",
+                    "amount",
+                    "price",
+                    "settlementType",
+                    "ndaDocId",
+                    "ndaSignedStatus",
+                    "ndaViewStatus",
+                    "dataRoomAccess",
+                    "dataRoomViewed",
+                    "circlingDate",
+                    "sellerPartnership",
+                    "buyerPartnership",
+                    "acceptedDate",
+                    "closedDate",
+                    "state",
+                    "bindingBid",
+                    "editRequestedByMpId",
+                    "closingAgreements"
+                  ]
+                }
+              ]
+            },
+            "bid": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "id",
+            "userId",
+            "userName",
+            "userEmail",
+            "userDesignation",
+            "userMpId",
+            "userMpName",
+            "userCountry",
+            "originLoanId",
+            "borrowerName",
+            "borrowerType",
+            "borrowerCountry",
+            "region",
+            "industry",
+            "sic",
+            "parent",
+            "guarantor",
+            "loanActiveDate",
+            "loanMaturityDate",
+            "currency",
+            "trancheType",
+            "marketSegment",
+            "interestRate",
+            "interestRateType",
+            "benchmark",
+            "margin",
+            "lenderName",
+            "lenderAgentName",
+            "rating",
+            "loanPurpose",
+            "ranking",
+            "security",
+            "purpose",
+            "remarks",
+            "sellOfferSize",
+            "sellOfferPrice",
+            "minimumTicketSize",
+            "maximumTicketSize",
+            "sellOfferType",
+            "documentationType",
+            "riskParticipationFees",
+            "expiryDate",
+            "inviteOnly",
+            "state",
+            "acceptedAmount",
+            "ndaDocId",
+            "dataRoomId",
+            "publishedByUserId",
+            "publishedByUserEmail",
+            "publishedByUserName",
+            "publishedDate",
+            "invitees",
+            "bids",
+            "bid"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "userId": {
+              "type": "string"
+            },
+            "userName": {
+              "type": "string"
+            },
+            "userEmail": {
+              "type": "string"
+            },
+            "userDesignation": {
+              "type": "string"
+            },
+            "userMpId": {
+              "type": "string"
+            },
+            "userMpName": {
+              "type": "string"
+            },
+            "userCountry": {
+              "type": "string"
+            },
+            "originLoanId": {
+              "type": "null"
+            },
+            "borrowerName": {
+              "type": "string"
+            },
+            "borrowerType": {
+              "type": "string"
+            },
+            "borrowerCountry": {
+              "type": "string"
+            },
+            "region": {
+              "type": "string"
+            },
+            "industry": {
+              "type": "string"
+            },
+            "sic": {
+              "type": "string"
+            },
+            "parent": {
+              "type": "string"
+            },
+            "guarantor": {
+              "type": "string"
+            },
+            "loanActiveDate": {
+              "type": "integer"
+            },
+            "loanMaturityDate": {
+              "type": "integer"
+            },
+            "currency": {
+              "type": "string"
+            },
+            "trancheType": {
+              "type": "string"
+            },
+            "marketSegment": {
+              "type": "null"
+            },
+            "interestRate": {
+              "type": "integer"
+            },
+            "interestRateType": {
+              "type": "string"
+            },
+            "benchmark": {
+              "type": "null"
+            },
+            "margin": {
+              "type": "null"
+            },
+            "lenderName": {
+              "type": "string"
+            },
+            "lenderAgentName": {
+              "type": "string"
+            },
+            "rating": {
+              "type": "string"
+            },
+            "loanPurpose": {
+              "type": "string"
+            },
+            "ranking": {
+              "type": "string"
+            },
+            "security": {
+              "type": "string"
+            },
+            "purpose": {
+              "type": "string"
+            },
+            "remarks": {
+              "type": "null"
+            },
+            "sellOfferSize": {
+              "type": "integer"
+            },
+            "sellOfferPrice": {
+              "type": "integer"
+            },
+            "minimumTicketSize": {
+              "type": "integer"
+            },
+            "maximumTicketSize": {
+              "type": "integer"
+            },
+            "sellOfferType": {
+              "type": "string"
+            },
+            "documentationType": {
+              "type": "string"
+            },
+            "riskParticipationFees": {
+              "type": "integer"
+            },
+            "expiryDate": {
+              "type": "integer"
+            },
+            "inviteOnly": {
+              "type": "boolean"
+            },
+            "state": {
+              "type": "string"
+            },
+            "acceptedAmount": {
+              "type": "integer"
+            },
+            "ndaDocId": {
+              "type": "string"
+            },
+            "dataRoomId": {
+              "type": "string"
+            },
+            "publishedByUserId": {
+              "type": "null"
+            },
+            "publishedByUserEmail": {
+              "type": "null"
+            },
+            "publishedByUserName": {
+              "type": "null"
+            },
+            "publishedDate": {
+              "type": "string"
+            },
+            "invitees": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                }
+              ]
+            },
+            "bids": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userContactNumber": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "integer"
+                    },
+                    "price": {
+                      "type": "integer"
+                    },
+                    "settlementType": {
+                      "type": "string"
+                    },
+                    "ndaDocId": {
+                      "type": "null"
+                    },
+                    "ndaSignedStatus": {
+                      "type": "boolean"
+                    },
+                    "ndaViewStatus": {
+                      "type": "boolean"
+                    },
+                    "dataRoomAccess": {
+                      "type": "boolean"
+                    },
+                    "dataRoomViewed": {
+                      "type": "boolean"
+                    },
+                    "circlingDate": {
+                      "type": "null"
+                    },
+                    "sellerPartnership": {
+                      "type": "boolean"
+                    },
+                    "buyerPartnership": {
+                      "type": "boolean"
+                    },
+                    "acceptedDate": {
+                      "type": "integer"
+                    },
+                    "closedDate": {
+                      "type": "null"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "bindingBid": {
+                      "type": "boolean"
+                    },
+                    "editRequestedByMpId": {
+                      "type": "null"
+                    },
+                    "closingAgreements": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "userId": {
+                          "type": "string"
+                        },
+                        "dealId": {
+                          "type": "string"
+                        },
+                        "manualDocUpload": {
+                          "type": "boolean"
+                        },
+                        "sellerDocType": {
+                          "type": "null"
+                        },
+                        "sellerSettlementType": {
+                          "type": "null"
+                        },
+                        "sellerAccrualTreatment": {
+                          "type": "null"
+                        },
+                        "sellerTransferFee": {
+                          "type": "null"
+                        },
+                        "buyerDocType": {
+                          "type": "null"
+                        },
+                        "buyerSettlementType": {
+                          "type": "null"
+                        },
+                        "buyerAccrualTreatment": {
+                          "type": "null"
+                        },
+                        "buyerTransferFee": {
+                          "type": "null"
+                        },
+                        "approved": {
+                          "type": "boolean"
+                        },
+                        "docExchangeFrozen": {
+                          "type": "boolean"
+                        },
+                        "tradeDate": {
+                          "type": "string"
+                        },
+                        "closingDocuments": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "userId",
+                        "dealId",
+                        "manualDocUpload",
+                        "sellerDocType",
+                        "sellerSettlementType",
+                        "sellerAccrualTreatment",
+                        "sellerTransferFee",
+                        "buyerDocType",
+                        "buyerSettlementType",
+                        "buyerAccrualTreatment",
+                        "buyerTransferFee",
+                        "approved",
+                        "docExchangeFrozen",
+                        "tradeDate",
+                        "closingDocuments"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userContactNumber",
+                    "currency",
+                    "amount",
+                    "price",
+                    "settlementType",
+                    "ndaDocId",
+                    "ndaSignedStatus",
+                    "ndaViewStatus",
+                    "dataRoomAccess",
+                    "dataRoomViewed",
+                    "circlingDate",
+                    "sellerPartnership",
+                    "buyerPartnership",
+                    "acceptedDate",
+                    "closedDate",
+                    "state",
+                    "bindingBid",
+                    "editRequestedByMpId",
+                    "closingAgreements"
+                  ]
+                }
+              ]
+            },
+            "bid": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "id",
+            "userId",
+            "userName",
+            "userEmail",
+            "userDesignation",
+            "userMpId",
+            "userMpName",
+            "userCountry",
+            "originLoanId",
+            "borrowerName",
+            "borrowerType",
+            "borrowerCountry",
+            "region",
+            "industry",
+            "sic",
+            "parent",
+            "guarantor",
+            "loanActiveDate",
+            "loanMaturityDate",
+            "currency",
+            "trancheType",
+            "marketSegment",
+            "interestRate",
+            "interestRateType",
+            "benchmark",
+            "margin",
+            "lenderName",
+            "lenderAgentName",
+            "rating",
+            "loanPurpose",
+            "ranking",
+            "security",
+            "purpose",
+            "remarks",
+            "sellOfferSize",
+            "sellOfferPrice",
+            "minimumTicketSize",
+            "maximumTicketSize",
+            "sellOfferType",
+            "documentationType",
+            "riskParticipationFees",
+            "expiryDate",
+            "inviteOnly",
+            "state",
+            "acceptedAmount",
+            "ndaDocId",
+            "dataRoomId",
+            "publishedByUserId",
+            "publishedByUserEmail",
+            "publishedByUserName",
+            "publishedDate",
+            "invitees",
+            "bids",
+            "bid"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "userId": {
+              "type": "string"
+            },
+            "userName": {
+              "type": "string"
+            },
+            "userEmail": {
+              "type": "string"
+            },
+            "userDesignation": {
+              "type": "string"
+            },
+            "userMpId": {
+              "type": "string"
+            },
+            "userMpName": {
+              "type": "string"
+            },
+            "userCountry": {
+              "type": "string"
+            },
+            "originLoanId": {
+              "type": "null"
+            },
+            "borrowerName": {
+              "type": "string"
+            },
+            "borrowerType": {
+              "type": "string"
+            },
+            "borrowerCountry": {
+              "type": "string"
+            },
+            "region": {
+              "type": "string"
+            },
+            "industry": {
+              "type": "string"
+            },
+            "sic": {
+              "type": "string"
+            },
+            "parent": {
+              "type": "string"
+            },
+            "guarantor": {
+              "type": "string"
+            },
+            "loanActiveDate": {
+              "type": "integer"
+            },
+            "loanMaturityDate": {
+              "type": "integer"
+            },
+            "currency": {
+              "type": "string"
+            },
+            "trancheType": {
+              "type": "string"
+            },
+            "marketSegment": {
+              "type": "null"
+            },
+            "interestRate": {
+              "type": "null"
+            },
+            "interestRateType": {
+              "type": "string"
+            },
+            "benchmark": {
+              "type": "string"
+            },
+            "margin": {
+              "type": "integer"
+            },
+            "lenderName": {
+              "type": "string"
+            },
+            "lenderAgentName": {
+              "type": "string"
+            },
+            "rating": {
+              "type": "string"
+            },
+            "loanPurpose": {
+              "type": "string"
+            },
+            "ranking": {
+              "type": "string"
+            },
+            "security": {
+              "type": "string"
+            },
+            "purpose": {
+              "type": "string"
+            },
+            "remarks": {
+              "type": "null"
+            },
+            "sellOfferSize": {
+              "type": "integer"
+            },
+            "sellOfferPrice": {
+              "type": "integer"
+            },
+            "minimumTicketSize": {
+              "type": "integer"
+            },
+            "maximumTicketSize": {
+              "type": "integer"
+            },
+            "sellOfferType": {
+              "type": "string"
+            },
+            "documentationType": {
+              "type": "string"
+            },
+            "riskParticipationFees": {
+              "type": "integer"
+            },
+            "expiryDate": {
+              "type": "integer"
+            },
+            "inviteOnly": {
+              "type": "boolean"
+            },
+            "state": {
+              "type": "string"
+            },
+            "acceptedAmount": {
+              "type": "integer"
+            },
+            "ndaDocId": {
+              "type": "string"
+            },
+            "dataRoomId": {
+              "type": "string"
+            },
+            "publishedByUserId": {
+              "type": "null"
+            },
+            "publishedByUserEmail": {
+              "type": "null"
+            },
+            "publishedByUserName": {
+              "type": "null"
+            },
+            "publishedDate": {
+              "type": "string"
+            },
+            "invitees": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                }
+              ]
+            },
+            "bids": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userContactNumber": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "integer"
+                    },
+                    "price": {
+                      "type": "integer"
+                    },
+                    "settlementType": {
+                      "type": "string"
+                    },
+                    "ndaDocId": {
+                      "type": "string"
+                    },
+                    "ndaSignedStatus": {
+                      "type": "boolean"
+                    },
+                    "ndaViewStatus": {
+                      "type": "boolean"
+                    },
+                    "dataRoomAccess": {
+                      "type": "boolean"
+                    },
+                    "dataRoomViewed": {
+                      "type": "boolean"
+                    },
+                    "circlingDate": {
+                      "type": "null"
+                    },
+                    "sellerPartnership": {
+                      "type": "boolean"
+                    },
+                    "buyerPartnership": {
+                      "type": "boolean"
+                    },
+                    "acceptedDate": {
+                      "type": "null"
+                    },
+                    "closedDate": {
+                      "type": "null"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "bindingBid": {
+                      "type": "boolean"
+                    },
+                    "editRequestedByMpId": {
+                      "type": "null"
+                    },
+                    "closingAgreements": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userContactNumber",
+                    "currency",
+                    "amount",
+                    "price",
+                    "settlementType",
+                    "ndaDocId",
+                    "ndaSignedStatus",
+                    "ndaViewStatus",
+                    "dataRoomAccess",
+                    "dataRoomViewed",
+                    "circlingDate",
+                    "sellerPartnership",
+                    "buyerPartnership",
+                    "acceptedDate",
+                    "closedDate",
+                    "state",
+                    "bindingBid",
+                    "editRequestedByMpId",
+                    "closingAgreements"
+                  ]
+                }
+              ]
+            },
+            "bid": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "id",
+            "userId",
+            "userName",
+            "userEmail",
+            "userDesignation",
+            "userMpId",
+            "userMpName",
+            "userCountry",
+            "originLoanId",
+            "borrowerName",
+            "borrowerType",
+            "borrowerCountry",
+            "region",
+            "industry",
+            "sic",
+            "parent",
+            "guarantor",
+            "loanActiveDate",
+            "loanMaturityDate",
+            "currency",
+            "trancheType",
+            "marketSegment",
+            "interestRate",
+            "interestRateType",
+            "benchmark",
+            "margin",
+            "lenderName",
+            "lenderAgentName",
+            "rating",
+            "loanPurpose",
+            "ranking",
+            "security",
+            "purpose",
+            "remarks",
+            "sellOfferSize",
+            "sellOfferPrice",
+            "minimumTicketSize",
+            "maximumTicketSize",
+            "sellOfferType",
+            "documentationType",
+            "riskParticipationFees",
+            "expiryDate",
+            "inviteOnly",
+            "state",
+            "acceptedAmount",
+            "ndaDocId",
+            "dataRoomId",
+            "publishedByUserId",
+            "publishedByUserEmail",
+            "publishedByUserName",
+            "publishedDate",
+            "invitees",
+            "bids",
+            "bid"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "userId": {
+              "type": "string"
+            },
+            "userName": {
+              "type": "string"
+            },
+            "userEmail": {
+              "type": "string"
+            },
+            "userDesignation": {
+              "type": "string"
+            },
+            "userMpId": {
+              "type": "string"
+            },
+            "userMpName": {
+              "type": "string"
+            },
+            "userCountry": {
+              "type": "string"
+            },
+            "originLoanId": {
+              "type": "null"
+            },
+            "borrowerName": {
+              "type": "string"
+            },
+            "borrowerType": {
+              "type": "string"
+            },
+            "borrowerCountry": {
+              "type": "string"
+            },
+            "region": {
+              "type": "string"
+            },
+            "industry": {
+              "type": "string"
+            },
+            "sic": {
+              "type": "string"
+            },
+            "parent": {
+              "type": "string"
+            },
+            "guarantor": {
+              "type": "string"
+            },
+            "loanActiveDate": {
+              "type": "integer"
+            },
+            "loanMaturityDate": {
+              "type": "integer"
+            },
+            "currency": {
+              "type": "string"
+            },
+            "trancheType": {
+              "type": "string"
+            },
+            "marketSegment": {
+              "type": "null"
+            },
+            "interestRate": {
+              "type": "null"
+            },
+            "interestRateType": {
+              "type": "string"
+            },
+            "benchmark": {
+              "type": "string"
+            },
+            "margin": {
+              "type": "integer"
+            },
+            "lenderName": {
+              "type": "string"
+            },
+            "lenderAgentName": {
+              "type": "string"
+            },
+            "rating": {
+              "type": "string"
+            },
+            "loanPurpose": {
+              "type": "string"
+            },
+            "ranking": {
+              "type": "string"
+            },
+            "security": {
+              "type": "string"
+            },
+            "purpose": {
+              "type": "string"
+            },
+            "remarks": {
+              "type": "null"
+            },
+            "sellOfferSize": {
+              "type": "integer"
+            },
+            "sellOfferPrice": {
+              "type": "integer"
+            },
+            "minimumTicketSize": {
+              "type": "integer"
+            },
+            "maximumTicketSize": {
+              "type": "integer"
+            },
+            "sellOfferType": {
+              "type": "string"
+            },
+            "documentationType": {
+              "type": "string"
+            },
+            "riskParticipationFees": {
+              "type": "integer"
+            },
+            "expiryDate": {
+              "type": "integer"
+            },
+            "inviteOnly": {
+              "type": "boolean"
+            },
+            "state": {
+              "type": "string"
+            },
+            "acceptedAmount": {
+              "type": "integer"
+            },
+            "ndaDocId": {
+              "type": "string"
+            },
+            "dataRoomId": {
+              "type": "string"
+            },
+            "publishedByUserId": {
+              "type": "null"
+            },
+            "publishedByUserEmail": {
+              "type": "null"
+            },
+            "publishedByUserName": {
+              "type": "null"
+            },
+            "publishedDate": {
+              "type": "string"
+            },
+            "invitees": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                }
+              ]
+            },
+            "bids": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userContactNumber": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "integer"
+                    },
+                    "price": {
+                      "type": "integer"
+                    },
+                    "settlementType": {
+                      "type": "string"
+                    },
+                    "ndaDocId": {
+                      "type": "null"
+                    },
+                    "ndaSignedStatus": {
+                      "type": "boolean"
+                    },
+                    "ndaViewStatus": {
+                      "type": "boolean"
+                    },
+                    "dataRoomAccess": {
+                      "type": "boolean"
+                    },
+                    "dataRoomViewed": {
+                      "type": "boolean"
+                    },
+                    "circlingDate": {
+                      "type": "null"
+                    },
+                    "sellerPartnership": {
+                      "type": "boolean"
+                    },
+                    "buyerPartnership": {
+                      "type": "boolean"
+                    },
+                    "acceptedDate": {
+                      "type": "null"
+                    },
+                    "closedDate": {
+                      "type": "null"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "bindingBid": {
+                      "type": "boolean"
+                    },
+                    "editRequestedByMpId": {
+                      "type": "null"
+                    },
+                    "closingAgreements": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userContactNumber",
+                    "currency",
+                    "amount",
+                    "price",
+                    "settlementType",
+                    "ndaDocId",
+                    "ndaSignedStatus",
+                    "ndaViewStatus",
+                    "dataRoomAccess",
+                    "dataRoomViewed",
+                    "circlingDate",
+                    "sellerPartnership",
+                    "buyerPartnership",
+                    "acceptedDate",
+                    "closedDate",
+                    "state",
+                    "bindingBid",
+                    "editRequestedByMpId",
+                    "closingAgreements"
+                  ]
+                }
+              ]
             },
             "bid": {
               "type": "null"
@@ -755,11 +5093,175 @@
             },
             "invitees": {
               "type": "array",
-              "items": {}
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                }
+              ]
             },
             "bids": {
               "type": "array",
-              "items": {}
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userContactNumber": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "integer"
+                    },
+                    "price": {
+                      "type": "integer"
+                    },
+                    "settlementType": {
+                      "type": "string"
+                    },
+                    "ndaDocId": {
+                      "type": "null"
+                    },
+                    "ndaSignedStatus": {
+                      "type": "boolean"
+                    },
+                    "ndaViewStatus": {
+                      "type": "boolean"
+                    },
+                    "dataRoomAccess": {
+                      "type": "boolean"
+                    },
+                    "dataRoomViewed": {
+                      "type": "boolean"
+                    },
+                    "circlingDate": {
+                      "type": "null"
+                    },
+                    "sellerPartnership": {
+                      "type": "boolean"
+                    },
+                    "buyerPartnership": {
+                      "type": "boolean"
+                    },
+                    "acceptedDate": {
+                      "type": "null"
+                    },
+                    "closedDate": {
+                      "type": "null"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "bindingBid": {
+                      "type": "boolean"
+                    },
+                    "editRequestedByMpId": {
+                      "type": "null"
+                    },
+                    "closingAgreements": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userContactNumber",
+                    "currency",
+                    "amount",
+                    "price",
+                    "settlementType",
+                    "ndaDocId",
+                    "ndaSignedStatus",
+                    "ndaViewStatus",
+                    "dataRoomAccess",
+                    "dataRoomViewed",
+                    "circlingDate",
+                    "sellerPartnership",
+                    "buyerPartnership",
+                    "acceptedDate",
+                    "closedDate",
+                    "state",
+                    "bindingBid",
+                    "editRequestedByMpId",
+                    "closingAgreements"
+                  ]
+                }
+              ]
             },
             "bid": {
               "type": "null"
@@ -919,13 +5421,13 @@
               "type": "string"
             },
             "security": {
-              "type": "null"
+              "type": "string"
             },
             "purpose": {
               "type": "string"
             },
             "remarks": {
-              "type": "null"
+              "type": "string"
             },
             "sellOfferSize": {
               "type": "integer"
@@ -980,236 +5482,175 @@
             },
             "invitees": {
               "type": "array",
-              "items": {}
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userDlId": {
+                      "type": "null"
+                    },
+                    "userContactNumber": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userDlId",
+                    "userContactNumber"
+                  ]
+                }
+              ]
             },
             "bids": {
               "type": "array",
-              "items": {}
-            },
-            "bid": {
-              "type": "null"
-            }
-          },
-          "required": [
-            "id",
-            "userId",
-            "userName",
-            "userEmail",
-            "userDesignation",
-            "userMpId",
-            "userMpName",
-            "userCountry",
-            "originLoanId",
-            "borrowerName",
-            "borrowerType",
-            "borrowerCountry",
-            "region",
-            "industry",
-            "sic",
-            "parent",
-            "guarantor",
-            "loanActiveDate",
-            "loanMaturityDate",
-            "currency",
-            "trancheType",
-            "marketSegment",
-            "interestRate",
-            "interestRateType",
-            "benchmark",
-            "margin",
-            "lenderName",
-            "lenderAgentName",
-            "rating",
-            "loanPurpose",
-            "ranking",
-            "security",
-            "purpose",
-            "remarks",
-            "sellOfferSize",
-            "sellOfferPrice",
-            "minimumTicketSize",
-            "maximumTicketSize",
-            "sellOfferType",
-            "documentationType",
-            "riskParticipationFees",
-            "expiryDate",
-            "inviteOnly",
-            "state",
-            "acceptedAmount",
-            "ndaDocId",
-            "dataRoomId",
-            "publishedByUserId",
-            "publishedByUserEmail",
-            "publishedByUserName",
-            "publishedDate",
-            "invitees",
-            "bids",
-            "bid"
-          ]
-        },
-        {
-          "type": "object",
-          "properties": {
-            "id": {
-              "type": "string"
-            },
-            "userId": {
-              "type": "string"
-            },
-            "userName": {
-              "type": "string"
-            },
-            "userEmail": {
-              "type": "string"
-            },
-            "userDesignation": {
-              "type": "string"
-            },
-            "userMpId": {
-              "type": "string"
-            },
-            "userMpName": {
-              "type": "string"
-            },
-            "userCountry": {
-              "type": "string"
-            },
-            "originLoanId": {
-              "type": "null"
-            },
-            "borrowerName": {
-              "type": "string"
-            },
-            "borrowerType": {
-              "type": "string"
-            },
-            "borrowerCountry": {
-              "type": "string"
-            },
-            "region": {
-              "type": "string"
-            },
-            "industry": {
-              "type": "string"
-            },
-            "sic": {
-              "type": "string"
-            },
-            "parent": {
-              "type": "string"
-            },
-            "guarantor": {
-              "type": "string"
-            },
-            "loanActiveDate": {
-              "type": "integer"
-            },
-            "loanMaturityDate": {
-              "type": "integer"
-            },
-            "currency": {
-              "type": "string"
-            },
-            "trancheType": {
-              "type": "string"
-            },
-            "marketSegment": {
-              "type": "null"
-            },
-            "interestRate": {
-              "type": "integer"
-            },
-            "interestRateType": {
-              "type": "string"
-            },
-            "benchmark": {
-              "type": "null"
-            },
-            "margin": {
-              "type": "null"
-            },
-            "lenderName": {
-              "type": "string"
-            },
-            "lenderAgentName": {
-              "type": "string"
-            },
-            "rating": {
-              "type": "string"
-            },
-            "loanPurpose": {
-              "type": "string"
-            },
-            "ranking": {
-              "type": "string"
-            },
-            "security": {
-              "type": "null"
-            },
-            "purpose": {
-              "type": "string"
-            },
-            "remarks": {
-              "type": "null"
-            },
-            "sellOfferSize": {
-              "type": "integer"
-            },
-            "sellOfferPrice": {
-              "type": "integer"
-            },
-            "minimumTicketSize": {
-              "type": "integer"
-            },
-            "maximumTicketSize": {
-              "type": "integer"
-            },
-            "sellOfferType": {
-              "type": "string"
-            },
-            "documentationType": {
-              "type": "string"
-            },
-            "riskParticipationFees": {
-              "type": "integer"
-            },
-            "expiryDate": {
-              "type": "integer"
-            },
-            "inviteOnly": {
-              "type": "boolean"
-            },
-            "state": {
-              "type": "string"
-            },
-            "acceptedAmount": {
-              "type": "integer"
-            },
-            "ndaDocId": {
-              "type": "null"
-            },
-            "dataRoomId": {
-              "type": "string"
-            },
-            "publishedByUserId": {
-              "type": "null"
-            },
-            "publishedByUserEmail": {
-              "type": "null"
-            },
-            "publishedByUserName": {
-              "type": "null"
-            },
-            "publishedDate": {
-              "type": "string"
-            },
-            "invitees": {
-              "type": "array",
-              "items": {}
-            },
-            "bids": {
-              "type": "array",
-              "items": {}
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "userName": {
+                      "type": "string"
+                    },
+                    "userEmail": {
+                      "type": "string"
+                    },
+                    "userDesignation": {
+                      "type": "string"
+                    },
+                    "userMpId": {
+                      "type": "string"
+                    },
+                    "userMpName": {
+                      "type": "string"
+                    },
+                    "userCountry": {
+                      "type": "string"
+                    },
+                    "userContactNumber": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "integer"
+                    },
+                    "price": {
+                      "type": "integer"
+                    },
+                    "settlementType": {
+                      "type": "string"
+                    },
+                    "ndaDocId": {
+                      "type": "null"
+                    },
+                    "ndaSignedStatus": {
+                      "type": "boolean"
+                    },
+                    "ndaViewStatus": {
+                      "type": "boolean"
+                    },
+                    "dataRoomAccess": {
+                      "type": "boolean"
+                    },
+                    "dataRoomViewed": {
+                      "type": "boolean"
+                    },
+                    "circlingDate": {
+                      "type": "null"
+                    },
+                    "sellerPartnership": {
+                      "type": "boolean"
+                    },
+                    "buyerPartnership": {
+                      "type": "boolean"
+                    },
+                    "acceptedDate": {
+                      "type": "null"
+                    },
+                    "closedDate": {
+                      "type": "null"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "bindingBid": {
+                      "type": "boolean"
+                    },
+                    "editRequestedByMpId": {
+                      "type": "null"
+                    },
+                    "closingAgreements": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "userId",
+                    "userName",
+                    "userEmail",
+                    "userDesignation",
+                    "userMpId",
+                    "userMpName",
+                    "userCountry",
+                    "userContactNumber",
+                    "currency",
+                    "amount",
+                    "price",
+                    "settlementType",
+                    "ndaDocId",
+                    "ndaSignedStatus",
+                    "ndaViewStatus",
+                    "dataRoomAccess",
+                    "dataRoomViewed",
+                    "circlingDate",
+                    "sellerPartnership",
+                    "buyerPartnership",
+                    "acceptedDate",
+                    "closedDate",
+                    "state",
+                    "bindingBid",
+                    "editRequestedByMpId",
+                    "closingAgreements"
+                  ]
+                }
+              ]
             },
             "bid": {
               "type": "null"

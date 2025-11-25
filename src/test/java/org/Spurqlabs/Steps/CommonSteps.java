@@ -19,8 +19,6 @@ import java.util.Map;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.Spurqlabs.Utils.DealDetailsManager.replacePlaceholders;
 import static org.hamcrest.Matchers.equalTo;
-
-
 public class CommonSteps extends TestContext {
     private Response response;
 
@@ -129,6 +127,9 @@ public class CommonSteps extends TestContext {
         }
         if (scenarioName.contains("DataRoom Create Group") && response.getStatusCode() == 200) {
             DealDetailsManager.put("dealCreatorGroupID", response.path("data.id"));
+        }
+        if (scenarioName.contains("Dataroom File Upload Bulk Completion") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataroomNodeId", response.path("data.id"));
         }
     }
 

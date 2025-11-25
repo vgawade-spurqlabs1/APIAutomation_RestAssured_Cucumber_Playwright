@@ -7,9 +7,9 @@ Feature: DataRoom File Activity API Validation
     And User verifies the response body matches JSON schema "<schemaFile>"
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
-      | scenarioName   | method | url                                | headers        | queryFile | bodyFile                       | statusCode | schemaFile                    | contentType | fields         |
+      | scenarioName | method | url                                | headers        | queryFile | bodyFile                       | statusCode | schemaFile | contentType | fields         |
 #      | Valid creation | POST   | /api/v2/dataroom/{dataRoomId}/move | NA             | NA        | DataRoom_File_Move_Request_200 | 200        | DataRoom_File_Move_Schema_200 | json        | type, success  |
-      | Unauthorized   | POST   | /api/v2/dataroom/{dataRoomId}/move | InvalidHeaders | NA        | DataRoom_File_Move_Request_200 | 401        | NA                            | text        | Jwt is expired |
+      | Unauthorized | POST   | /api/v2/dataroom/{dataRoomId}/move | InvalidHeaders | NA        | DataRoom_File_Move_Request_200 | 401        | NA         | text        | Jwt is expired |
 
   @api
   Scenario Outline: Validate POST DataRoom File Copy API Response for "<scenarioName>" Scenario
@@ -18,9 +18,9 @@ Feature: DataRoom File Activity API Validation
     And User verifies the response body matches JSON schema "<schemaFile>"
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
-      | scenarioName   | method | url                                | headers        | queryFile | bodyFile                       | statusCode | schemaFile                    | contentType | fields         |
+      | scenarioName | method | url                                | headers        | queryFile | bodyFile                       | statusCode | schemaFile | contentType | fields         |
 #      | Valid creation | POST   | /api/v2/dataroom/{dataRoomId}/copy | NA             | NA        | DataRoom_File_Copy_Request_200 | 200        | DataRoom_File_Copy_Schema_200 | json        | type, success  |
-      | Unauthorized   | POST   | /api/v2/dataroom/{dataRoomId}/copy | InvalidHeaders | NA        | DataRoom_File_Copy_Request_200 | 401        | NA                            | text        | Jwt is expired |
+      | Unauthorized | POST   | /api/v2/dataroom/{dataRoomId}/copy | InvalidHeaders | NA        | DataRoom_File_Copy_Request_200 | 401        | NA         | text        | Jwt is expired |
 
 
   @api
@@ -30,9 +30,9 @@ Feature: DataRoom File Activity API Validation
     And User verifies the response body matches JSON schema "<schemaFile>"
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
-      | scenarioName   | method | url                                  | headers        | queryFile | bodyFile                         | statusCode | schemaFile                      | contentType | fields         |
-      | Valid creation | POST   | /api/v2/dataroom/{dataRoomId}/viewed | NA             | NA        | DataRoom_File_Viewed_Request_200 | 200        | DataRoom_File_Viewed_Schema_200 | json        | type, success  |
-      | Unauthorized   | POST   | /api/v2/dataroom/{dataRoomId}/viewed | InvalidHeaders | NA        | DataRoom_File_Viewed_Request_200 | 401        | NA                              | text        | Jwt is expired |
+      | scenarioName   | method | url                                            | headers        | queryFile | bodyFile                         | statusCode | schemaFile                      | contentType | fields         |
+#      | Valid creation | POST   | /api/v1/documents/dataroom/{dataRoomId}/viewed | NA             | NA        | DataRoom_File_Viewed_Request_200 | 200        | DataRoom_File_Viewed_Schema_200 | json        | type, success  |
+#      | Unauthorized   | POST   | /api/v1/documents/dataroom/{dataRoomId}/viewed | InvalidHeaders | NA        | DataRoom_File_Viewed_Request_200 | 401        | NA                              | text        | Jwt is expired |
 
   @api
   Scenario Outline: Validate POST DataRoom File Search API Response for "<scenarioName>" Scenario

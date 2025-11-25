@@ -20,32 +20,59 @@
     "success_message": {
       "type": "string"
     },
-    "page": {
-      "type": "array",
-      "items": [
-        {
-          "type": "object",
-          "properties": {
-            "id": {
-              "type": "string"
-            },
-            "name": {
-              "type": "string"
-            },
-            "type": {
-              "type": "string"
+    "data": {
+      "type": "object",
+      "properties": {
+        "folder_name": {
+          "type": "string"
+        },
+        "folder_id": {
+          "type": "string"
+        },
+        "resources": {
+          "type": "array",
+          "items": {}
+        },
+        "folder_structure": {
+          "type": "array",
+          "items": [
+            {
+              "type": "object",
+              "properties": {
+                "folder_id": {
+                  "type": "string"
+                },
+                "folder_name": {
+                  "type": "string"
+                },
+                "folder_index": {
+                  "type": "string"
+                },
+                "parent_id": {
+                  "type": "string"
+                },
+                "subfolder": {
+                  "type": "array",
+                  "items": {}
+                }
+              },
+              "required": [
+                "folder_id",
+                "folder_name",
+                "folder_index",
+                "parent_id",
+                "subfolder"
+              ]
             }
-          },
-          "required": [
-            "id",
-            "name",
-            "type"
           ]
         }
+      },
+      "required": [
+        "folder_name",
+        "folder_id",
+        "resources",
+        "folder_structure"
       ]
-    },
-    "data": {
-      "type": "string"
     }
   },
   "required": [
@@ -55,7 +82,6 @@
     "timestamp",
     "success",
     "success_message",
-    "page",
     "data"
   ]
 }

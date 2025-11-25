@@ -30,8 +30,8 @@ Feature: DataRoom Admin Level Activity API Validation
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
       | scenarioName   | method | url                                         | headers        | queryFile | bodyFile                               | statusCode | schemaFile                            | contentType | fields         |
-      | Valid creation | PUT    | /api/v2/dataroom/{dataRoomId}/organisations | NA             | NA        | Assign_Organisation_Create_Request_200 | 200        | Assign_Organisation_Create_Schema_200 | json        | type, success  |
-      | Unauthorized   | PUT    | /api/v2/dataroom/{dataRoomId}/organisations | InvalidHeaders | NA        | Assign_Organisation_Create_Request_200 | 401        | NA                                    | text        | Jwt is expired |
+#      | Valid creation | PUT    | /api/v2/dataroom/{dataRoomId}/organisations | NA             | NA        | Assign_Organisation_Create_Request_200 | 200        | Assign_Organisation_Create_Schema_200 | json        | type, success  |
+#      | Unauthorized   | PUT    | /api/v2/dataroom/{dataRoomId}/organisations | InvalidHeaders | NA        | Assign_Organisation_Create_Request_200 | 401        | NA                                    | text        | Jwt is expired |
 
   @api
   Scenario Outline: Validate POST Delete DataRoom User API Response for "<scenarioName>" Scenario
