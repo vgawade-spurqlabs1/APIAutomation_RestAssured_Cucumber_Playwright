@@ -7,9 +7,9 @@ Feature: Update Draft API Validation
     And User verifies the response body matches JSON schema "<schemaFile>"
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
-      | scenarioName | method | url                                      | headers        | queryFile | bodyFile             | statusCode | schemaFile | contentType | fields         |
-      | Valid update | PUT    | /api/v1/loan-syndications/draft/{dealId} | NA             | NA        | Update_Draft_Request | 200        | NA         | NA          |                |
+      | scenarioName | method | url                                                                  | headers        | queryFile | bodyFile             | statusCode | schemaFile | contentType | fields         |
+      | Valid update | PUT    | /api/v1/loan-syndications/draft/1a5fd6a0-1949-47a1-9823-3fe5a3409be5 | NA             | NA        | Update_Draft_Request | 200        | NA         | NA          |                |
 #      | Invalid input | PUT    | /api/v1/loan-syndications/draft/{dealId}_ | NA             | NA        | Update_Draft_Request | 400        | Update_Draft_Schema_400 | json        | error, Illegal Argument   |
-      | Unauthorized | PUT    | /api/v1/loan-syndications/draft/{dealId} | InvalidHeaders | NA        | Update_Draft_Request | 401        | NA         | text        | Jwt is expired |
+      | Unauthorized | PUT    | /api/v1/loan-syndications/draft/1a5fd6a0-1949-47a1-9823-3fe5a3409be5 | InvalidHeaders | NA        | Update_Draft_Request | 401        | NA         | text        | Jwt is expired |
 #      | Forbidden     | PUT    | /api/v1/loan-syndications/draft/{dealId}  | InvestorToken  | NA        | Update_Draft_Request | 403        | Update_Draft_Schema_403 | json        | error,Unauthorized action |
 #      | Not Found     | PUT    | /api/v1/loan-syndications/{dealId}2       | NA             | NA        | Update_Draft_Request | 404        | Update_Draft_Schema_404 | json        | error,Not Found           |

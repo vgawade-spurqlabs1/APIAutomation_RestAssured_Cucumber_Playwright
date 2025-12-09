@@ -1,0 +1,15 @@
+{
+  "uploaded_files": [
+    {
+      "original_file_name": "generatednda029febc6386941419002f60f370300d158ed40fcc9a54ac399d9c9cf36a45d80176373678617638203863_1763825335 (2) (2).pdf",
+      "server_file_name": "generatednda029febc6386941419002f60f370300d158ed40fcc9a54ac399d9c9cf36a45d80176373678617638203863176382533522_1763991671.pdf",
+      "aws_path": "private/a94a3a08-ba9a-4f0a-8860-e5ee4496c5e1/documents/generatednda029febc6386941419002f60f370300d158ed40fcc9a54ac399d9c9cf36a45d80176373678617638203863176382533522_1763991671.pdf",
+      "mime_type": "application/pdf",
+      "file_type": "PRIVATE",
+      "upload_success": true,
+      "size_bytes": 50731
+    }
+  ],
+  "dataroom_id": "{dataRoomId}",
+  "folder_id": "{dataRoomRootFolderID}"
+}

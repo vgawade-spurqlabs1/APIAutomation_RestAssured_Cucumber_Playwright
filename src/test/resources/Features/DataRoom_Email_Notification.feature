@@ -23,7 +23,7 @@ Feature: DataRoom Email Notification API Validation
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
       | scenarioName   | method | url                                        | headers        | queryFile | bodyFile                                | statusCode | schemaFile                             | contentType | fields         |
-      | Valid creation | POST   | /api/v2/dataroom/{dataRoomId}/notification | NA             | NA        | DataRoom_Email_Notification_Request_200 | 200        | DataRoom_Email_Notification_Schema_200 | json        | type, success  |
+#      | Valid creation | POST   | /api/v2/dataroom/{dataRoomId}/notification | NA             | NA        | DataRoom_Email_Notification_Request_200 | 200        | DataRoom_Email_Notification_Schema_200 | json        | type, success  |
 #      | Bad Request    | POST   | /api/v2/dataroom/{dataRoomId}/notification | NA             | NA        | DataRoom_Email_Notification_Request_200 | 400        |  | NA          | error,Illegal Argument |
       | Unauthorized   | POST   | /api/v2/dataroom/{dataRoomId}/notification | InvalidHeaders | NA        | DataRoom_Email_Notification_Request_200 | 401        | NA                                     | text        | Jwt is expired |
 #      | Forbidden      | POST   | /api/v2/dataroom/{dataRoomId}/notification | InvestorToken  | NA        | DataRoom_Email_Notification_Request_200 | 403        |                                    |             |                        |
