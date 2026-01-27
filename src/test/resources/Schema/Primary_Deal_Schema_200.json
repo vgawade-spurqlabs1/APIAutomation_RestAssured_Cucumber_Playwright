@@ -101,6 +101,9 @@
     "inviteLenderPermission": {
       "type": "string"
     },
+    "mnpiFlag": {
+      "type": "boolean"
+    },
     "tranches": {
       "type": "array",
       "items": [
@@ -532,6 +535,9 @@
                     },
                     "bookRunningGroupBy": {
                       "type": "string"
+                    },
+                    "mnpiDeclaration": {
+                      "type": "null"
                     }
                   },
                   "required": [
@@ -543,7 +549,8 @@
                     "userContact",
                     "roles",
                     "invitedInvestorsCount",
-                    "bookRunningGroupBy"
+                    "bookRunningGroupBy",
+                    "mnpiDeclaration"
                   ]
                 }
               ]
@@ -631,7 +638,7 @@
               "type": "string"
             },
             "dealNdaDocId": {
-              "type": "string"
+              "type": "null"
             },
             "ndaViewed": {
               "type": "boolean"
@@ -666,6 +673,9 @@
             "invitedByLenderMpName": {
               "type": "null"
             },
+            "mnpiDeclaration": {
+              "type": "null"
+            },
             "lenderMp": {
               "type": "object",
               "properties": {
@@ -688,7 +698,7 @@
                   "type": "string"
                 },
                 "dealNdaDocId": {
-                  "type": "string"
+                  "type": "null"
                 },
                 "ndaSignedStatus": {
                   "type": "boolean"
@@ -801,6 +811,7 @@
             "invitedByLenderUserEmail",
             "invitedByLenderMpId",
             "invitedByLenderMpName",
+            "mnpiDeclaration",
             "lenderMp"
           ]
         },
@@ -895,6 +906,9 @@
               "type": "null"
             },
             "invitedByLenderMpName": {
+              "type": "null"
+            },
+            "mnpiDeclaration": {
               "type": "null"
             },
             "lenderMp": {
@@ -1032,6 +1046,7 @@
             "invitedByLenderUserEmail",
             "invitedByLenderMpId",
             "invitedByLenderMpName",
+            "mnpiDeclaration",
             "lenderMp"
           ]
         },
@@ -1126,6 +1141,9 @@
               "type": "null"
             },
             "invitedByLenderMpName": {
+              "type": "null"
+            },
+            "mnpiDeclaration": {
               "type": "null"
             },
             "lenderMp": {
@@ -1263,6 +1281,7 @@
             "invitedByLenderUserEmail",
             "invitedByLenderMpId",
             "invitedByLenderMpName",
+            "mnpiDeclaration",
             "lenderMp"
           ]
         }
@@ -1304,6 +1323,9 @@
             "notes": {
               "type": "null"
             },
+            "notesMnpiFlag": {
+              "type": "boolean"
+            },
             "responseReceivedOn": {
               "type": "integer"
             },
@@ -1320,7 +1342,7 @@
               "type": "boolean"
             },
             "rejectionReason": {
-              "type": "string"
+              "type": "null"
             },
             "otherDocs": {
               "type": "array",
@@ -1350,6 +1372,7 @@
             "lenderUserOrganization",
             "lenderUserCountry",
             "notes",
+            "notesMnpiFlag",
             "responseReceivedOn",
             "commitmentLetterId",
             "commitmentLetterDate",
@@ -1395,6 +1418,9 @@
             "notes": {
               "type": "string"
             },
+            "notesMnpiFlag": {
+              "type": "boolean"
+            },
             "responseReceivedOn": {
               "type": "integer"
             },
@@ -1411,7 +1437,7 @@
               "type": "boolean"
             },
             "rejectionReason": {
-              "type": "string"
+              "type": "null"
             },
             "otherDocs": {
               "type": "array",
@@ -1441,6 +1467,7 @@
             "lenderUserOrganization",
             "lenderUserCountry",
             "notes",
+            "notesMnpiFlag",
             "responseReceivedOn",
             "commitmentLetterId",
             "commitmentLetterDate",
@@ -1502,6 +1529,7 @@
     "ndaResponseMethod",
     "ndaResponseType",
     "inviteLenderPermission",
+    "mnpiFlag",
     "tranches",
     "docs",
     "arrangers",

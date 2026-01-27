@@ -131,6 +131,12 @@ public class CommonSteps extends TestContext {
         if (scenarioName.contains("Dataroom File Upload Bulk Completion") && response.getStatusCode() == 200) {
             DealDetailsManager.put("dataroomNodeId", response.path("data.id"));
         }
+        if (scenarioName.contains("Investor Interest") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("investorInterest_trancheID",
+                    response.path("investorTrancheInterests[0].trancheId"));
+        }
+
+
     }
 
     @Then("User verifies the response status code is {int}")
