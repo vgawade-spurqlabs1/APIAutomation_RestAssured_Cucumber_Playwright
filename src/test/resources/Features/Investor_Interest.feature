@@ -1,7 +1,7 @@
 Feature: Investor Interest API Validation
 
 
-  Scenario Outline: Validate GET Investor Interest API Response for "<scenarioName>" Scenario
+  Scenario Outline: Validate GET Investor Interest1 API Response for "<scenarioName>" Scenario
     When User sends "<method>" request to "<url>" with headers "<headers>" and query file "<queryFile>" and body file "<bodyFile>"
     Then User verifies the response status code is <statusCode>
     And User verifies the response body matches JSON schema "<schemaFile>"
