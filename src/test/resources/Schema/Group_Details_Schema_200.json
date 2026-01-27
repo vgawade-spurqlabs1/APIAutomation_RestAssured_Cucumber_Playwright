@@ -32,7 +32,14 @@
         "is_active": {
           "type": "boolean"
         },
-        "members": {
+        "group_type": {
+          "type": "string"
+        },
+        "deal_statuses": {
+          "type": "array",
+          "items": {}
+        },
+        "organizations": {
           "type": "array",
           "items": {}
         }
@@ -41,7 +48,9 @@
         "id",
         "name",
         "is_active",
-        "members"
+        "group_type",
+        "deal_statuses",
+        "organizations"
       ]
     }
   },

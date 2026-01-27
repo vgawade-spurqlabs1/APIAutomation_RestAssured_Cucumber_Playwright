@@ -20,32 +20,40 @@
     "success_message": {
       "type": "string"
     },
-    "page": {
-      "type": "array",
-      "items": [
-        {
-          "type": "object",
-          "properties": {
-            "id": {
-              "type": "string"
-            },
-            "name": {
-              "type": "string"
-            },
-            "type": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "id",
-            "name",
-            "type"
-          ]
-        }
-      ]
-    },
     "data": {
-      "type": "string"
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "index": {
+          "type": "string"
+        },
+        "parent_id": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "created_by": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type",
+        "index",
+        "parent_id",
+        "created_at",
+        "created_by"
+      ]
     }
   },
   "required": [
@@ -55,7 +63,6 @@
     "timestamp",
     "success",
     "success_message",
-    "page",
     "data"
   ]
 }

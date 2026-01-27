@@ -19,8 +19,6 @@ import java.util.Map;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.Spurqlabs.Utils.DealDetailsManager.replacePlaceholders;
 import static org.hamcrest.Matchers.equalTo;
-
-
 public class CommonSteps extends TestContext {
     private Response response;
 
@@ -82,6 +80,9 @@ public class CommonSteps extends TestContext {
         if (scenarioName.contains("Folder Structure") && response.getStatusCode() == 200) {
             DealDetailsManager.put("dataRoomFolderId", response.path("data.folder_id"));
         }
+        if (scenarioName.contains("Folder Structure") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataRoomFileId", response.path("data.resources[0].id"));
+        }
         if (scenarioName.contains("Existing Folder Permission") && response.getStatusCode() == 200) {
             DealDetailsManager.put("dataRoomFileResourceID", response.path("data.resources[0].id"));
         }
@@ -97,6 +98,45 @@ public class CommonSteps extends TestContext {
         if (scenarioName.contains("DataRoom Create Group") && response.getStatusCode() == 200) {
             DealDetailsManager.put("dataRoomNewGroupId", response.path("data.id"));
         }
+        if (scenarioName.contains("DataRoom Org List") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataRoomOrgId", response.path("data[0].id"));
+        }
+        if (scenarioName.contains("DataRoom Get Org Permission") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataRoomChildFolderID", response.path("data.children[1].id"));
+        }
+        if (scenarioName.contains("DataRoom Admin User Permission") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataRoomAdminId", response.path("data[0].id"));
+        }
+        if (scenarioName.contains("DataRoom Org List") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataRoomUserId", response.path("data[1].users[0].id"));
+        }
+        if (scenarioName.contains("DataRoom Folder Permission MP Get") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataRoomfolderMPID1", response.path("data.permissions[0].id"));
+        }
+        if (scenarioName.contains("DataRoom Folder Permission MP Get") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataRoomfolderMPID2", response.path("data.permissions[1].id"));
+        }
+        if (scenarioName.contains("DataRoom Get Org Permission") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataRoomChildFileID", response.path("data.children[0].id"));
+        }
+        if (scenarioName.contains("Group Permission File") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataRoomFileGroupID1", response.path("data.permissions[0].id"));
+        }
+        if (scenarioName.contains("Group Permission File") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataRoomFileGroupID2", response.path("data.permissions[1].id"));
+        }
+        if (scenarioName.contains("DataRoom Create Group") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dealCreatorGroupID", response.path("data.id"));
+        }
+        if (scenarioName.contains("Dataroom File Upload Bulk Completion") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("dataroomNodeId", response.path("data.id"));
+        }
+        if (scenarioName.contains("Investor Interest") && response.getStatusCode() == 200) {
+            DealDetailsManager.put("investorInterest_trancheID",
+                    response.path("investorTrancheInterests[0].trancheId"));
+        }
+
+
     }
 
     @Then("User verifies the response status code is {int}")
