@@ -31,9 +31,6 @@ pipelines:
             - mvn clean
             - mvn compile
 
-            - echo "🛠️ Compiling SendMail.java"
-            - javac -cp "lib/*" SendMail.java -d out
-
             # Run only @api tagged tests
             - echo "Running API tests..."
             - mvn test "-Dcucumber.filter.tags=@api" || true
