@@ -1,4 +1,4 @@
-image: maven:3.9.6-eclipse-temurin-17
+image: maven:3.9.6-eclipse-temurin-11
 
 pipelines:
   branches:
@@ -34,6 +34,10 @@ pipelines:
             # Run only @api tagged tests
             - echo "Running API tests..."
             - mvn test "-Dcucumber.filter.tags=@api" || true
+
+            # Set environment variables for SendMail
+            #- export EMAIL_USERNAME=$EMAIL_USERNAME
+            #- export EMAIL_PASSWORD=$EMAIL_PASSWORD
 
             - echo "📤 Running SendMail..."
             - mvn exec:java
