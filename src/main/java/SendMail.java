@@ -1,12 +1,14 @@
-import jakarta.mail.*;
-import jakarta.mail.internet.InternetAddress;
-import jakarta.mail.internet.MimeMessage;
+import javax.mail.*;
+import javax.mail.internet.InternetAddress;
+import javax.mail.internet.MimeMessage;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Properties;
 
 public class SendMail {
     public static void main(String[] args) throws Exception {
+        System.out.println("Email_USERNAME: " + System.getenv("EMAIL_USERNAME"));
+        System.out.println("Email_PASSWORD: " + System.getenv("EMAIL_PASSWORD"));
         // Read HTML report
         String html = new String(Files.readAllBytes(Paths.get("test-output/api-custom-report.html")));
 
