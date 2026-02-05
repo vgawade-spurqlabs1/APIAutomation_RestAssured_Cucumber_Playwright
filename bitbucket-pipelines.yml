@@ -38,8 +38,8 @@ pipelines:
             - echo "Running API tests..."
             - mvn test "-Dcucumber.filter.tags=@api" || true
 
-            #- echo "📤 Running SendMail..."
-            #- java -cp "out:lib/*" SendMail
+            - echo "📤 Running SendMail..."
+            - mvn exec:java
 
           artifacts:
             - test-output/**
