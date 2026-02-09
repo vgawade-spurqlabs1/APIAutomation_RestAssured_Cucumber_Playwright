@@ -1,5 +1,5 @@
 {
-  "id": "131493a3-2971-420a-969d-65bd3957e1e4",
+  "id": "de6b467b-b7fd-4301-805b-f91efa2a41ab",
   "originLoanId": null,
   "userId": "86804eb8-1258-48ee-9058-50dfeca4932c",
   "userName": "Arranger1 DemoSpurqlabs",
@@ -7,7 +7,7 @@
   "mpId": "a94a3a08-ba9a-4f0a-8860-e5ee4496c5e1",
   "mpName": "Spurqlabs",
   "arrangerLegalName": null,
-  "borrowerName": "Acciaieria Arvedi SpA",
+  "borrowerName": "NewBorrower_1769750077614",
   "borrowerCountry": "",
   "borrowerType": "",
   "region": "",
@@ -15,9 +15,9 @@
   "sic": "",
   "parent": "",
   "guarantor": "",
-  "documentationType": "",
-  "commitmentDate": 1751394600000,
-  "launchDate": 1752172200000,
+  "documentationType": "LMA",
+  "commitmentDate": 1750789800000,
+  "launchDate": 1749061800000,
   "publishedDate": 0,
   "notes": "",
   "inviteOnly": true,
@@ -35,12 +35,12 @@
   "mnpiFlag": false,
   "tranches": [
     {
-      "id": "09bcb52a-2f74-43ae-88d0-8b0f38f5344a",
+      "id": "f7d2cb57-2650-4b3e-a1eb-52d624337bdc",
       "trancheName": "Tranche-1",
-      "dealSize": "1000000",
+      "dealSize": "222222222222000000",
       "dealSizeOption": "1000000",
-      "dealCurrency": "INR",
-      "tenorMaturity": 22,
+      "dealCurrency": "AED",
+      "tenorMaturity": 2,
       "loanPurpose": "",
       "trancheType": "",
       "marketSegment": "",
@@ -54,7 +54,7 @@
       "minTicketSize": null,
       "maxTicketSize": null,
       "acceptedAmount": 0,
-      "createdAt": "2026-01-20T06:39:48.315",
+      "createdAt": "2026-01-30T05:15:55.333",
       "trancheResponses": []
     }
   ],
@@ -68,7 +68,9 @@
       "arrangerContactNumber": "",
       "arrangerEmailId": "arranger1.spq@getnada.com",
       "arrangerSelectedFromDl": null,
-      "arrangerRoles": [],
+      "arrangerRoles": [
+        "ARRANGER"
+      ],
       "userRoles": [
         "DEAL_CREATOR"
       ]
@@ -76,34 +78,25 @@
   ],
   "arrangerOrgs": [
     {
-      "id": "04aae2df-bc00-430a-9ccb-c54ad53dc51d",
+      "id": null,
       "mpId": "a94a3a08-ba9a-4f0a-8860-e5ee4496c5e1",
       "mpName": "Spurqlabs",
-      "priorityOrder": 0,
-      "logoUrl": "",
-      "arrangerInvestorId": null,
-      "country": "United Kingdom",
-      "allocationApproved": false,
-      "allocationApprovedDate": null,
-      "allocationApprovedByUserId": null,
-      "titles": [],
+      "countryOfDomicile": "United Kingdom",
+      "titles": [
+        "ARRANGER"
+      ],
       "users": [
         {
-          "id": "9eb9c76d-e1f6-4882-8cd1-bdbc15015e11",
-          "userId": "86804eb8-1258-48ee-9058-50dfeca4932c",
-          "userName": "Arranger1 DemoSpurqlabs",
           "userEmail": "arranger1.spq@getnada.com",
+          "userName": "Arranger1 DemoSpurqlabs",
+          "userFirstName": "Arranger1",
+          "userLastName": "DemoSpurqlabs",
           "userDesignation": "Head Loan Syndications",
-          "userContact": "+447839832982",
           "roles": [
             "DEAL_CREATOR"
-          ],
-          "invitedInvestorsCount": 0,
-          "bookRunningGroupBy": "NONE",
-          "mnpiDeclaration": null
+          ]
         }
-      ],
-      "invitedInvestorsCount": 0
+      ]
     }
   ],
   "lenders": [],
@@ -120,7 +113,9 @@
       "nameOfOrganization": "Spurqlabs",
       "users": [
         {
-          "arrangerRoles": [],
+          "arrangerRoles": [
+            "ARRANGER"
+          ],
           "userName": "Arranger1 DemoSpurqlabs",
           "firstName": "Arranger1",
           "lastName": "DemoSpurqlabs",
@@ -133,5 +128,7 @@
       ]
     }
   ],
-  "investors": []
+  "investors": [],
+  "invitees": [],
+  "inviteeDistributionLists": []
 }
