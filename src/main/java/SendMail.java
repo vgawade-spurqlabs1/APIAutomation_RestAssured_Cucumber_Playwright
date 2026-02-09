@@ -7,7 +7,8 @@ public class SendMail {
     public static void sendEmail(String subject, String body, boolean isHtml) throws Exception {
 
         // Use direct values for email and password
-        String to = "sumit.kunjir@spurqlabs.com, chandrashekhar.bora@spurqlabs.com";
+        String to = "sachin@newbridgefintech.com, narendra@newbridgefintech.com, nilkanth.chakar@ajackus.com";
+        String cc =  "sumit.kunjir@spurqlabs.com, chandrashekhar.bora@spurqlabs.com, shital@newbridgefintech.com";
         String from = System.getenv("EMAIL_USERNAME");
         String username = System.getenv("EMAIL_USERNAME");
         String password = System.getenv("EMAIL_PASSWORD");
@@ -28,6 +29,7 @@ public class SendMail {
         Message msg = new MimeMessage(session);
         msg.setFrom(new InternetAddress(from));
         msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(to));
+        msg.setRecipients(Message.RecipientType.CC, InternetAddress.parse(cc));
         msg.setSubject(subject);
         msg.setContent(body, isHtml ? "text/html" : "text/plain");
 
