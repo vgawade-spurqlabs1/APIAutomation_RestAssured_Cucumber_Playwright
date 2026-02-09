@@ -1,0 +1,15 @@
+{
+  "email": "sumit.kunjir@spurqlabs.com",
+  "userName": "Sumit Kunjir",
+  "projectName": "LTP",
+  "tool": "Spur Validator",
+  "organizationName": "NewBridge",
+  "designation": "Sr.SDET",
+  "report": "PostExecution",
+  "templateName": "Loanbook Cucumber Reports",
+  "testExecutionAssignee": "Sumit Kunjir",
+  "testCaseExecutedBy": "Sumit Kunjir",
+  "testType": "manual",
+  "userSecretKey": "4537340c817be98f48393aaa0618f9ff7d6efff634fbff56409c4af7c340c132",
+  "appURL": "https://newbridge.spurquality.com"
+}

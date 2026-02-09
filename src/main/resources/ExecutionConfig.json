@@ -1,0 +1,5 @@
+{
+  "testExecutionDescription": "Automated API test execution for LoanBook project using Cucumber and TestNG",
+  "testExecutionSummary": "Summary of API tests run in the Bitbucket pipeline",
+  "fixVersion": "1.0-SNAPSHOT"
+}

@@ -4,7 +4,9 @@ pipelines:
   branches:
     main:
       - step:
-          name: Daily Scheduled Test (@api)
+          name: Loanbook API Automation
+          caches:
+            - maven
           script:
             # Print Java version
             - java -version
@@ -35,11 +37,7 @@ pipelines:
             - echo "Running API tests..."
             - mvn test "-Dcucumber.filter.tags=@api" || true
 
-            # Set environment variables for SendMail
-            #- export EMAIL_USERNAME=$EMAIL_USERNAME
-            #- export EMAIL_PASSWORD=$EMAIL_PASSWORD
-
-            - echo "📤 Running SendMail..."
+            - echo "📤 Running Generate Report and Send Email...."
             - mvn exec:java
 
           artifacts:
