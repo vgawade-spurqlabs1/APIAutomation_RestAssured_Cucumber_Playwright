@@ -1,16 +1,10 @@
 import javax.mail.*;
 import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeMessage;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.Properties;
 
 public class SendMail {
-    public static void main(String[] args) throws Exception {
-        System.out.println("Email_USERNAME: " + System.getenv("EMAIL_USERNAME"));
-        System.out.println("Email_PASSWORD: " + System.getenv("EMAIL_PASSWORD"));
-        // Read HTML report
-        String html = new String(Files.readAllBytes(Paths.get("test-output/api-custom-report.html")));
+    public static void sendEmail(String subject, String body, boolean isHtml) throws Exception {
 
         // Use direct values for email and password
         String to = "sumit.kunjir@spurqlabs.com, chandrashekhar.bora@spurqlabs.com";
@@ -34,8 +28,8 @@ public class SendMail {
         Message msg = new MimeMessage(session);
         msg.setFrom(new InternetAddress(from));
         msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(to));
-        msg.setSubject("Bitbucket Test Execution Report");
-        msg.setContent(html, "text/html");
+        msg.setSubject(subject);
+        msg.setContent(body, isHtml ? "text/html" : "text/plain");
 
         Transport.send(msg);
         System.out.println("✅ Email sent successfully.");

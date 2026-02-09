@@ -28,8 +28,6 @@ test-output/
 target/
 STDOUT
 .idea
-/src/test/resources/Screenshots/
-/PageResponse/
 /logs/
 token.json
 DealDetails.json
