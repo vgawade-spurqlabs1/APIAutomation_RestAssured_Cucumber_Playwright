@@ -1,4 +1,4 @@
-image: maven:3.9.6-eclipse-temurin-17
+image: maven:3.9.6-eclipse-temurin-11
 
 pipelines:
   branches:
@@ -31,15 +31,16 @@ pipelines:
             - mvn clean
             - mvn compile
 
-            - echo "🛠️ Compiling SendMail.java"
-            - javac -cp "lib/*" SendMail.java -d out
-
             # Run only @api tagged tests
             - echo "Running API tests..."
             - mvn test "-Dcucumber.filter.tags=@api" || true
 
+            # Set environment variables for SendMail
+            #- export EMAIL_USERNAME=$EMAIL_USERNAME
+            #- export EMAIL_PASSWORD=$EMAIL_PASSWORD
+
             - echo "📤 Running SendMail..."
-            - java -cp "out:lib/*" SendMail
+            - mvn exec:java
 
           artifacts:
             - test-output/**

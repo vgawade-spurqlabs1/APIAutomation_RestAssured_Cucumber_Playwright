@@ -11,7 +11,7 @@ import org.Spurqlabs.Utils.ScenarioResultCollector;
         features = {"src/test/resources/Features"},
         glue = {"org.Spurqlabs.Steps", "org.Spurqlabs.Core"},
         tags = "@api",
-        plugin = {"pretty", "json:test-output/Cucumber.json","html:test-output/Cucumber.html"}
+        plugin = {"pretty", "json:test-output/LB_API_CucumberResult.json","html:test-output/LB_API_CucumberReport.html"}
 )
 
 public class TestRunner extends  AbstractTestNGCucumberTests {

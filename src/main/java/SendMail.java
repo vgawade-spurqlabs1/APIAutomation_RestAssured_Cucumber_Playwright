@@ -7,6 +7,8 @@ import java.util.Properties;
 
 public class SendMail {
     public static void main(String[] args) throws Exception {
+        System.out.println("Email_USERNAME: " + System.getenv("EMAIL_USERNAME"));
+        System.out.println("Email_PASSWORD: " + System.getenv("EMAIL_PASSWORD"));
         // Read HTML report
         String html = new String(Files.readAllBytes(Paths.get("test-output/api-custom-report.html")));
 
