@@ -8,8 +8,8 @@ Feature: Update Draft API Validation
     Then User verifies fields in response: "<contentType>" with content type "<fields>"
     Examples:
       | scenarioName | method | url                                                                  | headers        | queryFile | bodyFile             | statusCode | schemaFile | contentType | fields         |
-      | Valid update | PUT    | /api/v1/loan-syndications/draft/de6b467b-b7fd-4301-805b-f91efa2a41ab | NA             | NA        | Update_Draft_Request | 200        | NA         | NA          |                |
+      | Valid update | PUT    | /api/v1/loan-syndications/draft/c3d7edba-4945-4f26-a29d-31f221a0eca4 | NA             | NA        | Update_Draft_Request | 200        | NA         | NA          |                |
 #      | Invalid input | PUT    | /api/v1/loan-syndications/draft/{dealId}_ | NA             | NA        | Update_Draft_Request | 400        | Update_Draft_Schema_400 | json        | error, Illegal Argument   |
-      | Unauthorized | PUT    | /api/v1/loan-syndications/draft/de6b467b-b7fd-4301-805b-f91efa2a41ab | InvalidHeaders | NA        | Update_Draft_Request | 401        | NA         | text        | Jwt is expired |
+      | Unauthorized | PUT    | /api/v1/loan-syndications/draft/c3d7edba-4945-4f26-a29d-31f221a0eca4 | InvalidHeaders | NA        | Update_Draft_Request | 401        | NA         | text        | Jwt is expired |
 #      | Forbidden     | PUT    | /api/v1/loan-syndications/draft/{dealId}  | InvestorToken  | NA        | Update_Draft_Request | 403        | Update_Draft_Schema_403 | json        | error,Unauthorized action |
 #      | Not Found     | PUT    | /api/v1/loan-syndications/{dealId}2       | NA             | NA        | Update_Draft_Request | 404        | Update_Draft_Schema_404 | json        | error,Not Found           |
