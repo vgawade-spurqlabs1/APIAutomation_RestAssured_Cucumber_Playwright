@@ -149,7 +149,6 @@ public class Hooks extends TestContext {
 
         String token = TokenManager.getToken();
         headers.put("cookie", token);
-
         String draftMethod = getFrameworkConfig("DraftMethod");
         String draftUrl = getFrameworkConfig("BaseUrl") + getFrameworkConfig("DraftUrl");
 
