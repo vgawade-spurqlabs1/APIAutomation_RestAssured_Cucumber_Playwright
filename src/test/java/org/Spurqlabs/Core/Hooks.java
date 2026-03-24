@@ -144,4 +144,24 @@ public class Hooks extends TestContext {
         ScenarioResultCollector.addResult(scenario.getName(), passed);
     }
 
+    @Before("@onlyDraftDeal")
+    public void createDraftOnlyForThisScenario() throws IOException {
+
+        String token = TokenManager.getToken();
+        headers.put("cookie", token);
+        String draftMethod = getFrameworkConfig("DraftMethod");
+        String draftUrl = getFrameworkConfig("BaseUrl") + getFrameworkConfig("DraftUrl");
+
+        Object draftRequestBody = JsonFileReader.getJsonAsString(
+                getFrameworkConfig("Request_Bodies") + getFrameworkConfig("DraftRequestBody"));
+
+        Response draftResponse = APIUtility.sendRequest(
+                draftMethod, draftUrl, headers, null, draftRequestBody);
+
+        String locationId = draftResponse.getHeader("Location");
+
+        DealDetailsManager.put("draftLocationId", locationId);
+    }
+
+
 }

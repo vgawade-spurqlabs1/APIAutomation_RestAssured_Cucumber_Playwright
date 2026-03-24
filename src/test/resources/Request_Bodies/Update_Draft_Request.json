@@ -1,25 +1,25 @@
 {
-  "id": "9e3cdf5c-c522-4865-b3d3-500dacf212fc",
+  "id": "{draftLocationId}",
   "originLoanId": null,
-  "userId": "86804eb8-1258-48ee-9058-50dfeca4932c",
+  "userId": "{dealCreatorUserId}",
   "userName": "Arranger1 DemoSpurqlabs",
   "userDesignation": "Head Loan Syndications",
-  "mpId": "a94a3a08-ba9a-4f0a-8860-e5ee4496c5e1",
+  "mpId": "{dealCreatorMpId}",
   "mpName": "Spurqlabs",
   "arrangerLegalName": null,
-  "borrowerName": "Tata Capital Ltd",
-  "borrowerCountry": "India",
-  "borrowerType": "Corporate",
-  "region": "Asia-Pacific",
-  "industry": "Business Services",
-  "sic": "7389: Business services, nec",
-  "parent": "Tata Sons Pvt Ltd",
+  "borrowerName": "Acciaieria Arvedi SpA",
+  "borrowerCountry": "",
+  "borrowerType": "",
+  "region": "",
+  "industry": "",
+  "sic": "",
+  "parent": "",
   "guarantor": "",
   "documentationType": "",
-  "commitmentDate": 1737743400000,
-  "launchDate": 1735669800000,
+  "commitmentDate": 1751394600000,
+  "launchDate": 1752172200000,
   "publishedDate": 0,
-  "notes": "Other Note entered with Automation",
+  "notes": "",
   "inviteOnly": true,
   "state": "DRAFT",
   "dataRoomId": null,
@@ -35,26 +35,26 @@
   "mnpiFlag": false,
   "tranches": [
     {
-      "id": "79646012-6a4d-4fff-9aca-2f11629905f1",
+      "id": "cc5bb758-3fd5-42aa-a33f-d696d7307c4e",
       "trancheName": "Tranche-1",
-      "dealSize": "0",
-      "dealSizeOption": null,
-      "dealCurrency": "USD",
-      "tenorMaturity": 60,
-      "loanPurpose": "Acquisition",
-      "trancheType": "Acquisition Facility",
-      "marketSegment": "Asset Based",
-      "rating": "Investment Grade",
-      "ranking": "Senior",
+      "dealSize": "1000000000000",
+      "dealSizeOption": "1000000",
+      "dealCurrency": "INR",
+      "tenorMaturity": 22,
+      "loanPurpose": "",
+      "trancheType": "",
+      "marketSegment": "",
+      "rating": "",
+      "ranking": "",
       "securityValues": [],
-      "interestRateType": "Floating",
+      "interestRateType": "",
       "interestRate": null,
-      "benchmark": "1",
-      "margin": 0,
-      "minTicketSize": 2,
-      "maxTicketSize": 3,
+      "benchmark": "",
+      "margin": null,
+      "minTicketSize": null,
+      "maxTicketSize": null,
       "acceptedAmount": 0,
-      "createdAt": "2025-01-07T10:16:07.99",
+      "createdAt": "2026-03-23T10:21:22.974",
       "trancheResponses": []
     }
   ],
@@ -69,11 +69,10 @@
       "arrangerEmailId": "arranger1.spq@getnada.com",
       "arrangerSelectedFromDl": null,
       "arrangerRoles": [
-        "MANDATED_LEAD_ARRANGER"
+        "ARRANGER"
       ],
       "userRoles": [
-        "DEAL_CREATOR",
-        "DEAL_ADMIN"
+        "DEAL_CREATOR"
       ]
     }
   ],
@@ -84,7 +83,7 @@
       "mpName": "Spurqlabs",
       "countryOfDomicile": "United Kingdom",
       "titles": [
-        "MANDATED_LEAD_ARRANGER"
+        "ARRANGER"
       ],
       "users": [
         {
@@ -94,8 +93,7 @@
           "userLastName": "DemoSpurqlabs",
           "userDesignation": "Head Loan Syndications",
           "roles": [
-            "DEAL_CREATOR",
-            "DEAL_ADMIN"
+            "DEAL_CREATOR"
           ]
         }
       ]
@@ -116,22 +114,20 @@
       "users": [
         {
           "arrangerRoles": [
-            "MANDATED_LEAD_ARRANGER"
+            "ARRANGER"
           ],
           "userName": "Arranger1 DemoSpurqlabs",
           "firstName": "Arranger1",
           "lastName": "DemoSpurqlabs",
           "designation": "Head Loan Syndications",
           "userRoles": [
-            "DEAL_CREATOR",
-            "DEAL_ADMIN"
+            "DEAL_CREATOR"
           ],
           "email": "arranger1.spq@getnada.com"
         }
       ]
     }
   ],
-  "interestRate": null,
   "investors": [],
   "invitees": [],
   "inviteeDistributionLists": []
