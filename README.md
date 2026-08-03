@@ -1,116 +1,79 @@
-# SpurQLabs API Test Automation Framework
+# Restful Booker API Test Automation Framework
 
-A robust, scalable, and maintainable test automation framework for API and UI testing using Java, Playwright, Cucumber, TestNG, and Rest-Assured.
+A BDD API test automation framework targeting the [Restful Booker Demo API](https://restful-booker.herokuapp.com/apidoc/index.html) built with Java, Rest-Assured, Cucumber BDD, and TestNG.
 
 ## Features
-- **UI Automation:** Powered by Playwright for fast and reliable browser automation.
-- **API Testing:** Uses Rest-Assured for comprehensive API validation.
-- **BDD Support:** Cucumber for writing human-readable feature files.
-- **TestNG Integration:** Flexible test execution and reporting.
-- **Token Management:** Automated browser-based authentication and token handling.
-- **Configurable:** Centralized configuration via `FrameworkConfig.json`.
-- **Logging & Reporting:** Built-in logging and HTML/JSON Cucumber reports.
-- **Email Reporting:** Send test reports automatically via email after execution.
+- **API Automation:** Powered by Rest-Assured for HTTP request execution and response validation.
+- **BDD Framework:** Cucumber for executable, human-readable feature files.
+- **TestNG Integration:** Reliable test suite orchestration and execution.
+- **Dynamic Token Management:** Automatic REST-based token generation via `/auth` endpoint.
+- **Data-Driven Testing:** Request bodies, query parameters, headers, and expected schemas externalized in JSON files.
+- **Schema Validation:** Automated JSON Schema validation for API responses.
+- **Reporting:** Generates Cucumber HTML reports and custom summary HTML reports in `test-output/`.
 
 ## Project Structure
 ```
-LB_API/
-├── FrameworkConfig.json          # Central configuration file
-├── pom.xml                      # Maven project file
-├── README.md                    # Project documentation
-├── SendMail.java                # Utility to email test reports
+api-automation/
+├── FrameworkConfig.json           # Central framework configuration
+├── BookingDetails.json            # Dynamic runtime data store (tokens, booking IDs)
+├── pom.xml                       # Maven build configuration
+├── README.md                     # Project documentation
+├── bitbucket-pipelines.yml       # CI pipeline configuration
 ├── src/
 │   └── test/
 │       ├── java/
 │       │   └── org/Spurqlabs/
-│       │       ├── Core/         # Test runner and hooks
-│       │       ├── Steps/        # Step definitions for Cucumber
-│       │       └── Utils/        # Utilities (API, config, token, logging)
+│       │       ├── Core/          # Test context, hooks, and test runner
+│       │       ├── Steps/         # Cucumber step definitions
+│       │       └── Utils/         # REST utilities, config reader, token manager
 │       └── resources/
-│           ├── Features/         # Cucumber feature files
-│           ├── Query_Parameters/ # API query parameter JSONs
-│           ├── Request_Bodies/   # API request body JSONs
-│           └── Schema/           # JSON schema files for validation
-└── test-output/                  # Test reports (generated)
+│           ├── Features/          # Cucumber feature files (.feature)
+│           ├── headers/           # Header configuration JSONs
+│           ├── Query_Parameters/  # API query parameter JSONs
+│           ├── Request_Bodies/    # API request body JSONs
+│           └── Schema/            # JSON schema files for response validation
+└── test-output/                   # Generated test execution reports
 ```
 
 ## Getting Started
 
 ### Prerequisites
-- Java 11+
-- Maven 3.6+
-- Chrome/Chromium browser (for Playwright)
-- Gmail account (for email reporting, if used)
+- **Java 11+**
+- **Maven 3.6+**
 
 ### Setup
 1. **Clone the repository:**
    ```sh
-   git clone https://sumitkunjir@bitbucket.org/loan-trading-platfrom/loanbook-api-automation.git
+   git clone https://github.com/vaibhavgawade225/APIAutomation_RestAssured_Cucumber_Playwright.git
    ```
 2. **Install dependencies:**
    ```sh
-   mvn clean install
+   mvn clean compile
    ```
-3. **Configure environment:**
-   - Update `FrameworkConfig.json` with your environment, credentials, and endpoints.
 
 ### Running Tests
-- **All tests:**
+- **Run all API tests:**
   ```sh
-  mvn test
-  ```
-- **Specific feature/scenario:**
-  Use tags or specify features in the runner or via Maven command line.
-
-### Reports
-- After execution, reports are available in `test-output/` as HTML and JSON (Cucumber format).
-- To email the custom HTML report, set the environment variables `EMAIL_USERNAME` and `EMAIL_PASSWORD`, then run:
-  ```sh
-  java SendMail
+  mvn test "-Dcucumber.filter.tags=@api"
   ```
 
-## How It Works
+## API Test Scenarios Included
 
-- **Token Management:**  
-  The framework uses Playwright to automate login and extract authentication cookies, which are then used as tokens for API requests. Tokens are cached and reused until expiry.
+| Feature | Description | Scenarios |
+|---|---|---|
+| `Auth.feature` | Token creation (`/auth`) | Valid credentials (200), Invalid credentials (200) |
+| `CreateBooking.feature` | Booking creation (`/booking`) | Valid creation (200), Missing fields (500) |
+| `GetBookingIds.feature` | Retrieve booking IDs (`/booking`) | All IDs (200), Filter by name (200) |
+| `GetBooking.feature` | Retrieve single booking (`/booking/{id}`) | Valid ID (200), Invalid ID (404) |
+| `UpdateBooking.feature` | Full update booking (`/booking/{id}`) | Valid token (200), Missing auth (403), Invalid token (403) |
+| `PartialUpdateBooking.feature` | Partial update booking (`/booking/{id}`) | Valid token (200), Missing auth (403) |
+| `DeleteBooking.feature` | Delete booking (`/booking/{id}`) | Valid token (201), Missing auth (403) |
+| `HealthCheck.feature` | Health check (`/ping`) | Ping check (201) |
 
-- **API & UI Testing:**  
-  API requests are sent using Rest-Assured, with endpoints and payloads managed via JSON files. UI steps (if any) use Playwright.
+## Reports
+After test execution, reports are saved to `test-output/`:
+- **Cucumber HTML Report:** `test-output/CucumberReport.html`
+- **Cucumber JSON Report:** `test-output/CucumberResult.json`
+- **Custom HTML Report:** `test-output/api-custom-report.html`
 
-- **Reporting:**  
-  Cucumber and custom HTML reports are generated after test execution. Reports can be emailed automatically.
-
-## Key Files
-- `pom.xml` - Maven dependencies and plugins
-- `FrameworkConfig.json` - Centralized config (URLs, credentials, etc.)
-- `TestRunner.java` - Main entry point for running tests
-- `TokenManager.java` - Handles authentication and token management
-- `APIUtility.java` - Utility for API requests
-- `SendMail.java` - Utility to email test reports
-- `Features/` - Cucumber feature files
-
-## Best Practices
-- Keep credentials and sensitive data secure (use environment variables or encryption).
-- Organize step definitions and utilities for reusability.
-- Use tags in feature files for selective test execution.
-- Review and update dependencies regularly.
-
-## Troubleshooting
-
-- **Playwright Browser Issues:**  
-  Ensure Chrome/Chromium is installed and accessible.
-- **Token Generation Fails:**  
-  Check credentials in `FrameworkConfig.json` and ensure the login page structure hasn't changed.
-- **Email Not Sent:**  
-  Make sure environment variables for email are set and less secure app access is enabled for Gmail.
-
-## Contributing
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/YourFeature`)
-3. Commit your changes
-4. Push to the branch
-5. Open a pull request
-
-## License
-This project is for internal use at SpurQLabs. Contact the maintainer for licensing details.
-
+Open `test-output/CucumberReport.html` in any web browser to inspect detailed step logs and API responses.

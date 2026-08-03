@@ -30,5 +30,5 @@ STDOUT
 .idea
 /logs/
 token.json
-DealDetails.json
+BookingDetails.json
 *.vscode

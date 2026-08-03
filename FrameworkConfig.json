@@ -1,34 +1,12 @@
 {
-  "BaseUrl": "https://sit.loan-book.com",
-  "DealCreatorEmail": "arranger1.spq@getnada.com",
-  "DealCreatorPassword": "Loanbook@123",
-  "ExecutionBrowser": "chromium",
+  "BaseUrl": "https://restful-booker.herokuapp.com",
+  "AuthUsername": "admin",
+  "AuthPassword": "password123",
   "Resources": "/src/test/resources/",
   "Query_Parameters": "src/test/resources/Query_Parameters/",
   "Request_Bodies": "src/test/resources/Request_Bodies/",
   "Schema": "src/test/resources/Schema/",
   "TestResultsDir": "test-output/",
   "headers": "src/test/resources/headers/",
-  "Files_Path": "src/test/resources/Upload_Files/",
-  "PrimarySetupMethod": "POST",
-  "PrimarySetupUrl": "/api/v1/loan-syndications/draft/{locationId}/setup",
-  "PrimarySetupRequestBody": "Primary_Setup_Request.json",
-  "DraftMethod": "POST",
-  "DraftUrl": "/api/v1/loan-syndications/draft/",
-  "DraftRequestBody": "Draft_Request.json",
-  "GetDealsMethod": "GET",
-  "GetDealsUrl": "/api/v1/loan-syndications?page=0&size=10&state=OPEN&type=MY&borrowerName=",
-  "DealDetails": "DealDetails.json",
-  "SearchBorrowerMethod": "POST",
-  "SearchBorrowerUrl": "/api/v1/platform-assets/search",
-  "SearchBorrowerRequestBody": "Search_Borrower_Request.json",
-  "UploadDocUrl": "/api/v1/documents",
-  "UploadFileName": "Transaction_Doc.pdf",
-  "EnterNotesMethod": "POST",
-  "EnterNotesRequestBody": "Enter_Notes_Request.json",
-  "getNotesMethod": "GET",
-  "GetFolderPermissionMethod": "GET",
-  "GetFolderPermissionUrl": "/api/v2/dataroom/{dataRoomId}/permissions"
+  "BookingDetails": "BookingDetails.json"
 }
-
-
