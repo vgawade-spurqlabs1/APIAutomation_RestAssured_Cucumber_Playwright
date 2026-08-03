@@ -44,7 +44,7 @@ api-automation/
 ### Setup
 1. **Clone the repository:**
    ```sh
-   git clone https://github.com/vaibhavgawade225/APIAutomation_RestAssured_Cucumber_Playwright.git
+   git clone https://github.com/vgawade-spurqlabs1/APIAutomation_RestAssured_Cucumber_Playwright.git
    ```
 2. **Install dependencies:**
    ```sh
